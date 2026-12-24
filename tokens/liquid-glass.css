@@ -1,0 +1,26 @@
+/* 液态玻璃（Liquid Glass）通用工具类，可配合 tokens/design-tokens.css 直接套用 */
+.liquid-glass {
+  position: relative;
+  border-radius: var(--radius-xl, 22px);
+  background: var(--glass-bg-dark, rgba(16, 18, 28, 0.34));
+  border: 1px solid var(--glass-border-dark, rgba(255, 255, 255, 0.24));
+  backdrop-filter: blur(var(--glass-blur, 22px)) saturate(var(--glass-saturate, 190%)) brightness(1.05);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 22px)) saturate(var(--glass-saturate, 190%)) brightness(1.05);
+  box-shadow: var(--glass-specular-dark);
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.14) 100%);
+  pointer-events: none;
+}
+
+.liquid-glass--light {
+  background: var(--glass-bg-light, rgba(255, 255, 255, 0.44));
+  border-color: var(--glass-border-light, rgba(255, 255, 255, 0.72));
+  box-shadow: var(--glass-specular-light);
+}

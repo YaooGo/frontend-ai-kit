@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Frontend Design Tokens — 布局、间距与 13 套精选配色主题
+   融合 Apple HIG / Material Design 3 / Fluent 2 / IBM Carbon / Atlassian / Ant Design
+   以及 FindColor 13 套精选配色方案
+   用法：在 <html> 或根容器上添加 data-theme="swiss-signal" 即可切换主题
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. 间距体系（4px 基础步长 + Fluent 2 光学微调 + Carbon/Atlassian 语义阶梯）
+     ------------------------------------------------------------------------ */
+  --space-0: 0px;
+  --space-025: 0.125rem; /* 2px  — 光学微调 / 细微间距 */
+  --space-050: 0.25rem;  /* 4px  — 基础步长，紧凑内边距 */
+  --space-075: 0.375rem; /* 6px  — 光学微调（图标与文字对齐） */
+  --space-100: 0.5rem;   /* 8px  — 8px 模数基准 */
+  --space-125: 0.625rem; /* 10px — 光学微调 */
+  --space-150: 0.75rem;  /* 12px — 小型组件内边距 / 元素间距 */
+  --space-200: 1rem;     /* 16px — 标准组件内边距 / 默认网格槽宽 */
+  --space-300: 1.5rem;   /* 24px — 卡片内边距 / 中后台常规区块间距 */
+  --space-400: 2rem;     /* 32px — 模块间距 */
+  --space-500: 2.5rem;   /* 40px — 大区块间距 */
+  --space-600: 3rem;     /* 48px — 页面级分段留白 */
+  --space-800: 4rem;     /* 64px — Hero / 大节留白 */
+  --space-1000: 5rem;    /* 80px — 落地页主区块间距 */
+
+  /* 语义化布局变量（参考 IBM Carbon + Ant Design + Apple HIG） */
+  --gutter-sm: var(--space-100);  /* 8px  (xs) */
+  --gutter-md: var(--space-200);  /* 16px (sm/md 默认) */
+  --gutter-lg: var(--space-300);  /* 24px (lg/xl 宽屏) */
+  --container-max: 1280px;
+  --container-reading: 720px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* 圆角与边框 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 9999px;
+
+  /* 液态玻璃（Liquid Glass）通用折射与高光变量 */
+  --glass-blur: 22px;
+  --glass-saturate: 190%;
+  --glass-bg-dark: rgba(16, 18, 28, 0.34);
+  --glass-bg-light: rgba(255, 255, 255, 0.44);
+  --glass-border-dark: rgba(255, 255, 255, 0.24);
+  --glass-border-light: rgba(255, 255, 255, 0.72);
+  --glass-specular-dark: inset 0 1px 1px rgba(255, 255, 255, 0.52), inset 0 -1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  --glass-specular-light: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92), inset 0 -1px 2px rgba(0, 0, 0, 0.08), 0 12px 28px -14px rgba(0, 0, 0, 0.22);
+
+  /* 通用功能语义色（Toast / 表单校验） */
+  --status-success: #16a34a;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+  --status-info: #2563eb;
+
+  /* ------------------------------------------------------------------------
+     默认主题：swiss-signal（冷感工业红 — 极简通用）
+     ------------------------------------------------------------------------ */
+  --bg: #eaeaea;
+  --surface: #f7f7f7;
+  --fg: #111111;
+  --muted: #525252;
+  --accent: #d53740;
+  --accent-fg: #ffffff;
+  --secondary: #111111;
+  --border: rgba(17, 17, 17, 0.14);
+}
+
+/* ==========================================================================
+   2. 13 套精选配色主题（data-theme）
+   ========================================================================== */
+
+/* 1) 冷感工业红 — 瑞士极简 / 工具 / 文档 */
+[data-theme="swiss-signal"] {
+  --bg: #eaeaea;
+  --surface: #f7f7f7;
+  --fg: #111111;
+  --muted: #525252;
+  --accent: #d53740;
+  --accent-fg: #ffffff;
+  --secondary: #111111;
+  --border: rgba(17, 17, 17, 0.14);
+}
+
+/* 2) 羊皮纸抹茶 — 阅读 / 博客 / 独立开发者 */
+[data-theme="matcha-editorial"] {
+  --bg: #e7dbb8;
+  --surface: #f2ebd4;
+  --fg: #121212;
+  --muted: #4b473b;
+  --accent: #a4ce46;
+  --accent-fg: #121212;
+  --secondary: #121212;
+  --border: rgba(18, 18, 18, 0.16);
+}
+
+/* 3) 午夜电光紫 — 暗黑 AI 工具 / 开发者平台 */
+[data-theme="midnight-opera"] {
+  --bg: #0e0e16;
+  --surface: #171724;
+  --fg: #e7e7e7;
+  --muted: #9a9ab0;
+  --accent: #715cb2;
+  --accent-fg: #ffffff;
+  --secondary: #e7e7e7;
+  --border: rgba(231, 231, 231, 0.14);
+}
+
+/* 4) 深靛蓝朱橘 — 专业 SaaS / 金融 / 效率产品 */
+[data-theme="indigo-pop"] {
+  --bg: #ffffff;
+  --surface: #f4f6fa;
+  --fg: #1b2a4a;
+  --muted: #52627f;
+  --accent: #f3693a;
+  --accent-fg: #ffffff;
+  --secondary: #2e4980;
+  --border: rgba(46, 73, 128, 0.16);
+}
+
+/* 5) 暖杏克莱因 — 展览 / 设计杂志 / 创意工作室 */
+[data-theme="apricot-klein"] {
+  --bg: #f6d3a9;
+  --surface: #fbe5ca;
+  --fg: #2e3192;
+  --muted: #5c5a80;
+  --accent: #2e3192;
+  --accent-fg: #ffffff;
+  --secondary: #817ea3;
+  --border: rgba(46, 49, 146, 0.18);
+}
+
+/* 6) 深空电蓝橙 — AI 创意软件 / 深色高转化官网 */
+[data-theme="flux-dark"] {
+  --bg: #02070a;
+  --surface: #0b161f;
+  --fg: #f4f8fb;
+  --muted: #8ea9bc;
+  --accent: #fc734d;
+  --accent-fg: #02070a;
+  --secondary: #0297de;
+  --border: rgba(2, 151, 222, 0.26);
+}
+
+/* 7) 晴空热粉 — 健康/生活方式 App / 玻璃拟态 Hero */
+[data-theme="sky-pink"] {
+  --bg: #0593c6;
+  --surface: rgba(252, 255, 255, 0.14);
+  --fg: #fcffff;
+  --muted: rgba(252, 255, 255, 0.8);
+  --accent: #d83995;
+  --accent-fg: #fcffff;
+  --secondary: #fcffff;
+  --border: rgba(252, 255, 255, 0.25);
+}
+
+/* 8) 深蓝糖粉 — 企业级安全 / 数据 SaaS */
+[data-theme="solix-blue"] {
+  --bg: #09318d;
+  --surface: rgba(255, 255, 255, 0.08);
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.76);
+  --accent: #fd91cc;
+  --accent-fg: #09318d;
+  --secondary: #ffffff;
+  --border: rgba(255, 255, 255, 0.2);
+}
+
+/* 9) 炽橙荧光朋克 — Web3 / 潮牌 / 社区活动页 */
+[data-theme="club-punk"] {
+  --bg: #f42902;
+  --surface: rgba(253, 253, 255, 0.12);
+  --fg: #fdfdff;
+  --muted: rgba(253, 253, 255, 0.84);
+  --accent: #cff600;
+  --accent-fg: #121212;
+  --secondary: #fdfdff;
+  --border: rgba(253, 253, 255, 0.28);
+}
+
+/* 10) 铬黄碳墨 — 新粗野主义 / 活动海报 / 潮牌 */
+[data-theme="brutalist-chrome"] {
+  --bg: #ffcc12;
+  --surface: #fff3b8;
+  --fg: #121212;
+  --muted: #3b3518;
+  --accent: #f04424;
+  --accent-fg: #ffffff;
+  --secondary: #121212;
+  --border: #121212;
+}
+
+/* 11) 银杏骄阳 — 艺术海报 / 高冲击专题 */
+[data-theme="sunlit-ginkgo"] {
+  --bg: #fce61e;
+  --surface: #fff69e;
+  --fg: #0824a8;
+  --muted: #2d429e;
+  --accent: #e8340c;
+  --accent-fg: #ffffff;
+  --secondary: #0824a8;
+  --border: rgba(8, 36, 168, 0.25);
+}
+
+/* 12) 落日丁香 — 潮流文创 / 社交产品 */
+[data-theme="sunset-iris"] {
+  --bg: #f29b05;
+  --surface: #ffd27d;
+  --fg: #1e1433;
+  --muted: #4b3466;
+  --accent: #7a5ce6;
+  --accent-fg: #ffffff;
+  --secondary: #f2b6c6;
+  --border: rgba(30, 20, 51, 0.2);
+}
+
+/* 13) 草木霓虹 — 艺术展览 / 快闪实验站 */
+[data-theme="blazing-botanical"] {
+  --bg: #43991b;
+  --surface: #367d15;
+  --fg: #feee01;
+  --muted: rgba(254, 238, 1, 0.82);
+  --accent: #fd6ecb;
+  --accent-fg: #121212;
+  --secondary: #feee01;
+  --border: rgba(254, 238, 1, 0.3);
+}

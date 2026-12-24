@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Frontend AI Kit — 液态玻璃配色 · 现代组件栈 · 大厂布局规范</title>
+<meta name="description" content="13 套液态玻璃精选配色、10 个现代 Headless 前端组件库、6 大厂布局与间距规范，以及一键给 AI 套用的设计指令与 CSS Tokens。" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    background: var(--stage-bg, #02070a);
+    color: var(--stage-ink, #f4f8fb);
+    transition: background 0.55s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  /* =========================================================
+     GLOBAL AMBIENT LIQUID AURORA BACKDROP
+     ========================================================= */
+  .ambient-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.62;
+    transition: background 0.7s ease;
+    will-change: transform;
+  }
+  .ambient-orb.a {
+    width: 56vw; height: 56vw; max-width: 720px; max-height: 720px;
+    top: -18%; left: -12%;
+    background: var(--orb-a, #0297de);
+    animation: floatA 16s ease-in-out infinite alternate;
+  }
+  .ambient-orb.b {
+    width: 50vw; height: 50vw; max-width: 660px; max-height: 660px;
+    bottom: -16%; right: -10%;
+    background: var(--orb-b, #fc734d);
+    animation: floatB 19s ease-in-out infinite alternate;
+  }
+  .ambient-orb.c {
+    width: 38vw; height: 38vw; max-width: 520px; max-height: 520px;
+    top: 38%; left: 36%;
+    background: var(--orb-c, #055a9c);
+    opacity: 0.42;
+    animation: floatC 14s ease-in-out infinite alternate;
+  }
+  @keyframes floatA {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 40px) scale(1.12); }
+  }
+  @keyframes floatB {
+    0% { transform: translate(0, 0) scale(1.06); }
+    100% { transform: translate(-48px, -36px) scale(0.95); }
+  }
+  @keyframes floatC {
+    0% { transform: translate(0, 0) scale(0.96); }
+    100% { transform: translate(-36px, 42px) scale(1.1); }
+  }
+
+  /* =========================================================
+     GLASS SURFACE SYSTEM (DARK & LIGHT CRYSTAL MODES)
+     ========================================================= */
+  .glass-surface {
+    position: relative;
+    backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+    -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+    overflow: hidden;
+  }
+  .glass-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(260px circle at var(--mx, 25%) var(--my, 18%), rgba(255,255,255,0.34), transparent 64%),
+      linear-gradient(155deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.02) 44%, rgba(255,255,255,0.12) 100%);
+    pointer-events: none;
+  }
+  .glass-surface > * { position: relative; z-index: 1; }
+
+  body.mode-dark .glass-surface {
+    background: rgba(14, 17, 28, 0.40);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.46),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.34),
+      0 18px 40px -18px rgba(0, 0, 0, 0.48);
+  }
+  body.mode-dark .glass-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.38);
+    color: var(--stage-ink, #ffffff);
+  }
+
+  body.mode-light .glass-surface {
+    background: rgba(255, 255, 255, 0.50);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.08),
+      0 18px 36px -18px rgba(0, 0, 0, 0.20);
+  }
+  body.mode-light .glass-pill {
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.92), 0 4px 12px -6px rgba(0,0,0,0.14);
+    color: var(--stage-ink, #111111);
+  }
+
+  /* =========================================================
+     LAYOUT CONTAINER & FLOATING LIQUID GLASS NAV DOCK
+     ========================================================= */
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .nav-wrap {
+    position: sticky;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    z-index: 30;
+    margin-bottom: 24px;
+  }
+  .nav-dock {
+    border-radius: 999px;
+    padding: 8px 12px 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 750;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand-orb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--stage-accent, #fc734d);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.85), 0 0 14px var(--stage-accent, #fc734d);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-link {
+    text-decoration: none;
+    color: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    opacity: 0.85;
+    transition: background 0.16s ease, opacity 0.16s ease;
+  }
+  .nav-link:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .nav-gh {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--stage-accent, #fc734d);
+    color: var(--stage-accent-fg, #02070a);
+    box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.6), 0 6px 16px -6px rgba(0,0,0,0.35);
+    transition: transform 0.15s ease, filter 0.15s ease, background 0.35s ease;
+  }
+  .nav-gh:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+  /* =========================================================
+     HERO SECTION
+     ========================================================= */
+  .hero {
+    border-radius: 28px;
+    padding: 28px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+  @media (max-width: 840px) {
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+  }
+  .hero-lead {
+    font-size: 14px;
+    opacity: 0.84;
+    margin: 0 0 18px;
+    max-width: 560px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-primary {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--stage-accent, #fc734d);
+    color: var(--stage-accent-fg, #02070a);
+    box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.62), inset 0 -1px 2px rgba(0,0,0,0.22), 0 10px 24px -8px rgba(0,0,0,0.38);
+    transition: transform 0.16s ease, filter 0.16s ease, background 0.35s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-ghost {
+    appearance: none;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 650;
+    padding: 8px 15px;
+    border-radius: 999px;
+    transition: transform 0.15s ease;
+  }
+  .btn-ghost:hover { transform: translateY(-1px); }
+
+  /* Hero Right Active Theme Panel */
+  .active-theme-box {
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .active-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .active-name {
+    font-size: 17px;
+    font-weight: 750;
+    margin: 0;
+  }
+  .active-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .hero-droplets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .hero-drop {
+    appearance: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 16px;
+    transition: transform 0.16s ease;
+  }
+  .hero-drop:hover { transform: translateY(-3px) scale(1.03); }
+  .orb-3d {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    position: relative;
+    box-shadow:
+      inset 0 3px 6px rgba(255,255,255,0.8),
+      inset 0 -4px 8px rgba(0,0,0,0.3),
+      0 8px 18px -4px rgba(0,0,0,0.38);
+  }
+  .orb-3d::after {
+    content: "";
+    position: absolute;
+    top: 6px; left: 8px;
+    width: 12px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.82);
+    transform: rotate(-28deg);
+    filter: blur(0.4px);
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .drop-hex { font-size: 11px; font-weight: 700; }
+  .drop-label { font-size: 10.5px; opacity: 0.78; white-space: nowrap; }
+
+  /* =========================================================
+     SECTION HEADERS & FILTER PILLS
+     ========================================================= */
+  .section {
+    margin-bottom: 48px;
+    scroll-margin-top: 84px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+  }
+  .section-sub {
+    font-size: 13px;
+    opacity: 0.8;
+    margin: 0;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab {
+    appearance: none;
+    cursor: pointer;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.16s ease;
+  }
+  .tab.active {
+    background: var(--stage-accent, #fc734d) !important;
+    color: var(--stage-accent-fg, #02070a) !important;
+    border-color: transparent !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.55), 0 6px 16px -6px rgba(0,0,0,0.35);
+  }
+
+  /* =========================================================
+     SECTION 1: 13 LIQUID GLASS PALETTE CARDS
+     ========================================================= */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+    gap: 16px;
+  }
+  .p-card {
+    position: relative;
+    border-radius: 22px;
+    padding: 12px;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.36);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+  .p-card:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -14px rgba(0,0,0,0.46); }
+  .p-card.selected { box-shadow: 0 0 0 2.5px rgba(255,255,255,0.92), 0 22px 42px -14px rgba(0,0,0,0.5); }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(34px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-a { width: 156px; height: 156px; top: -48px; left: -36px; opacity: 0.95; }
+  .blob-b { width: 150px; height: 150px; bottom: -50px; right: -30px; opacity: 0.95; }
+  .blob-c { width: 112px; height: 112px; top: 36%; left: 48%; opacity: 0.85; }
+
+  .p-lens {
+    position: relative;
+    z-index: 2;
+    border-radius: 16px;
+    padding: 14px;
+    backdrop-filter: blur(22px) saturate(195%) brightness(1.05);
+    -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .p-lens::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(190px circle at var(--mx, 22%) var(--my, 16%), rgba(255,255,255,0.36), transparent 64%),
+      linear-gradient(160deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.02) 44%, rgba(255,255,255,0.14) 100%);
+    pointer-events: none;
+  }
+  .p-lens > * { position: relative; z-index: 1; }
+
+  .p-card.card-dark .p-lens {
+    background: rgba(16, 18, 28, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.52), inset 0 -1px 2px rgba(0,0,0,0.34);
+  }
+  .p-card.card-dark .p-chip {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.42);
+  }
+  .p-card.card-light .p-lens {
+    background: rgba(255, 255, 255, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.76);
+    box-shadow: inset 0 1.5px 1.5px rgba(255,255,255,0.92), inset 0 -1px 2px rgba(0,0,0,0.08);
+  }
+  .p-card.card-light .p-chip {
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.80);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.92);
+  }
+
+  .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .p-title { font-size: 15px; font-weight: 750; margin: 0; }
+  .p-id { font-size: 10.5px; opacity: 0.78; }
+  .p-badge { font-size: 10px; font-weight: 650; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .p-droplets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .p-chip {
+    appearance: none;
+    cursor: pointer;
+    border-radius: 13px;
+    padding: 7px 4px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: inherit;
+    transition: transform 0.15s ease;
+  }
+  .p-chip:hover { transform: translateY(-2px) scale(1.03); }
+  .mini-orb {
+    width: 24px; height: 24px; border-radius: 50%; position: relative;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.78), inset 0 -3px 5px rgba(0,0,0,0.28), 0 4px 10px -2px rgba(0,0,0,0.32);
+  }
+  .mini-orb::after {
+    content: ""; position: absolute; top: 3px; left: 5px; width: 8px; height: 4px;
+    border-radius: 50%; background: rgba(255,255,255,0.82); transform: rotate(-28deg);
+  }
+  .p-hex { font-size: 10px; font-weight: 700; line-height: 1.1; }
+  .p-cname { font-size: 9.5px; opacity: 0.8; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .p-use { font-size: 11px; opacity: 0.84; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-cta {
+    flex-shrink: 0; appearance: none; border: none; cursor: pointer;
+    font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 4px 12px -4px rgba(0,0,0,0.35);
+  }
+
+  /* =========================================================
+     SECTION 2: 10 OPEN-SOURCE COMPONENTS
+     ========================================================= */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .comp-card {
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease;
+  }
+  .comp-card:hover { transform: translateY(-2px); }
+  .comp-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .comp-title {
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0;
+  }
+  .comp-role {
+    font-size: 11.5px;
+    opacity: 0.78;
+    margin-top: 2px;
+  }
+  .comp-stars {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .comp-desc {
+    font-size: 12.5px;
+    opacity: 0.88;
+    margin: 0;
+    flex: 1;
+  }
+  .comp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .comp-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .cmd-btn {
+    appearance: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 10px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: transform 0.14s ease;
+  }
+  .cmd-btn:hover { transform: translateY(-1px); }
+  .link-row {
+    display: flex;
+    gap: 6px;
+  }
+  .ext-link {
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 5px 10px;
+    border-radius: 10px;
+    transition: transform 0.14s ease;
+  }
+  .ext-link:hover { transform: translateY(-1px); }
+
+  /* =========================================================
+     SECTION 3: 6 DESIGN SYSTEMS + VISUAL SPACING RAMP
+     ========================================================= */
+  .ds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .ds-card {
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ds-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ds-name { font-size: 16px; font-weight: 750; margin: 0; }
+  .ds-unit { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .ds-focus { font-size: 12.5px; font-weight: 650; opacity: 0.92; margin: 0; }
+  .ds-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12.5px;
+    opacity: 0.86;
+    flex: 1;
+  }
+  .ds-list li { margin-bottom: 4px; }
+
+  .spacing-ramp {
+    border-radius: 20px;
+    padding: 18px 20px;
+  }
+  .ramp-title {
+    font-size: 14px;
+    font-weight: 750;
+    margin: 0 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ramp-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+  .ramp-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .ramp-block {
+    width: 100%;
+    border-radius: 8px;
+    background: var(--stage-accent, #fc734d);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 4px 12px -4px rgba(0,0,0,0.3);
+    opacity: 0.88;
+    transition: background 0.35s ease;
+  }
+  .ramp-px { font-size: 11px; font-weight: 700; }
+  .ramp-note { font-size: 10px; opacity: 0.72; text-align: center; }
+
+  /* =========================================================
+     SECTION 4: AI PROMPT & CSS TOKENS WORKBENCH
+     ========================================================= */
+  .workbench {
+    border-radius: 22px;
+    padding: 20px;
+  }
+  .wb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .code-box {
+    border-radius: 14px;
+    padding: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+    margin: 0;
+  }
+  body.mode-dark .code-box {
+    background: rgba(6, 8, 14, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  body.mode-light .code-box {
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(0, 0, 0, 0.10);
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.76;
+    margin-top: 28px;
+  }
+  .footer a { color: inherit; }
+
+  /* Liquid Glass Toast */
+  .toast {
+    position: fixed;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 650;
+    background: rgba(16, 18, 28, 0.82);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(18px) saturate(190%);
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.48), 0 14px 30px -10px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body class="mode-dark">
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb a"></div>
+    <div class="ambient-orb b"></div>
+    <div class="ambient-orb c"></div>
+  </div>
+
+  <div class="container">
+    <!-- Floating Liquid Glass Navigation Dock -->
+    <div class="nav-wrap">
+      <nav class="nav-dock glass-surface">
+        <a class="brand" href="#top">
+          <span class="brand-orb"></span>
+          <span>Frontend AI Kit</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" href="#palettes">液态玻璃配色 (13)</a>
+          <a class="nav-link" href="#components">前端组件库 (10)</a>
+          <a class="nav-link" href="#design-systems">大厂布局规范 (6)</a>
+          <a class="nav-link" href="#ai-spec">AI 套用规范</a>
+          <a class="nav-gh" href="https://github.com/YaooGo/frontend-ai-kit" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero -->
+    <header id="top" class="hero glass-surface">
+      <div>
+        <span class="hero-kicker glass-pill">✦ Liquid Glass · Headless UI · 6 大厂规范沉淀</span>
+        <h1>给 AI 写前端直接套用的<br/>审美、配色与组件库指南</h1>
+        <p class="hero-lead">
+          融合 <strong>13 套液态玻璃精选配色</strong>、<strong>10 个现代无样式开源组件库</strong> 与 <strong>Apple / Google / Microsoft / IBM / Atlassian / Ant Design</strong> 六大设计系统布局间距铁律。点击下方任意色卡，全站实时切换折射氛围并生成对应 AI 指令。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="heroCopyPrompt">一键复制当前主题 AI 指令</button>
+          <button class="btn-ghost glass-pill mono" id="heroCopyTheme">data-theme="flux-dark"</button>
+        </div>
+      </div>
+
+      <div class="active-theme-box glass-surface" id="heroActiveBox"></div>
+    </header>
+
+    <!-- Section 1: 13 Liquid Glass Palettes -->
+    <section id="palettes" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">13 套液态玻璃配色方案</h2>
+          <p class="section-sub">点击卡片切换全站液态玻璃主题与下方 AI 提示词；点击液态色珠复制 Hex。</p>
+        </div>
+        <div class="tabs" id="paletteTabs">
+          <button class="tab glass-pill active" data-cat="all">全部 (13)</button>
+          <button class="tab glass-pill" data-cat="daily">日常高可用 (5)</button>
+          <button class="tab glass-pill" data-cat="landing">现代官网 / AI (4)</button>
+          <button class="tab glass-pill" data-cat="poster">高饱和海报 (4)</button>
+        </div>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </section>
+
+    <!-- Section 2: 10 Curated Open-Source Components -->
+    <section id="components" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">10 个现代前端开源组件库</h2>
+          <p class="section-sub">全部 MIT 协议、Headless / Unstyled 优先、与 Tailwind CSS / shadcn/ui 完美契合。</p>
+        </div>
+        <div class="tabs" id="compTabs">
+          <button class="tab glass-pill active" data-cat="all">全部 (10)</button>
+          <button class="tab glass-pill" data-cat="overlay">反馈与浮层 (2)</button>
+          <button class="tab glass-pill" data-cat="input">输入与表单 (4)</button>
+          <button class="tab glass-pill" data-cat="data">数据与动效 (3)</button>
+          <button class="tab glass-pill" data-cat="dnd">复杂交互 (1)</button>
+        </div>
+      </div>
+      <div class="comp-grid" id="compGrid"></div>
+    </section>
+
+    <!-- Section 3: 6 Design Systems -->
+    <section id="design-systems" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">6 大设计系统：布局与间距规范</h2>
+          <p class="section-sub">直达 Apple、Google、Microsoft、IBM、Atlassian、Ant Design 官方布局文档，提炼可直接落地的核心模数。</p>
+        </div>
+      </div>
+      <div class="ds-grid" id="dsGrid"></div>
+
+      <div class="spacing-ramp glass-surface">
+        <div class="ramp-title">
+          <span>统一 4px / 8px 间距阶梯（含 Fluent 2 光学微调）</span>
+          <span class="mono" style="font-size:11.5px;opacity:0.78;">tokens/design-tokens.css</span>
+        </div>
+        <div class="ramp-bars" id="rampBars"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: AI Prompt & CSS Tokens Workbench -->
+    <section id="ai-spec" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">AI 一键套用工作台</h2>
+          <p class="section-sub">自动同步你当前选中的配色方案，直接发给 Claude / Cursor / Codex / Antigravity 或写入项目 CSS。</p>
+        </div>
+      </div>
+      <div class="workbench glass-surface">
+        <div class="wb-head">
+          <div class="tabs" id="wbTabs">
+            <button class="tab glass-pill active" data-tab="prompt">AI 开发指令（Prompt）</button>
+            <button class="tab glass-pill" data-tab="css">CSS Tokens + 液态玻璃</button>
+          </div>
+          <button class="btn-primary" id="wbCopyBtn">复制当前内容</button>
+        </div>
+        <pre class="code-box" id="wbCode"></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        开源仓库：<a href="https://github.com/YaooGo/frontend-ai-kit" target="_blank" rel="noopener">github.com/YaooGo/frontend-ai-kit</a>
+        · MIT License · 欢迎 Star &amp; PR
+      </p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+<script>
+const PALETTES = [
+  {
+    id: "flux-dark", name: "深空电蓝橙", cat: "landing", catLabel: "现代官网",
+    mode: "dark", base: "#02070A", ink: "#F4F8FB",
+    orbA: "#0297DE", orbB: "#FC734D", orbC: "#055A9C",
+    accent: "#FC734D", accentFg: "#02070A", surface: "#0B161F",
+    use: "AI 视频/创意工具、高端深色 SaaS 官网",
+    colors: [["#02070A","Midnight"],["#0297DE","Electric Blue"],["#FC734D","Cantaloupe"]]
+  },
+  {
+    id: "sky-pink", name: "晴空热粉", cat: "landing", catLabel: "现代官网",
+    mode: "dark", base: "#046D9C", ink: "#FCFFFF",
+    orbA: "#0593C6", orbB: "#D83995", orbC: "#7EE2FF",
+    accent: "#D83995", accentFg: "#FCFFFF", surface: "rgba(252,255,255,0.14)",
+    use: "健康/生活方式 App、玻璃拟态 Hero",
+    colors: [["#0593C6","Sky Blue"],["#FCFFFF","White"],["#D83995","Hot Pink"]]
+  },
+  {
+    id: "solix-blue", name: "深蓝糖粉", cat: "landing", catLabel: "现代官网",
+    mode: "dark", base: "#071E5C", ink: "#FFFFFF",
+    orbA: "#09318D", orbB: "#FD91CC", orbC: "#3C7CFF",
+    accent: "#FD91CC", accentFg: "#09318D", surface: "rgba(255,255,255,0.08)",
+    use: "企业级安全/数据 SaaS（专业深蓝 + 高辨识粉 CTA）",
+    colors: [["#09318D","Deep Blue"],["#FFFFFF","Pure White"],["#FD91CC","Bubblegum"]]
+  },
+  {
+    id: "club-punk", name: "炽橙荧光朋克", cat: "landing", catLabel: "现代官网",
+    mode: "dark", base: "#B81D00", ink: "#FDFDFF",
+    orbA: "#F42902", orbB: "#CFF600", orbC: "#FF7847",
+    accent: "#CFF600", accentFg: "#121212", surface: "rgba(253,253,255,0.12)",
+    use: "Web3 / 潮牌 / 社区活动页（荧光黄绿 #CFF600）",
+    colors: [["#F42902","Red Orange"],["#FDFDFF","Snowy White"],["#CFF600","Yellow Punk"]]
+  },
+  {
+    id: "swiss-signal", name: "冷感工业红", cat: "daily", catLabel: "日常高可用",
+    mode: "light", base: "#DCDCE0", ink: "#111111",
+    orbA: "#FFFFFF", orbB: "#D53740", orbC: "#9A9AA6",
+    accent: "#D53740", accentFg: "#FFFFFF", surface: "#F7F7F7",
+    use: "瑞士极简、工具、设计工作室、文档站",
+    colors: [["#EAEAEA","冷感纸白"],["#111111","科技碳黑"],["#D53740","信号绯红"]]
+  },
+  {
+    id: "matcha-editorial", name: "羊皮纸抹茶", cat: "daily", catLabel: "日常高可用",
+    mode: "light", base: "#DDD0A8", ink: "#121212",
+    orbA: "#F7F1DA", orbB: "#A4CE46", orbC: "#C9BA86",
+    accent: "#A4CE46", accentFg: "#121212", surface: "#F2EBD4",
+    use: "博客、阅读笔记、独立开发者主页",
+    colors: [["#E7DBB8","羊皮纸米"],["#121212","书卷浓黑"],["#A4CE46","抹茶荧光绿"]]
+  },
+  {
+    id: "midnight-opera", name: "午夜电光紫", cat: "daily", catLabel: "日常高可用",
+    mode: "dark", base: "#090910", ink: "#E7E7E7",
+    orbA: "#715CB2", orbB: "#3A2C6B", orbC: "#C7C3DF",
+    accent: "#715CB2", accentFg: "#FFFFFF", surface: "#171724",
+    use: "暗黑 AI 工具、开发者平台、音乐艺术",
+    colors: [["#0E0E16","午夜深黑"],["#E7E7E7","银月冷白"],["#715CB2","电光紫罗兰"]]
+  },
+  {
+    id: "indigo-pop", name: "深靛蓝朱橘", cat: "daily", catLabel: "日常高可用",
+    mode: "light", base: "#DCE5F5", ink: "#1C2E54",
+    orbA: "#2E4980", orbB: "#F3693A", orbC: "#FFFFFF",
+    accent: "#F3693A", accentFg: "#FFFFFF", surface: "#F4F6FA",
+    use: "专业 SaaS、金融/效率产品官网",
+    colors: [["#2E4980","深雾靛蓝"],["#FFFFFF","月光白"],["#F3693A","热力朱橘"]]
+  },
+  {
+    id: "apricot-klein", name: "暖杏克莱因", cat: "daily", catLabel: "日常高可用",
+    mode: "light", base: "#EDC494", ink: "#1E2270",
+    orbA: "#F6D3A9", orbB: "#2E3192", orbC: "#817EA3",
+    accent: "#2E3192", accentFg: "#FFFFFF", surface: "#FBE5CA",
+    use: "展览官网、设计杂志、创意工作室",
+    colors: [["#F6D3A9","暖杏沙色"],["#817EA3","灰紫半调"],["#2E3192","克莱因蓝"]]
+  },
+  {
+    id: "brutalist-chrome", name: "铬黄碳墨", cat: "poster", catLabel: "高饱和海报",
+    mode: "light", base: "#F0B800", ink: "#121212",
+    orbA: "#FFCC12", orbB: "#F04424", orbC: "#FFF099",
+    accent: "#F04424", accentFg: "#FFFFFF", surface: "#FFF3B8",
+    use: "新粗野主义卡片、音乐节/潮牌活动页",
+    colors: [["#FFCC12","高饱和铬黄"],["#121212","碳素墨黑"],["#F04424","荧光朱橘"]]
+  },
+  {
+    id: "sunlit-ginkgo", name: "银杏骄阳", cat: "poster", catLabel: "高饱和海报",
+    mode: "light", base: "#F2D70A", ink: "#0824A8",
+    orbA: "#FCE61E", orbB: "#0824A8", orbC: "#E8340C",
+    accent: "#E8340C", accentFg: "#FFFFFF", surface: "#FFF69E",
+    use: "视觉海报、杂志封面、营销专题页",
+    colors: [["#FCE61E","骄阳黄"],["#0824A8","皇家钴蓝"],["#E8340C","朱砂红"]]
+  },
+  {
+    id: "sunset-iris", name: "落日丁香", cat: "poster", catLabel: "高饱和海报",
+    mode: "light", base: "#E68D00", ink: "#1D1333",
+    orbA: "#F29B05", orbB: "#7A5CE6", orbC: "#F2B6C6",
+    accent: "#7A5CE6", accentFg: "#FFFFFF", surface: "#FFD27D",
+    use: "潮流文创、社交/播客年轻化视觉",
+    colors: [["#F29B05","落日暖橙"],["#7A5CE6","电光丁香紫"],["#F2B6C6","樱花粉"]]
+  },
+  {
+    id: "blazing-botanical", name: "草木霓虹", cat: "poster", catLabel: "高饱和海报",
+    mode: "dark", base: "#275E0F", ink: "#FFFFFF",
+    orbA: "#43991B", orbB: "#FEEE01", orbC: "#FD6ECB",
+    accent: "#FD6ECB", accentFg: "#121212", surface: "#367D15",
+    use: "艺术展览、快闪实验页面",
+    colors: [["#43991B","草木鲜绿"],["#FEEE01","柠檬亮黄"],["#FD6ECB","泡泡糖粉"]]
+  }
+];
+
+const COMPONENTS = [
+  {
+    name: "Sonner", role: "消息弹窗（Toast）", cat: "overlay", stars: "13.6k",
+    repo: "https://github.com/emilkowalski/sonner", docs: "https://sonner.emilkowal.ski",
+    cmd: "npm i sonner", tags: ["React", "shadcn/ui", "Promise 状态"],
+    desc: "堆叠动效与滑动关闭手感极佳，支持 Promise loading→success/error 自动流转。"
+  },
+  {
+    name: "cmdk", role: "命令搜索面板（⌘K）", cat: "input", stars: "13.4k",
+    repo: "https://github.com/dip/cmdk", docs: "",
+    cmd: "npm i cmdk", tags: ["React", "Unstyled", "模糊搜索"],
+    desc: "原 pacocoursey/cmdk，内置模糊过滤排序、键盘导航、分组与嵌套子菜单。"
+  },
+  {
+    name: "input-otp", role: "验证码输入（OTP）", cat: "input", stars: "3.3k",
+    repo: "https://github.com/guilhermerodz/input-otp", docs: "https://input-otp.rodz.dev",
+    cmd: "npm i input-otp", tags: ["React", "Unstyled", "无障碍"],
+    desc: "单原生 <input> 驱动视觉多格渲染，完美避开粘贴、回删与短信自动填充坑。"
+  },
+  {
+    name: "NumberFlow", role: "数字滚动动效", cat: "data", stars: "7.9k",
+    repo: "https://github.com/barvian/number-flow", docs: "https://number-flow.barvian.me",
+    cmd: "npm i @number-flow/react", tags: ["React/Vue/Svelte", "Intl", "KPI 动效"],
+    desc: "里程表式丝滑数字过渡动画，原生支持货币、百分比、千分位与无障碍朗读。"
+  },
+  {
+    name: "Embla Carousel", role: "轮播图引擎", cat: "data", stars: "8.6k",
+    repo: "https://github.com/davidjerleke/embla-carousel", docs: "https://www.embla-carousel.com",
+    cmd: "npm i embla-carousel-react", tags: ["多框架/零依赖", "Headless", "插件化"],
+    desc: "零外部依赖、体积极轻，移动端触摸滑动物理感与精准度极佳，插件按需扩展。"
+  },
+  {
+    name: "dnd kit", role: "拖拽排序工具箱", cat: "dnd", stars: "18.0k",
+    repo: "https://github.com/clauderic/dnd-kit", docs: "http://dndkit.com",
+    cmd: "npm i @dnd-kit/core @dnd-kit/sortable", tags: ["React", "看板/排序", "无障碍"],
+    desc: "支持鼠标/触摸/键盘全无障碍拖拽与多种碰撞检测，适合列表、网格与跨容器看板。"
+  },
+  {
+    name: "React DayPicker", role: "日历 / 日期选择器", cat: "input", stars: "6.9k",
+    repo: "https://github.com/gpbl/react-day-picker", docs: "https://daypicker.dev",
+    cmd: "npm i react-day-picker", tags: ["React", "Range 选择", "国际化"],
+    desc: "支持单选、多选、日期范围与多月展示，轻松与 Tailwind / shadcn/ui 结合。"
+  },
+  {
+    name: "react-dropzone", role: "拖拽上传文件", cat: "input", stars: "11.0k",
+    repo: "https://github.com/react-dropzone/react-dropzone", docs: "https://react-dropzone.js.org/",
+    cmd: "npm i react-dropzone", tags: ["React Hook", "MIME 校验", "无 UI 耦合"],
+    desc: "基于 HTML5 Drag & Drop 的轻量 useDropzone Hook，内置类型、大小与数量校验。"
+  },
+  {
+    name: "TanStack Table", role: "表格 / 数据网格", cat: "data", stars: "28.8k",
+    repo: "https://github.com/TanStack/table", docs: "https://tanstack.com/table",
+    cmd: "npm i @tanstack/react-table", tags: ["React/Vue/Svelte/Solid", "Headless", "TS"],
+    desc: "业内最强 Headless 表格逻辑引擎，排序/筛选/分组/分页/列固定/虚拟滚动全覆盖。"
+  },
+  {
+    name: "Floating UI", role: "气泡提示 / 浮层定位", cat: "overlay", stars: "33.0k",
+    repo: "https://github.com/floating-ui/floating-ui", docs: "https://floating-ui.com",
+    cmd: "npm i @floating-ui/react", tags: ["多框架", "碰撞翻转", "交互 Hook"],
+    desc: "Popper.js 继任者，负责 Tooltip / Popover / Dropdown 的智能定位与无障碍交互。"
+  }
+];
+
+const DESIGN_SYSTEMS = [
+  {
+    name: "Apple HIG", unit: "安全区 + 视觉层级", focus: "人机界面布局指南",
+    url: "https://developer.apple.com/design/human-interface-guidelines/layout",
+    points: [
+      "严格适配 Safe Area 与内容边距，避开灵动岛/底部指示条",
+      "对齐表达平级关系，缩进表达从属关系",
+      "优先用留白分组与渐进式披露，减少重边框堆砌"
+    ]
+  },
+  {
+    name: "Material Design 3", unit: "3 大经典断点骨架", focus: "自适应页面布局（Canonical Layouts）",
+    url: "https://m3.material.io/foundations/layout/canonical-examples/overview",
+    points: [
+      "List-Detail（列表-详情）：小屏单栏跳转，大屏双栏联动",
+      "Supporting Pane（辅助面板）：编辑器+侧栏，小屏收为抽屉",
+      "Feed（信息流）：小屏单列，中大屏自动重排多列网格"
+    ]
+  },
+  {
+    name: "Microsoft Fluent 2", unit: "4px 基础步长", focus: "4px 间距体系 + 光学微调",
+    url: "https://fluent2.microsoft.design/layout",
+    points: [
+      "全局间距阶梯以 4px 为基本递增步长",
+      "保留 2 / 6 / 10px 微调值补偿图标内边距，保证视觉对齐",
+      "同一阶梯跨平台映射 Web(px) / iOS(pt) / Android(dp)"
+    ]
+  },
+  {
+    name: "IBM Carbon", unit: "13 级 rem Token", focus: "组件间距与流式间距标准",
+    url: "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview",
+    points: [
+      "$spacing-01 (2px) ~ $spacing-05 (16px) 专管组件内部",
+      "$spacing-06 (24px) ~ $spacing-13 (160px) 专管页面区块",
+      "提供 $fluid-spacing-01~04 随视口动态缩放"
+    ]
+  },
+  {
+    name: "Atlassian Design", unit: "8px 基准 (space.100)", focus: "项目间距 Token 管理规范",
+    url: "https://atlassian.design/foundations/spacing",
+    points: [
+      "以 8px = space.100 为基准，百分比倍数直观命名",
+      "space.025 (2px) / space.050 (4px) / space.200 (16px) ~ space.1000 (80px)",
+      "工程中强制用 Token 替代硬编码像素，便于统一维护"
+    ]
+  },
+  {
+    name: "Ant Design", unit: "8px + 24 栏栅格", focus: "24 栏中后台栅格布局系统",
+    url: "https://ant.design/docs/spec/layout",
+    urlCn: "https://ant.design/docs/spec/layout-cn",
+    points: [
+      "24 等分支持 2/3/4/6/8/12 多种列比，适合高密度中后台",
+      "同断点内列宽自适应、槽宽 Gutter 固定（推荐 16 + 8n）",
+      "支持响应式 Gutter：{ xs: 8, sm: 16, md: 24, lg: 32 }"
+    ]
+  }
+];
+
+const RAMP = [
+  { px: 2, h: 6, note: "微调" },
+  { px: 4, h: 10, note: "4px 基数" },
+  { px: 6, h: 14, note: "图标微调" },
+  { px: 8, h: 18, note: "8px 基准" },
+  { px: 12, h: 24, note: "组件内" },
+  { px: 16, h: 30, note: "默认槽宽" },
+  { px: 24, h: 40, note: "卡片/区块" },
+  { px: 32, h: 50, note: "模块间距" },
+  { px: 48, h: 64, note: "页面分段" },
+  { px: 64, h: 78, note: "Hero 留白" }
+];
+
+let activeId = PALETTES[0].id;
+let paletteCat = "all";
+let compCat = "all";
+let wbTab = "prompt";
+const toast = document.getElementById("toast");
+let toastTimer = null;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 1450);
+}
+
+function copyText(text, label) {
+  const done = () => showToast(label ? ("已复制 " + label) : ("已复制: " + text));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(done);
+  } else {
+    done();
+  }
+}
+
+function getActivePalette() {
+  return PALETTES.find(p => p.id === activeId) || PALETTES[0];
+}
+
+function buildPromptText(p) {
+  return `请遵循 Frontend AI Kit 规范开发前端界面：
+
+1. 色彩主题（当前选中：${p.name} / data-theme="${p.id}"）
+   - 60% 主底色：${p.colors[0][0]}（${p.colors[0][1]}）
+   - 30% 辅助/文字：${p.colors[1][0]}（${p.colors[1][1]}）
+   - 10% 点缀/CTA：${p.colors[2][0]}（${p.colors[2][1]}）
+   - 视觉质感：优先使用液态玻璃（Liquid Glass：高饱和 backdrop-filter + 顶边镜面高光 + 柔和背景光斑）与语义化 CSS 变量，正文满足 WCAG AA (≥4.5:1) 对比度。
+
+2. 布局与间距（6 大厂规范合集）
+   - 间距严格落在 4px / 8px 阶梯（组件内 4/8/12/16px，区块间 24/32/48px，图标光学微调可用 2/6/10px）。
+   - 页面骨架按 Material Design 3 选用 List-Detail / Supporting Pane / Feed；中后台采用 Ant Design 24 栏 + 固定槽宽 (16px/24px)。
+   - 遵循 Apple HIG：对齐表达平级、缩进表达从属，移动端预留 env(safe-area-inset-*) 安全区。
+
+3. 首选开源组件栈（按需引入，不手搓脆弱组件）
+   - Toast: sonner | 搜索面板: cmdk | 验证码: input-otp | 数字动效: @number-flow/react
+   - 轮播: embla-carousel-react | 拖拽: @dnd-kit/core | 日历: react-day-picker
+   - 上传: react-dropzone | 表格: @tanstack/react-table | 浮层定位: @floating-ui/react`;
+}
+
+function buildCssText(p) {
+  const isDark = p.mode === "dark";
+  return `/* 当前主题：${p.name} (${p.id}) */
+[data-theme="${p.id}"] {
+  --bg: ${p.base};
+  --surface: ${p.surface};
+  --fg: ${p.ink};
+  --accent: ${p.accent};
+  --accent-fg: ${p.accentFg};
+  --orb-a: ${p.orbA};
+  --orb-b: ${p.orbB};
+  --orb-c: ${p.orbC};
+}
+
+/* 液态玻璃通用类（Liquid Glass） */
+.liquid-glass {
+  border-radius: 22px;
+  background: ${isDark ? "rgba(14, 17, 28, 0.40)" : "rgba(255, 255, 255, 0.50)"};
+  border: 1px solid ${isDark ? "rgba(255, 255, 255, 0.22)" : "rgba(255, 255, 255, 0.78)"};
+  backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+  -webkit-backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
+  box-shadow: ${isDark
+    ? "inset 0 1px 1px rgba(255,255,255,0.48), inset 0 -1px 2px rgba(0,0,0,0.34), 0 18px 40px -18px rgba(0,0,0,0.48)"
+    : "inset 0 1.5px 1.5px rgba(255,255,255,0.94), inset 0 -1px 2px rgba(0,0,0,0.08), 0 18px 36px -18px rgba(0,0,0,0.20)"};
+}`;
+}
+
+function applyTheme(p) {
+  document.body.className = "mode-" + p.mode;
+  const r = document.documentElement.style;
+  r.setProperty("--stage-bg", p.base);
+  r.setProperty("--stage-ink", p.ink);
+  r.setProperty("--stage-accent", p.accent);
+  r.setProperty("--stage-accent-fg", p.accentFg);
+  r.setProperty("--orb-a", p.orbA);
+  r.setProperty("--orb-b", p.orbB);
+  r.setProperty("--orb-c", p.orbC);
+
+  document.getElementById("heroCopyTheme").textContent = `data-theme="${p.id}"`;
+
+  document.getElementById("heroActiveBox").innerHTML = `
+    <div class="active-meta">
+      <div>
+        <div style="font-size:11px;opacity:0.74;">当前实时液态玻璃主题</div>
+        <h3 class="active-name">${p.name}</h3>
+      </div>
+      <span class="active-id glass-pill">${p.catLabel}</span>
+    </div>
+    <div class="hero-droplets">
+      ${p.colors.map(([hex, label]) => `
+        <button class="hero-drop glass-pill" data-copy="${hex}" title="点击复制 ${hex}">
+          <span class="orb-3d" style="background:${hex};"></span>
+          <span class="drop-hex mono">${hex}</span>
+          <span class="drop-label">${label}</span>
+        </button>
+      `).join("")}
+    </div>
+    <div style="font-size:12px;opacity:0.84;">适用：${p.use}</div>
+  `;
+
+  renderWorkbench();
+}
+
+function renderPalettes() {
+  const list = paletteCat === "all" ? PALETTES : PALETTES.filter(p => p.cat === paletteCat);
+  document.getElementById("paletteGrid").innerHTML = list.map(p => `
+    <article class="p-card card-${p.mode} ${p.id === activeId ? "selected" : ""}" data-select="${p.id}" style="background:${p.base};color:${p.ink};">
+      <div class="blob blob-a" style="background:${p.orbA};"></div>
+      <div class="blob blob-b" style="background:${p.orbB};"></div>
+      <div class="blob blob-c" style="background:${p.orbC};"></div>
+      <div class="p-lens" style="color:${p.ink};">
+        <div class="p-head">
+          <div>
+            <h3 class="p-title">${p.name}</h3>
+            <span class="p-id mono">${p.id}</span>
+          </div>
+          <span class="p-badge p-chip" style="padding:2px 8px;border-radius:999px;pointer-events:none;">${p.catLabel}</span>
+        </div>
+        <div class="p-droplets">
+          ${p.colors.map(([hex, label]) => `
+            <button class="p-chip" data-copy="${hex}" title="复制 ${hex}">
+              <span class="mini-orb" style="background:${hex};"></span>
+              <span class="p-hex mono">${hex}</span>
+              <span class="p-cname">${label}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="p-foot">
+          <p class="p-use" title="${p.use}">${p.use}</p>
+          <button class="p-cta" data-copy='data-theme="${p.id}"' style="background:${p.accent};color:${p.accentFg};">复制</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderComponents() {
+  const list = compCat === "all" ? COMPONENTS : COMPONENTS.filter(c => c.cat === compCat);
+  document.getElementById("compGrid").innerHTML = list.map(c => `
+    <article class="comp-card glass-surface">
+      <div class="comp-top">
+        <div>
+          <h3 class="comp-title">${c.name}</h3>
+          <div class="comp-role">${c.role}</div>
+        </div>
+        <span class="comp-stars glass-pill">★ ${c.stars}</span>
+      </div>
+      <p class="comp-desc">${c.desc}</p>
+      <div class="comp-tags">
+        ${c.tags.map(t => `<span class="tag-pill glass-pill">${t}</span>`).join("")}
+      </div>
+      <div class="comp-footer">
+        <button class="cmd-btn glass-pill mono" data-copy="${c.cmd}" title="点击复制安装命令">${c.cmd}</button>
+        <div class="link-row">
+          <a class="ext-link glass-pill" href="${c.repo}" target="_blank" rel="noopener">GitHub ↗</a>
+          ${c.docs ? `<a class="ext-link glass-pill" href="${c.docs}" target="_blank" rel="noopener">文档 ↗</a>` : ""}
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderDesignSystems() {
+  document.getElementById("dsGrid").innerHTML = DESIGN_SYSTEMS.map(d => `
+    <article class="ds-card glass-surface">
+      <div class="ds-top">
+        <h3 class="ds-name">${d.name}</h3>
+        <span class="ds-unit glass-pill">${d.unit}</span>
+      </div>
+      <p class="ds-focus">${d.focus}</p>
+      <ul class="ds-list">
+        ${d.points.map(pt => `<li>${pt}</li>`).join("")}
+      </ul>
+      <div class="link-row" style="margin-top:4px;">
+        <a class="ext-link glass-pill" href="${d.url}" target="_blank" rel="noopener">官方文档 ↗</a>
+        ${d.urlCn ? `<a class="ext-link glass-pill" href="${d.urlCn}" target="_blank" rel="noopener">中文版 ↗</a>` : ""}
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("rampBars").innerHTML = RAMP.map(r => `
+    <div class="ramp-item">
+      <div class="ramp-block" style="height:${r.h}px;"></div>
+      <span class="ramp-px mono">${r.px}px</span>
+      <span class="ramp-note">${r.note}</span>
+    </div>
+  `).join("");
+}
+
+function renderWorkbench() {
+  const p = getActivePalette();
+  const code = wbTab === "prompt" ? buildPromptText(p) : buildCssText(p);
+  document.getElementById("wbCode").textContent = code;
+}
+
+/* Mouse-tracking specular glass sheen */
+document.addEventListener("pointermove", (e) => {
+  const el = e.target.closest(".glass-surface, .p-lens");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+  el.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+});
+
+document.addEventListener("click", (e) => {
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    e.stopPropagation();
+    copyText(copyBtn.getAttribute("data-copy"));
+    return;
+  }
+  const card = e.target.closest("[data-select]");
+  if (card) {
+    activeId = card.getAttribute("data-select");
+    applyTheme(getActivePalette());
+    renderPalettes();
+    showToast("已切换主题：" + getActivePalette().name);
+  }
+});
+
+document.getElementById("paletteTabs").addEventListener("click", (e) => {
+  const t = e.target.closest(".tab");
+  if (!t) return;
+  e.currentTarget.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  paletteCat = t.dataset.cat;
+  renderPalettes();
+});
+
+document.getElementById("compTabs").addEventListener("click", (e) => {
+  const t = e.target.closest(".tab");
+  if (!t) return;
+  e.currentTarget.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  compCat = t.dataset.cat;
+  renderComponents();
+});
+
+document.getElementById("wbTabs").addEventListener("click", (e) => {
+  const t = e.target.closest(".tab");
+  if (!t) return;
+  e.currentTarget.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  wbTab = t.dataset.tab;
+  renderWorkbench();
+});
+
+document.getElementById("heroCopyPrompt").addEventListener("click", () => {
+  copyText(buildPromptText(getActivePalette()), "当前主题 AI 指令");
+});
+document.getElementById("heroCopyTheme").addEventListener("click", () => {
+  copyText(`data-theme="${getActivePalette().id}"`);
+});
+document.getElementById("wbCopyBtn").addEventListener("click", () => {
+  const p = getActivePalette();
+  const txt = wbTab === "prompt" ? buildPromptText(p) : buildCssText(p);
+  copyText(txt, wbTab === "prompt" ? "AI 开发指令" : "CSS Tokens");
+});
+
+applyTheme(getActivePalette());
+renderPalettes();
+renderComponents();
+renderDesignSystems();
+</script>
+</body>
+</html>
