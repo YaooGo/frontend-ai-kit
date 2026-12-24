@@ -1,26 +1,74 @@
-/* 液态玻璃（Liquid Glass）通用工具类，可配合 tokens/design-tokens.css 直接套用 */
+/* ==========================================================================
+   磨砂液态玻璃（Frosted Liquid Glass）通用工具类
+   结合：深层漫反射模糊（38px）+ 蚀刻微粒磨砂噪点 + 柔和丝绒镜面棱线 + 同心圆角
+   ========================================================================== */
+
+:root {
+  --frost-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
 .liquid-glass {
+  --r-outer: var(--radius-2xl, 28px);
+  --r-pad: var(--space-150, 12px);
   position: relative;
-  border-radius: var(--radius-xl, 22px);
-  background: var(--glass-bg-dark, rgba(16, 18, 28, 0.34));
-  border: 1px solid var(--glass-border-dark, rgba(255, 255, 255, 0.24));
-  backdrop-filter: blur(var(--glass-blur, 22px)) saturate(var(--glass-saturate, 190%)) brightness(1.05);
-  -webkit-backdrop-filter: blur(var(--glass-blur, 22px)) saturate(var(--glass-saturate, 190%)) brightness(1.05);
+  border-radius: var(--r-outer);
+  background: var(--glass-bg-dark, rgba(16, 20, 30, 0.48));
+  border: 1px solid var(--glass-border-dark, rgba(255, 255, 255, 0.20));
+  backdrop-filter: blur(var(--glass-blur, 38px)) saturate(var(--glass-saturate, 168%)) contrast(1.03) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 38px)) saturate(var(--glass-saturate, 168%)) contrast(1.03) brightness(1.04);
   box-shadow: var(--glass-specular-dark);
   overflow: hidden;
 }
 
+/* 柔和丝绒镜面折射层 */
 .liquid-glass::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.14) 100%);
+  background:
+    radial-gradient(260px circle at var(--mx, 24%) var(--my, 18%), rgba(255, 255, 255, 0.22), transparent 68%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0.11) 100%);
   pointer-events: none;
+  z-index: 0;
 }
 
+/* 细腻磨砂微粒层（消除纯 blur 塑料感） */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--frost-noise);
+  background-size: 140px 140px;
+  opacity: 0.085;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 浅色瓷感磨砂变体 */
 .liquid-glass--light {
-  background: var(--glass-bg-light, rgba(255, 255, 255, 0.44));
-  border-color: var(--glass-border-light, rgba(255, 255, 255, 0.72));
+  background: var(--glass-bg-light, rgba(255, 255, 255, 0.58));
+  border-color: var(--glass-border-light, rgba(255, 255, 255, 0.78));
   box-shadow: var(--glass-specular-light);
+}
+
+/* 通透液态变体（如局部小胶囊需要更低雾度时可选） */
+.liquid-glass--clear {
+  backdrop-filter: blur(18px) saturate(205%) brightness(1.06);
+  -webkit-backdrop-filter: blur(18px) saturate(205%) brightness(1.06);
+}
+.liquid-glass--clear::after {
+  opacity: 0;
+}
+
+/* 同心内层容器（严格 r = R - p） */
+.liquid-glass > .liquid-glass__inner {
+  border-radius: calc(var(--r-outer) - var(--r-pad));
 }

@@ -48,15 +48,15 @@
   --r-pad: var(--space-200);
   --r-inner: calc(var(--r-outer) - var(--r-pad));
 
-  /* 液态玻璃（Liquid Glass）通用折射与高光变量 */
-  --glass-blur: 22px;
-  --glass-saturate: 190%;
-  --glass-bg-dark: rgba(16, 18, 28, 0.34);
-  --glass-bg-light: rgba(255, 255, 255, 0.44);
-  --glass-border-dark: rgba(255, 255, 255, 0.24);
-  --glass-border-light: rgba(255, 255, 255, 0.72);
-  --glass-specular-dark: inset 0 1px 1px rgba(255, 255, 255, 0.52), inset 0 -1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
-  --glass-specular-light: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92), inset 0 -1px 2px rgba(0, 0, 0, 0.08), 0 12px 28px -14px rgba(0, 0, 0, 0.22);
+  /* 磨砂液态玻璃（Frosted Liquid Glass）通用漫反射与高光变量 */
+  --glass-blur: 38px;
+  --glass-saturate: 168%;
+  --glass-bg-dark: rgba(16, 20, 30, 0.48);
+  --glass-bg-light: rgba(255, 255, 255, 0.58);
+  --glass-border-dark: rgba(255, 255, 255, 0.20);
+  --glass-border-light: rgba(255, 255, 255, 0.78);
+  --glass-specular-dark: inset 0 1px 0.5px rgba(255, 255, 255, 0.44), inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 -1px 2px rgba(0, 0, 0, 0.30), 0 14px 30px -14px rgba(0, 0, 0, 0.46);
+  --glass-specular-light: inset 0 1.5px 1px rgba(255, 255, 255, 0.94), inset 0 -1px 2px rgba(0, 0, 0, 0.06), 0 14px 28px -14px rgba(0, 0, 0, 0.20);
 
   /* 通用功能语义色（Toast / 表单校验） */
   --status-success: #16a34a;
