@@ -88,3 +88,4 @@
 2. **页面骨架**：按 Material Design 3 的 **List-Detail / Supporting Pane / Feed** 三种模式设计响应式断点切换，避免只做简单等比缩放。
 3. **中后台栅格**：复杂表单和看板采用 Ant Design 的 **24 栏 + 固定 Gutter（16px / 24px）** 思路。
 4. **视觉与安全区**：遵循 Apple HIG 的留白分组、渐进披露与移动端 `env(safe-area-inset-*)` 安全区适配。
+5. **同心圆角法则（`r = R - p`）**：嵌套容器严格满足 `内圆角 = 外圆角 - 内边距`（例如外框 `32px`、内边距 `8px` → 内卡片 `24px` → 再内嵌 `8px` → 胶囊 `16px`；或 `32 - 16 = 16`、`16 - 8 = 8`），用 `calc(var(--radius-outer) - var(--padding))` 保证拐角视觉等距。

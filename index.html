@@ -205,8 +205,8 @@
      HERO SECTION
      ========================================================= */
   .hero {
-    border-radius: 28px;
-    padding: 28px;
+    border-radius: 32px;
+    padding: 20px;
     margin-bottom: 40px;
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -268,9 +268,9 @@
   }
   .btn-ghost:hover { transform: translateY(-1px); }
 
-  /* Hero Right Active Theme Panel */
+  /* Hero Right Active Theme Panel (r = 32 - 20 = 12px concentric) */
   .active-theme-box {
-    border-radius: 22px;
+    border-radius: 12px;
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -393,7 +393,7 @@
   }
   .p-card {
     position: relative;
-    border-radius: 22px;
+    border-radius: 28px;
     padding: 12px;
     overflow: hidden;
     isolation: isolate;
@@ -625,8 +625,84 @@
   .ds-list li { margin-bottom: 4px; }
 
   .spacing-ramp {
-    border-radius: 20px;
+    border-radius: 24px;
     padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .concentric-lab {
+    border-radius: 28px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 800px) {
+    .concentric-lab { grid-template-columns: 1fr; }
+  }
+  .lab-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lab-slider-row {
+    display: grid;
+    grid-template-columns: 96px 1fr 48px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .lab-slider-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--stage-accent, #fc734d);
+    cursor: pointer;
+  }
+  .lab-formula {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .lab-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .lab-outer {
+    width: 100%;
+    max-width: 340px;
+    border: 2px solid var(--stage-accent, #fc734d);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.5), 0 16px 32px -16px rgba(0,0,0,0.35);
+    transition: border-radius 0.18s ease, padding 0.18s ease;
+  }
+  .lab-inner {
+    padding: 16px;
+    min-height: 118px;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-radius 0.18s ease;
+  }
+  .lab-inner-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    background: var(--stage-accent, #fc734d);
+    color: var(--stage-accent-fg, #02070a);
+    transition: border-radius 0.18s ease;
   }
   .ramp-title {
     font-size: 14px;
@@ -665,8 +741,8 @@
      SECTION 4: AI PROMPT & CSS TOKENS WORKBENCH
      ========================================================= */
   .workbench {
-    border-radius: 22px;
-    padding: 20px;
+    border-radius: 28px;
+    padding: 16px;
   }
   .wb-head {
     display: flex;
@@ -677,7 +753,7 @@
     margin-bottom: 14px;
   }
   .code-box {
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 16px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
@@ -821,6 +897,53 @@
           <span class="mono" style="font-size:11.5px;opacity:0.78;">tokens/design-tokens.css</span>
         </div>
         <div class="ramp-bars" id="rampBars"></div>
+      </div>
+
+      <div class="concentric-lab glass-surface">
+        <div class="lab-controls">
+          <div class="ramp-title" style="margin-bottom:2px;">
+            <span>01 · 同心圆角法则（Concentric Border Radius）</span>
+            <span class="mono glass-pill" style="font-size:11px;padding:2px 9px;border-radius:999px;">r = R − p</span>
+          </div>
+          <p class="section-sub" style="margin:0 0 4px;">
+            嵌套卡片、弹窗内嵌输入框与按钮，必须满足 <strong>内圆角 = 外圆角 − 内边距</strong>，内外圆弧圆心重合，拐角厚度才会处处均匀不显廉价。
+          </p>
+          <div class="tabs" id="radiusPresets">
+            <button class="tab glass-pill active" data-r="32" data-p="8">R32 / p8 → r24</button>
+            <button class="tab glass-pill" data-r="32" data-p="16">R32 / p16 → r16</button>
+            <button class="tab glass-pill" data-r="28" data-p="12">R28 / p12 → r16</button>
+            <button class="tab glass-pill" data-r="16" data-p="8">R16 / p8 → r8</button>
+          </div>
+          <div class="lab-slider-row">
+            <span>外圆角 R</span>
+            <input type="range" id="rangeR" min="12" max="44" step="2" value="32" />
+            <span class="mono" id="valR">32px</span>
+          </div>
+          <div class="lab-slider-row">
+            <span>内边距 p</span>
+            <input type="range" id="rangeP" min="4" max="24" step="2" value="8" />
+            <span class="mono" id="valP">8px</span>
+          </div>
+          <div class="lab-formula glass-pill mono">
+            <span id="labEq">r = 32 - 8 = 24px（同心）</span>
+            <div style="display:flex;gap:6px;">
+              <button class="tab glass-pill" id="toggleBadRadius" style="padding:3px 9px;font-size:11px;">对比非同心</button>
+              <button class="tab glass-pill" id="copyRadiusCss" style="padding:3px 9px;font-size:11px;">复制 CSS</button>
+            </div>
+          </div>
+        </div>
+        <div class="lab-stage">
+          <div class="lab-outer" id="labOuter">
+            <div class="lab-inner" id="labInner">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong style="font-size:13px;" id="labBadge">同心圆角预览</strong>
+                <span class="mono" style="font-size:11px;opacity:0.85;" id="labDetail">R32 · p8 · r24</span>
+              </div>
+              <div style="font-size:11.5px;opacity:0.8;">观察四角斜向间隙是否与上下左右边距保持完全一致的弧度呼吸感。</div>
+              <div class="lab-inner-btn" id="labInnerBtn">内层按钮 (r = max(8, r - 8))</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1136,6 +1259,7 @@ function buildPromptText(p) {
    - 间距严格落在 4px / 8px 阶梯（组件内 4/8/12/16px，区块间 24/32/48px，图标光学微调可用 2/6/10px）。
    - 页面骨架按 Material Design 3 选用 List-Detail / Supporting Pane / Feed；中后台采用 Ant Design 24 栏 + 固定槽宽 (16px/24px)。
    - 遵循 Apple HIG：对齐表达平级、缩进表达从属，移动端预留 env(safe-area-inset-*) 安全区。
+   - 严格遵守同心圆角法则（Concentric Radius）：任何嵌套容器满足 r_inner = max(0, R_outer - padding)，如 R32/p8→r24、R32/p16→r16、R28/p12→r16，推荐 border-radius: calc(var(--r-outer) - var(--r-pad))。
 
 3. 首选开源组件栈（按需引入，不手搓脆弱组件）
    - Toast: sonner | 搜索面板: cmdk | 验证码: input-otp | 数字动效: @number-flow/react
@@ -1157,9 +1281,12 @@ function buildCssText(p) {
   --orb-c: ${p.orbC};
 }
 
-/* 液态玻璃通用类（Liquid Glass） */
+/* 液态玻璃通用类（Liquid Glass）+ 同心圆角公式（r = R - p） */
 .liquid-glass {
-  border-radius: 22px;
+  --r-outer: 28px;
+  --r-pad: 12px;
+  border-radius: var(--r-outer);
+  padding: var(--r-pad);
   background: ${isDark ? "rgba(14, 17, 28, 0.40)" : "rgba(255, 255, 255, 0.50)"};
   border: 1px solid ${isDark ? "rgba(255, 255, 255, 0.22)" : "rgba(255, 255, 255, 0.78)"};
   backdrop-filter: blur(24px) saturate(195%) brightness(1.05);
@@ -1167,6 +1294,9 @@ function buildCssText(p) {
   box-shadow: ${isDark
     ? "inset 0 1px 1px rgba(255,255,255,0.48), inset 0 -1px 2px rgba(0,0,0,0.34), 0 18px 40px -18px rgba(0,0,0,0.48)"
     : "inset 0 1.5px 1.5px rgba(255,255,255,0.94), inset 0 -1px 2px rgba(0,0,0,0.08), 0 18px 36px -18px rgba(0,0,0,0.20)"};
+}
+.liquid-glass > .inner {
+  border-radius: calc(var(--r-outer) - var(--r-pad)); /* 16px 严格同心 */
 }`;
 }
 
@@ -1362,10 +1492,66 @@ document.getElementById("wbCopyBtn").addEventListener("click", () => {
   copyText(txt, wbTab === "prompt" ? "AI 开发指令" : "CSS Tokens");
 });
 
+/* Concentric Border Radius Interactive Lab */
+let showBadRadius = false;
+const rangeR = document.getElementById("rangeR");
+const rangeP = document.getElementById("rangeP");
+
+function updateConcentricLab() {
+  const R = Number(rangeR.value);
+  const p = Number(rangeP.value);
+  const exactR = Math.max(0, R - p);
+  const displayR = showBadRadius ? Math.max(4, Math.min(R, exactR === R ? R - 4 : R)) : exactR;
+  const btnR = Math.max(6, displayR - 8);
+
+  document.getElementById("valR").textContent = R + "px";
+  document.getElementById("valP").textContent = p + "px";
+  document.getElementById("labOuter").style.borderRadius = R + "px";
+  document.getElementById("labOuter").style.padding = p + "px";
+  document.getElementById("labInner").style.borderRadius = displayR + "px";
+  document.getElementById("labInnerBtn").style.borderRadius = btnR + "px";
+
+  document.getElementById("labEq").textContent = showBadRadius
+    ? `❌ 非同心：外 R${R} / 内 r${displayR}（与外圆角同值，拐角失衡）`
+    : `✅ 同心：r = ${R} - ${p} = ${exactR}px`;
+  document.getElementById("labBadge").textContent = showBadRadius ? "非同心反例（拐角发胀）" : "严格同心圆角";
+  document.getElementById("labDetail").textContent = `R${R} · p${p} · r${displayR}`;
+  document.getElementById("labInnerBtn").textContent = `内层按钮 (r = ${btnR}px)`;
+}
+
+rangeR.addEventListener("input", updateConcentricLab);
+rangeP.addEventListener("input", updateConcentricLab);
+
+document.getElementById("radiusPresets").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  e.currentTarget.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  showBadRadius = false;
+  document.getElementById("toggleBadRadius").classList.remove("active");
+  rangeR.value = btn.dataset.r;
+  rangeP.value = btn.dataset.p;
+  updateConcentricLab();
+});
+
+document.getElementById("toggleBadRadius").addEventListener("click", (e) => {
+  showBadRadius = !showBadRadius;
+  e.currentTarget.classList.toggle("active", showBadRadius);
+  updateConcentricLab();
+});
+
+document.getElementById("copyRadiusCss").addEventListener("click", () => {
+  const R = Number(rangeR.value);
+  const p = Number(rangeP.value);
+  const css = `.outer {\n  --r-outer: ${R}px;\n  --r-pad: ${p}px;\n  border-radius: var(--r-outer);\n  padding: var(--r-pad);\n}\n.inner {\n  border-radius: calc(var(--r-outer) - var(--r-pad)); /* ${Math.max(0, R - p)}px */\n}`;
+  copyText(css, "同心圆角 CSS");
+});
+
 applyTheme(getActivePalette());
 renderPalettes();
 renderComponents();
 renderDesignSystems();
+updateConcentricLab();
 </script>
 </body>
 </html>

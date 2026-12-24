@@ -35,12 +35,18 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 
-  /* 圆角与边框 */
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* 圆角与同心圆角公式（r = R - p） */
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 22px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
   --radius-pill: 9999px;
+  /* 用法：外容器设置 --r-outer 与 --r-pad，内层自动 calc(var(--r-outer) - var(--r-pad)) */
+  --r-outer: var(--radius-3xl);
+  --r-pad: var(--space-200);
+  --r-inner: calc(var(--r-outer) - var(--r-pad));
 
   /* 液态玻璃（Liquid Glass）通用折射与高光变量 */
   --glass-blur: 22px;

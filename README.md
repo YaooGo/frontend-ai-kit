@@ -5,10 +5,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Liquid%20Glass%20Hub-ff6b4a)](https://yaoogo.github.io/frontend-ai-kit/)
 
-**在线液态玻璃交互预览**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/)
+- **在线液态玻璃交互预览**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/)
 
 - 点击任意 **13 套液态玻璃色卡** 即可实时切换全站折射主题，并一键复制对应的 **AI 开发指令（Prompt）** 或 **CSS Tokens**。
-- 内置全部 **10 个现代前端开源组件库**（GitHub 链接 + 文档 + 安装命令复制）与 **6 大设计系统官方布局间距规范**。
+- 内置全部 **10 个现代前端开源组件库**（GitHub 链接 + 文档 + 安装命令复制）、**6 大设计系统官方布局间距规范**，以及交互式 **同心圆角法则（`r = R - p`）** 演示器。
 
 ---
 
