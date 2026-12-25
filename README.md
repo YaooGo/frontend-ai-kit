@@ -1,14 +1,14 @@
 # Frontend AI Kit
 
-> 一套可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端审美、液态玻璃配色、现代开源组件栈与大厂布局间距规范合集。
+> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **Swiss-Fintech 极简中性基调**、**19 个精选开源组件与微交互动效库**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套场景配色方案**。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Live Preview](https://img.shields.io/badge/Live%20Demo-Liquid%20Glass%20Hub-ff6b4a)](https://yaoogo.github.io/frontend-ai-kit/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
+[![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-272e3f)](https://yaoogo.github.io/frontend-ai-kit/)
 
-- **在线液态玻璃交互预览**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/)
+**在线交互索引站**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/)
 
-- 点击任意 **13 套液态玻璃色卡** 即可实时切换全站折射主题，并一键复制对应的 **AI 开发指令（Prompt）** 或 **CSS Tokens**。
-- 内置全部 **10 个现代前端开源组件库**（GitHub 链接 + 文档 + 安装命令复制）、**6 大设计系统官方布局间距规范**，以及交互式 **同心圆角法则（`r = R - p`）** 演示器。
+- 全站采用克制的 **浅灰白中性层次（`#F4F5F8` 画布 / `#FFFFFF` 卡片 / `#F3F5F9` 嵌套凹槽 / `#272E3F` 深石板按钮）+ 严格同心圆角（`r = R − p`）**。
+- 完整收录 **10 个基础无样式组件库** + **10 个微交互与动效开源库**（共 19 个去重 MIT 项目，含 `interior` 免费 MCP）+ **6 大厂布局间距规范** + **14 套精选配色**，支持一键复制安装命令与 AI 开发指令。
 
 ---
 
@@ -16,37 +16,56 @@
 
 | 文件 | 说明 |
 | :--- | :--- |
-| [index.html](./index.html) | 零依赖单页交互展示站（液态玻璃色卡 + 组件库 + 布局规范 + AI 指令生成器） |
+| [index.html](./index.html) | 零依赖单页交互工作台（克制极简风格：组件库 + 微交互动效 + 大厂布局与同心圆角演示 + 配色标本 + AI 指令生成） |
 | [FRONTEND_AI_SPEC.md](./FRONTEND_AI_SPEC.md) | **AI 前端开发总规范**（直接 `@` 引用或粘贴给 AI 套用） |
-| [PALETTES.md](./PALETTES.md) | **13 套精选配色方案图鉴**（60-30-10 角色与防踩坑指南） |
-| [DESIGN_SYSTEMS.md](./DESIGN_SYSTEMS.md) | **6 大厂布局与间距规范精要**（Apple / Google / Microsoft / IBM / Atlassian / AntD） |
-| [tokens/design-tokens.css](./tokens/design-tokens.css) | 统一 4px/8px 间距、安全区与 13 套 `[data-theme]` 语义 CSS 变量 |
-| [tokens/liquid-glass.css](./tokens/liquid-glass.css) | 液态玻璃（Liquid Glass）通用折射与镜面高光工具类 |
+| [DESIGN_SYSTEMS.md](./DESIGN_SYSTEMS.md) | **6 大厂布局与间距规范 + 同心圆角法则** |
+| [PALETTES.md](./PALETTES.md) | **14 套精选配色方案图鉴**（含默认极简石板白 + 13 套主题配色） |
+| [tokens/design-tokens.css](./tokens/design-tokens.css) | 统一 4px/8px 间距、同心圆角公式与 14 套 `[data-theme]` 语义 CSS 变量 |
+| [tokens/liquid-glass.css](./tokens/liquid-glass.css) | 可选磨砂玻璃（Frosted Glass）工具类 |
 
 ---
 
-## 一、10 个现代前端开源组件库（全部 MIT 协议）
+## 一、基础无样式组件库（10 个 · Headless / Unstyled）
 
-偏重 **Headless / Unstyled + TypeScript + 无障碍（a11y）**，可与 Tailwind CSS / `shadcn/ui` 无缝组合：
+偏重 **Headless + TypeScript + 无障碍（a11y）**，全部 MIT 协议，适合配合 Tailwind CSS / `shadcn/ui`：
 
 | # | 分类 | 项目名称 | GitHub 仓库 | 官网 / 文档 | Stars | 框架支持 | 安装命令 |
 | :-: | :--- | :--- | :--- | :--- | --: | :--- | :--- |
 | 1 | 消息弹窗 | **Sonner** | [emilkowalski/sonner](https://github.com/emilkowalski/sonner) | [sonner.emilkowal.ski](https://sonner.emilkowal.ski) | 13.6k | React | `npm i sonner` |
 | 2 | 搜索面板 | **cmdk** | [dip/cmdk](https://github.com/dip/cmdk) \* | — | 13.4k | React | `npm i cmdk` |
 | 3 | 验证码输入 | **input-otp** | [guilhermerodz/input-otp](https://github.com/guilhermerodz/input-otp) | [input-otp.rodz.dev](https://input-otp.rodz.dev) | 3.3k | React | `npm i input-otp` |
-| 4 | 数字滚动 | **NumberFlow** | [barvian/number-flow](https://github.com/barvian/number-flow) | [number-flow.barvian.me](https://number-flow.barvian.me) | 7.9k | React / Vue / Svelte / JS | `npm i @number-flow/react` |
+| 4 | 数字滚动 | **NumberFlow** | [barvian/number-flow](https://github.com/barvian/number-flow) | [number-flow.barvian.me](https://number-flow.barvian.me) | 8.0k | React / Vue / Svelte / JS | `npm i @number-flow/react` |
 | 5 | 轮播图 | **Embla Carousel** | [davidjerleke/embla-carousel](https://github.com/davidjerleke/embla-carousel) | [embla-carousel.com](https://www.embla-carousel.com) | 8.6k | Vanilla / React / Vue / Svelte / Solid | `npm i embla-carousel-react` |
-| 6 | 拖拽排序 | **dnd kit** | [clauderic/dnd-kit](https://github.com/clauderic/dnd-kit) | [dndkit.com](http://dndkit.com) | 18.0k | React（新版支持多框架） | `npm i @dnd-kit/core @dnd-kit/sortable` |
+| 6 | 拖拽排序 | **dnd kit** | [clauderic/dnd-kit](https://github.com/clauderic/dnd-kit) | [dndkit.com](http://dndkit.com) | 18.0k | React（新版多框架） | `npm i @dnd-kit/core @dnd-kit/sortable` |
 | 7 | 日历 / 日期 | **React DayPicker** | [gpbl/react-day-picker](https://github.com/gpbl/react-day-picker) | [daypicker.dev](https://daypicker.dev) | 6.9k | React | `npm i react-day-picker` |
 | 8 | 文件上传 | **react-dropzone** | [react-dropzone/react-dropzone](https://github.com/react-dropzone/react-dropzone) | [react-dropzone.js.org](https://react-dropzone.js.org/) | 11.0k | React | `npm i react-dropzone` |
 | 9 | 表格 / 网格 | **TanStack Table** | [TanStack/table](https://github.com/TanStack/table) | [tanstack.com/table](https://tanstack.com/table) | 28.8k | React / Vue / Svelte / Solid / TS | `npm i @tanstack/react-table` |
 | 10 | 气泡 / 定位 | **Floating UI** | [floating-ui/floating-ui](https://github.com/floating-ui/floating-ui) | [floating-ui.com](https://floating-ui.com) | 33.0k | Vanilla / React / Vue / RN | `npm i @floating-ui/react` |
 
-> \* 原 `pacocoursey/cmdk` 已迁移至 `dip/cmdk`，原地址自动跳转。
+> \* 原 `pacocoursey/cmdk` 已迁移至 `dip/cmdk`，旧链接自动跳转。
 
 ---
 
-## 二、6 大设计系统：布局与间距规范
+## 二、微交互与动效开源库（10 个 · 撒花 / 滚动 / 加载 / 动态图标 / 流光边框）
+
+全部 MIT 协议，专为提升「点击后那半秒」的细腻手感与细节完成度：
+
+| # | 场景 | 项目名称 | GitHub 仓库 | 官网 / 文档 | Stars | 特点与接入方式 |
+| :-: | :--- | :--- | :--- | :--- | --: | :--- |
+| 1 | 点后微交互 + MCP | **interior** | [ddoemonn/interior](https://github.com/ddoemonn/interior) | [interior.dev](https://interior.dev) | 1.3k | 专注「点完那半秒」的 React 微交互，单文件复制即用，带免费 MCP：`claude mcp add --transport http interior https://www.interior.dev/api/mcp` |
+| 2 | 数字滚动 | **NumberFlow** | [barvian/number-flow](https://github.com/barvian/number-flow) | [number-flow.barvian.me](https://number-flow.barvian.me) | 8.0k | 每一位像计数器一样丝滑滚动，支持 React / Vue / Svelte / JS：`npm i @number-flow/react` |
+| 3 | 撒花 / 奖励反馈 | **react-rewards** | [thedevelobear/react-rewards](https://github.com/thedevelobear/react-rewards) | [Demo](https://thedevelobear.github.io/react-rewards/) | 1.7k | 完成动作时触发撒花、气球、表情粒子奖励：`npm i react-rewards` |
+| 4 | 纯 CSS 加载动画 | **SpinKit** | [tobiasahlin/SpinKit](https://github.com/tobiasahlin/SpinKit) | [tobiasahlin.com/spinkit](http://tobiasahlin.com/spinkit/) | 19.3k | 经典纯 CSS 加载指示器合集，替代呆板转圈：`npm i spinkit` |
+| 5 | 动态 Lucide 图标 | **lucide-animated** | [pqoqubbw/icons](https://github.com/pqoqubbw/icons) | [lucide-animated.com](https://lucide-animated.com) | 8.4k | 悬浮即有细腻动效的 Lucide 图标集，支持 shadcn CLI / 复制即用 |
+| 6 | 动态天气图标 | **Meteocons** | [basmilius/meteocons](https://github.com/basmilius/meteocons) | [meteocons.com](https://meteocons.com) | 1.7k | 手绘动态 SVG / Lottie 天气图标（太阳转、云飘、雨下）：`npm i @bybas/weather-icons` |
+| 7 | 纯 CSS 属性微交互 | **Micron** | [webkul/micron](https://github.com/webkul/micron) | [webkul.github.io/micron](https://webkul.github.io/micron/) | 2.3k | 通过 `data-micron` 属性即可触发抖动、弹跳、果冻效果：`npm i webkul-micron` |
+| 8 | 流光边框 / 动效组件 | **Magic UI** | [magicuidesign/magicui](https://github.com/magicuidesign/magicui) | [magicui.design](https://magicui.design) | 24.5k | 设计工程师动效组件库（流光边框、光晕按钮、Marquee 等），shadcn 复制即用 |
+| 9 | 丝滑动效 UI 套件 | **SmoothUI** | [educlopez/smoothui](https://github.com/educlopez/smoothui) | [smoothui.dev](https://smoothui.dev) | 1.2k | 基于 React + Tailwind + Motion 的丝滑动效按钮、卡片与弹窗组件集 |
+| 10 | Tailwind 动画插件 | **tailwindcss-motion** | [romboHQ/tailwindcss-motion](https://github.com/romboHQ/tailwindcss-motion) | [rombo.co/tailwind](https://rombo.co/tailwind/) | 3.3k | 不写 `@keyframes`，直接用 Tailwind class 拼接进出场与弹簧动效：`npm i -D tailwindcss-motion` |
+
+---
+
+## 三、6 大设计系统：布局、间距与同心圆角规范
 
 详见 [DESIGN_SYSTEMS.md](./DESIGN_SYSTEMS.md)：
 
@@ -59,34 +78,14 @@
 | 5 | **Atlassian Design** | 项目间距管理规范 | [atlassian.design/foundations/spacing](https://atlassian.design/foundations/spacing) | `8px = space.100` 百分比倍数命名，禁止硬编码像素 |
 | 6 | **Ant Design** | 24 栏栅格布局系统 | [ant.design/docs/spec/layout](https://ant.design/docs/spec/layout)（[中文版](https://ant.design/docs/spec/layout-cn)） | 8px 模数 + 24 栏动态列宽 + 固定响应式槽宽（Gutter） |
 
----
-
-## 三、13 套精选配色与液态玻璃效果
-
-完整色值与 60-30-10 使用规则见 [PALETTES.md](./PALETTES.md)，建议直接打开 [在线液态玻璃预览页](https://yaoogo.github.io/frontend-ai-kit/) 体验实时折射效果：
-
-- **日常高可用（5 套）**：`swiss-signal`（冷感工业红）、`matcha-editorial`（羊皮纸抹茶）、`midnight-opera`（午夜电光紫）、`indigo-pop`（深靛蓝朱橘）、`apricot-klein`（暖杏克莱因）
-- **现代官网 / AI（4 套）**：`flux-dark`（深空电蓝橙）、`sky-pink`（晴空热粉）、`solix-blue`（深蓝糖粉）、`club-punk`（炽橙荧光朋克）
-- **高饱和海报 / 新粗野主义（4 套）**：`brutalist-chrome`（铬黄碳墨）、`sunlit-ginkgo`（银杏骄阳）、`sunset-iris`（落日丁香）、`blazing-botanical`（草木霓虹）
+**核心视觉细则 01 — 同心圆角法则（`r = R − p`）**：嵌套容器严格满足 `内圆角 = 外圆角 − 内边距`（如外框 `R32` + 内边距 `p8` → 内卡片 `r24` → 再内嵌 `p8` → 胶囊 `r16`，底部按钮 `r12`）。
 
 ---
 
-## 快速接入（给 AI 或自己的项目）
+## 四、默认极简风格与 14 套场景配色
 
-### 方式 1：直接在前端项目中引入 CSS Tokens
-
-```html
-<html data-theme="flux-dark">
-  <head>
-    <link rel="stylesheet" href="./tokens/design-tokens.css" />
-    <link rel="stylesheet" href="./tokens/liquid-glass.css" />
-  </head>
-</html>
-```
-
-### 方式 2：让 AI 写前端时直接套用
-
-将 [FRONTEND_AI_SPEC.md](./FRONTEND_AI_SPEC.md) 加入你的项目上下文，或在 [在线预览页](https://yaoogo.github.io/frontend-ai-kit/#ai-spec) 选定一套液态玻璃配色后点击 **「一键复制当前主题 AI 指令」** 发给 AI 即可。
+- **默认推荐：`fintech-precision`（冷静石板白）**：`#F4F5F8` 浅灰画布 + `#FFFFFF` 纯白主卡片 + `#F3F5F9` 嵌套凹槽 + `#272E3F` 深石板主按钮 + `#168356` 克制语义绿，零花哨渐变，最适合工具、金融、SaaS 与仪表盘。
+- 另有 **13 套扩展配色**（`swiss-signal`、`matcha-editorial`、`midnight-opera`、`indigo-pop`、`apricot-klein`、`flux-dark`、`sky-pink`、`solix-blue`、`club-punk`、`brutalist-chrome`、`sunlit-ginkgo`、`sunset-iris`、`blazing-botanical`），全部收录在 [PALETTES.md](./PALETTES.md) 与 [tokens/design-tokens.css](./tokens/design-tokens.css)。
 
 ---
 

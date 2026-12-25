@@ -65,21 +65,35 @@
   --status-info: #2563eb;
 
   /* ------------------------------------------------------------------------
-     默认主题：swiss-signal（冷感工业红 — 极简通用）
+     默认主题：fintech-precision（冷静极简石板白 — 高信噪比工具/金融/SaaS 首选）
      ------------------------------------------------------------------------ */
-  --bg: #eaeaea;
-  --surface: #f7f7f7;
-  --fg: #111111;
-  --muted: #525252;
-  --accent: #d53740;
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --surface-subtle: #f3f5f9;
+  --fg: #171c28;
+  --muted: #5e677a;
+  --accent: #272e3f;
   --accent-fg: #ffffff;
-  --secondary: #111111;
-  --border: rgba(17, 17, 17, 0.14);
+  --secondary: #168356;
+  --border: rgba(15, 23, 42, 0.08);
 }
 
 /* ==========================================================================
-   2. 13 套精选配色主题（data-theme）
+   2. 14 套精选配色主题（data-theme）
    ========================================================================== */
+
+/* 0) 冷静石板白 — 默认极简金融 / 工具 / 精密表单 */
+[data-theme="fintech-precision"] {
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --surface-subtle: #f3f5f9;
+  --fg: #171c28;
+  --muted: #5e677a;
+  --accent: #272e3f;
+  --accent-fg: #ffffff;
+  --secondary: #168356;
+  --border: rgba(15, 23, 42, 0.08);
+}
 
 /* 1) 冷感工业红 — 瑞士极简 / 工具 / 文档 */
 [data-theme="swiss-signal"] {

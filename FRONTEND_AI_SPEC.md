@@ -28,21 +28,28 @@
 
 ---
 
-## 2. 色彩系统与选色规则（告别默认「AI 紫蓝模板味」）
+## 2. 色彩系统与克制美学（告别花里胡哨与「AI 紫蓝模板味」）
 
-制作新页面前，**先根据产品气质从 [PALETTES.md](./PALETTES.md) 中选定 1 套主题**，通过 [tokens/design-tokens.css](./tokens/design-tokens.css) 的语义化变量（`--bg`、`--surface`、`--fg`、`--muted`、`--accent`、`--accent-fg`、`--border`）驱动全站：
+**默认首选：冷静极简中性层次（`fintech-precision`）**
+做工具、SaaS、金融、后台或表单交互界面时，**默认采用克制、高信噪比的中性白灰层级**，不要满屏堆砌彩色渐变或霓虹光晕：
+- **画布底色**：`#F4F5F8`（冷静浅灰白）
+- **主卡片**：`#FFFFFF` + 极细描边 `1px solid rgba(15, 23, 42, 0.07)` + 轻柔投影
+- **嵌套凹槽**（如金额输入区、信息分组块）：`#F3F5F9`（配合同心圆角 `r = R - p`）
+- **内嵌浮起控件**（如币种/下拉胶囊）：`#FFFFFF` + `1px solid rgba(15, 23, 42, 0.06)`
+- **主按钮 / 主文字**：深石板墨色 `#171C28`（文字）与 `linear-gradient(180deg, #353D52, #232938)`（主按钮），仅在状态/到账/成功等处点缀极少量的语义绿 `#168356`。
+- **暗色技术区 / 暗黑模式**：哑光炭黑 `#111318` 底 + `#1A1E28` 卡片 + `#E8ECF4` 文字，同样克制低饱和。
 
-- **工具 / 文档 / 极简专业站**：优先 `swiss-signal`（冷感纸白 `#EAEAEA` + 碳黑 `#111111` + 信号红 `#D53740`）或 `indigo-pop`（白底 + 深靛蓝 `#2E4980` + 朱橘 `#F3693A`）。
-- **博客 / 内容 / 独立产品**：优先 `matcha-editorial`（羊皮纸米 `#E7DBB8` + 浓黑 `#121212` + 抹茶绿 `#A4CE46`）或 `apricot-klein`（暖杏 `#F6D3A9` + 克莱因蓝 `#2E3192`）。
-- **暗黑 AI / 开发者 / 创意软件**：优先 `flux-dark`（深空黑 `#02070A` + 电蓝 `#0297DE` + 暖橙 `#FC734D`）或 `midnight-opera`（午夜黑 `#0E0E16` + 银白 `#E7E7E7` + 电光紫 `#715CB2`）。
-- **企业级 SaaS / 健康 App 落地页**：优先 `solix-blue`（深蓝 `#09318D` + 白 + 糖粉 `#FD91CC`）或 `sky-pink`（晴空蓝 `#0593C6` + 白 + 热粉 `#D83995`）。
-- **活动海报 / 潮牌 / Web3 / 新粗野主义**：优先 `brutalist-chrome`、`club-punk`、`sunlit-ginkgo`、`sunset-iris`、`blazing-botanical`。
+若产品需要更强的品牌色彩个性，再从 [PALETTES.md](./PALETTES.md) 选定 1 套主题，通过 [tokens/design-tokens.css](./tokens/design-tokens.css) 的语义化变量驱动：
+- **极简 / 文档 / 工具站**：`fintech-precision`（默认冷静石板白）、`swiss-signal`、`indigo-pop`
+- **博客 / 内容 / 独立产品**：`matcha-editorial`、`apricot-klein`
+- **暗黑 AI / 开发者 / 创意软件**：`midnight-opera`、`flux-dark`
+- **品牌官网 / 营销海报**：`solix-blue`、`sky-pink`、`brutalist-chrome`、`sunlit-ginkgo`、`sunset-iris`、`club-punk`、`blazing-botanical`
 
 **硬性色彩纪律**：
-1. 严格遵守 **60-30-10**（60% 背景留白 / 30% 内容结构 / 10% 强调与 CTA）。
+1. 严格遵守 **60-30-10**（或极简中性 **90-8-2**：90% 中性白灰留白、8% 深石板结构、2% 语义点缀）。
 2. 正文对比度必须满足 **WCAG AA（≥ 4.5:1）**；亮黄/荧光绿/浅粉严禁直接做白底正文色。
-3. 若选用高饱和海报色，正文阅读区与复杂表单区应使用中性卡片底色托底，保证长时间阅读不刺眼。
-4. **磨砂液态玻璃（Frosted Liquid Glass）质感规范**：使用玻璃卡片/导航栏时，不要只做单薄的透明 `blur`，应叠加「深层漫反射模糊（`blur(38px) saturate(168%)`）+ 细腻微粒磨砂噪点层（SVG `feTurbulence` 5%–9% overlay）+ 柔和顶边丝绒棱线高光」，搭配背景柔和光斑实现高级雾面折射，详见 [tokens/liquid-glass.css](./tokens/liquid-glass.css)。
+3. 严禁无节制地把高饱和色块铺满整个页面；品牌色只做克制的焦点或局部色卡点缀。
+4. **轻量磨砂细节**：悬浮导航栏或浮层可用克制的浅色半透明毛玻璃（`rgba(255,255,255,0.82)` + `blur(20px)` + 1px 细描边）；仅在需要展示沉浸式玻璃材质时再启用 [tokens/liquid-glass.css](./tokens/liquid-glass.css)。
 
 ---
 
@@ -62,6 +69,20 @@
 | 拖拽上传文件 | **react-dropzone** | `npm i react-dropzone` | 轻量 Hook，处理拖拽区与 MIME/大小校验 |
 | 复杂表格 / 数据网格 | **TanStack Table** | `npm i @tanstack/react-table` | Headless 排序/筛选/分组/分页/列固定 |
 | 气泡提示 / 浮层定位 | **Floating UI** | `npm i @floating-ui/react` | Tooltip/Popover/Dropdown 碰撞翻转定位 |
+
+### 微交互与动效库（打磨「点完那半秒」的手感）
+
+| 场景 | 首选库 | 接入方式 | 说明 |
+| :--- | :--- | :--- | :--- |
+| 点击后半秒微交互 + MCP | **interior** | `claude mcp add --transport http interior https://www.interior.dev/api/mcp` | 单文件 headless hook + 组件，AI 可通过 MCP 直接调用 |
+| 撒花 / 表情奖励反馈 | **react-rewards** | `npm i react-rewards` | 任务完成、提交成功时触发轻盈撒花/气球/表情 |
+| 纯 CSS 加载指示器 | **SpinKit** | `npm i spinkit` | 轻量纯 CSS 加载动画，替代呆板转圈 |
+| 会动的 Lucide 图标 | **lucide-animated** | `lucide-animated.com`（shadcn 复制） | 悬浮/触发带细腻小动作的动态图标 |
+| 动态天气图标 | **Meteocons** | `npm i @bybas/weather-icons` | 手绘 SVG / Lottie 动态天气图标 |
+| 纯 CSS 属性微交互 | **Micron** | `npm i webkul-micron` | 加 `data-micron` 属性即得抖动、弹跳、果冻效果 |
+| 流光边框 / 高级动效组件 | **Magic UI** | `magicui.design`（shadcn 复制） | 流光边框、光晕按钮、Marquee 等动效组件 |
+| 丝滑动效 UI 套件 | **SmoothUI** | `smoothui.dev`（复制即用） | React + Tailwind + Motion 动效按钮/卡片/弹窗 |
+| Tailwind 声明式动画 | **tailwindcss-motion** | `npm i -D tailwindcss-motion` | 无需手写 `@keyframes`，直接用 class 组合动画 |
 
 ---
 

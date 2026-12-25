@@ -1,10 +1,18 @@
-# 精选配色方案库（13 套）
+# 精选配色方案库（14 套）
 
-整理并校对的 **13 套精选前端配色方案**，涵盖 **9 套平面/编辑风撞色方案** 与 **4 套现代 SaaS / AI 官网配色方案**。每套均给出 **60-30-10** 角色建议，可直接映射到语义化 CSS Token（详见 [tokens/design-tokens.css](./tokens/design-tokens.css)）或在 [在线液态玻璃预览页](https://yaoogo.github.io/frontend-ai-kit/) 实时体验。
+默认推荐 **冷静极简石板白（`fintech-precision`）**，另附整理校对的 **13 套扩展配色**（9 套平面/编辑风撞色 + 4 套现代 SaaS / AI 官网配色）。每套均给出语义角色建议，可直接映射到 [tokens/design-tokens.css](./tokens/design-tokens.css) 或在 [在线预览页](https://yaoogo.github.io/frontend-ai-kit/) 查阅。
 
 > 校对说明：
-> - 方案 12 的 `Pure White` 原图漏写一位 `#FFFFF`，已修正为 `#FFFFFF`。
-> - 方案 13 的 `Yellow Punk` 原图文字误标为 `#83FD80`（薄荷绿），经色卡像素实测校对为荧光黄绿 `#CFF600`。
+> - 方案 `solix-blue` 的 `Pure White` 原图漏写一位 `#FFFFF`，已修正为 `#FFFFFF`。
+> - 方案 `club-punk` 的 `Yellow Punk` 原图文字误标为 `#83FD80`（薄荷绿），经色卡像素实测校对为荧光黄绿 `#CFF600`。
+
+---
+
+## 零、默认基准：冷静极简中性白（最不易出错）
+
+| ID (`data-theme`) | 方案名 | 画布 / 卡片 / 凹槽 | 主文字 / 主按钮 | 语义点缀 | 气质与适用场景 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `fintech-precision` | **冷静石板白（默认）** | `#F4F5F8` / `#FFFFFF` / `#F3F5F9` | `#171C28` / `#272E3F` | `#168356` 语义绿 | 极简金融、效率工具、后台表单、Apple / Stripe / Wise 式高信噪比界面 |
 
 ---
 
