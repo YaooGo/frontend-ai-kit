@@ -5,10 +5,16 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-272e3f)](https://yaoogo.github.io/frontend-ai-kit/)
 
-**在线交互索引站**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/)
+**在线交互工作台（React + Vite 实时运行）**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/)
 
 - 全站采用克制的 **浅灰白中性层次（`#F4F5F8` 画布 / `#FFFFFF` 卡片 / `#F3F5F9` 嵌套凹槽 / `#272E3F` 深石板按钮）+ 严格同心圆角（`r = R − p`）**。
-- 完整收录 **10 个基础无样式组件库** + **10 个微交互与动效开源库**（共 19 个去重 MIT 项目，含 `interior` 免费 MCP）+ **6 大厂布局间距规范** + **14 套精选配色**，支持一键复制安装命令与 AI 开发指令。
+- **真实用上了清单里的开源组件**：站内直接运行 `Sonner`（Toast）、`cmdk`（`⌘K` 全局命令面板）、`NumberFlow`（里程表数字滚动）、`@tanstack/react-table`（可排序筛选表格）、`@floating-ui/react`（碰撞翻转 Tooltip）、`@dnd-kit`（拖拽排序 AI 组件栈）、`Embla Carousel`（丝滑轮播配色）、`input-otp`（验证码）、`React DayPicker`（日历）、`react-dropzone`（拖拽上传）、`react-rewards`（撒花/表情奖励）、`SpinKit`（CSS 加载）、`Motion` 与 `tailwindcss-motion`。
+
+```bash
+# 本地启动交互工作台
+npm install
+npm run dev
+```
 
 ---
 
