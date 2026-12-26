@@ -12,6 +12,7 @@ interface PaletteGalleryProps {
   onSelectPalette: (id: string) => void;
   activeRecipeId: string | null;
   onApplyRecipe: (recipe: ScenarioRecipe) => void;
+  darkMode: boolean;
 }
 
 const DARK_PALETTE_IDS = new Set([
@@ -28,6 +29,7 @@ export function PaletteGallery({
   onSelectPalette,
   activeRecipeId,
   onApplyRecipe,
+  darkMode,
 }: PaletteGalleryProps) {
   const [cat, setCat] = useState<'all' | 'daily' | 'landing' | 'poster'>('all');
   const [mode, setMode] = useState<'carousel' | 'grid'>('carousel');
@@ -162,15 +164,25 @@ export function PaletteGallery({
   };
 
   return (
-    <section id="palettes" ref={sectionRef} className="w-full bg-[#f5f5f7] py-24 sm:py-28">
+    <section
+      id="palettes"
+      ref={sectionRef}
+      className={`w-full py-24 transition-colors duration-500 sm:py-28 ${
+        darkMode ? 'bg-[#08080a] text-[#f5f5f7]' : 'bg-[#f5f5f7] text-[#1d1d1f]'
+      }`}
+    >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         {/* Frosted Glass Color Specimens */}
         <AppleReveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#6e6e73] uppercase">
+            <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
               CHAPTER 03 · APPLE FROSTED GLASS SPECIMENS
             </div>
-            <h2 className="apple-headline-light m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[50px]">
+            <h2
+              className={`m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[50px] ${
+                darkMode ? 'apple-headline-dark' : 'apple-headline-light'
+              }`}
+            >
               十四种情绪，一镜磨砂呈现。
             </h2>
           </div>

@@ -16,9 +16,10 @@ interface ConcentricLabProps {
   activePalette: PaletteItem;
   promptText: string;
   cssText: string;
+  darkMode: boolean;
 }
 
-export function ConcentricLab({ activePalette, promptText, cssText }: ConcentricLabProps) {
+export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: ConcentricLabProps) {
   const [R, setR] = useState(32);
   const [p, setP] = useState(8);
   const [showBad, setShowBad] = useState(false);
@@ -41,22 +42,31 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
   };
 
   return (
-    <section id="design-systems" className="w-full bg-black py-24 text-[#f5f5f7] sm:py-32">
+    <section
+      id="design-systems"
+      className={`w-full py-24 transition-colors duration-500 sm:py-28 ${
+        darkMode ? 'bg-[#08080a] text-[#f5f5f7]' : 'bg-[#f5f5f7] text-[#1d1d1f]'
+      }`}
+    >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
-        <AppleReveal className="mb-14 text-center">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.1em] text-[#86868b] uppercase">
+        <AppleReveal className="mb-12 max-w-[700px]">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
             CHAPTER 05 · PRECISION SPECS &amp; AI WORKBENCH
           </div>
-          <h2 className="apple-headline-dark m-0 text-[36px] leading-[1.06] font-bold tracking-[-0.04em] sm:text-[56px]">
+          <h2
+            className={`m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px] ${
+              darkMode ? 'apple-headline-dark' : 'apple-headline-light'
+            }`}
+          >
             精密规格，一字不差。
           </h2>
-          <p className="mx-auto mt-3 max-w-[540px] text-[15px] text-[#86868b]">
-            同心圆角、4px/8px 模数、6 大设计系统官方索引与一键复制给 AI 的完整工程规范。
+          <p className={`mt-3 text-[15px] ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
+            同心圆角蓝图、4px/8px 模数、6 大厂设计系统索引与一键给 AI 套用的完整指令。
           </p>
         </AppleReveal>
 
-        {/* 01 Concentric Geometry Blueprint */}
-        <div className="pro-tile mb-6 rounded-[32px] p-6 sm:p-8">
+        {/* 01 Concentric Geometry Blueprint — keeps signature matte charcoal diagram card */}
+        <div className="pro-tile mb-6 rounded-[32px] p-6 text-[#f5f5f7] sm:p-8">
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[1.1fr_0.9fr]">
             <div>
               <span className="mb-3 inline-block rounded-md bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-300">
@@ -81,7 +91,7 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
                     }}
                     className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition ${
                       R === pr.r && p === pr.p && !showBad
-                        ? 'border-white bg-white text-[#1d1d1f]'
+                        ? 'border-[#0071e3] bg-[#0071e3] text-white'
                         : 'border-white/12 bg-white/6 text-slate-300 hover:bg-white/14'
                     }`}
                   >
@@ -99,7 +109,7 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
                   step={2}
                   value={R}
                   onChange={(e) => setR(Number(e.target.value))}
-                  className="w-full cursor-pointer accent-white"
+                  className="w-full cursor-pointer accent-[#0a84ff]"
                 />
                 <span className="text-right font-mono font-semibold text-white">
                   <NumberFlow value={R} suffix="px" />
@@ -115,7 +125,7 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
                   step={2}
                   value={p}
                   onChange={(e) => setP(Number(e.target.value))}
-                  className="w-full cursor-pointer accent-white"
+                  className="w-full cursor-pointer accent-[#0a84ff]"
                 />
                 <span className="text-right font-mono font-semibold text-white">
                   <NumberFlow value={p} suffix="px" />
@@ -189,13 +199,21 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
         </div>
 
         {/* 02 Spacing Ramp + 6 Official Design Systems */}
-        <div className="pro-tile mb-6 rounded-[32px] p-6 sm:p-8">
+        <div
+          className={`mb-6 rounded-[32px] p-6 sm:p-8 ${
+            darkMode ? 'pro-tile text-[#f5f5f7]' : 'card-fintech text-[#1d1d1f]'
+          }`}
+        >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="mr-2 rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-300">
+              <span
+                className={`mr-2 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
+                  darkMode ? 'bg-white/10 text-slate-300' : 'bg-[#0071e3]/10 text-[#0071e3]'
+                }`}
+              >
                 02 · 6 DESIGN SYSTEMS
               </span>
-              <strong className="text-[16px] text-white">大厂布局间距规范 &amp; 4px/8px 阶梯</strong>
+              <strong className="text-[16px]">大厂布局间距规范 &amp; 4px/8px 阶梯</strong>
             </div>
             <span className="font-mono text-[11.5px] text-[#86868b]">tokens/design-tokens.css</span>
           </div>
@@ -204,10 +222,14 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
             {RAMP.map((r) => (
               <div key={r.px} className="flex flex-col items-center gap-1.5">
                 <div
-                  className="w-full rounded-[6px] border border-white/14 bg-gradient-to-b from-white/25 to-white/6"
+                  className={`w-full rounded-[6px] ${
+                    darkMode
+                      ? 'border border-white/14 bg-gradient-to-b from-sky-400/35 to-white/8'
+                      : 'border border-black/6 bg-gradient-to-b from-[#0071e3]/28 to-[#0071e3]/8'
+                  }`}
                   style={{ height: r.h }}
                 />
-                <span className="font-mono text-[11px] font-semibold text-slate-200">{r.px}px</span>
+                <span className="font-mono text-[11px] font-semibold">{r.px}px</span>
                 <span className="text-center text-[10px] text-[#86868b]">{r.note}</span>
               </div>
             ))}
@@ -217,17 +239,29 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
             {DESIGN_SYSTEMS.map((d) => (
               <div
                 key={d.name}
-                className="flex flex-col justify-between gap-3 rounded-[20px] border border-white/8 bg-[#1d1d22] p-4"
+                className={`flex flex-col justify-between gap-3 rounded-[20px] p-4 ${
+                  darkMode
+                    ? 'border border-white/8 bg-[#1d1d22]'
+                    : 'border border-black/5 bg-[#f5f5f7]'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h4 className="m-0 text-[15px] font-bold text-white">{d.name}</h4>
-                    <span className="rounded-full bg-white/8 px-2.5 py-0.5 text-[10px] font-semibold text-slate-300">
+                    <h4 className="m-0 text-[15px] font-bold">{d.name}</h4>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                        darkMode ? 'bg-white/8 text-slate-300' : 'bg-white text-[#6e6e73]'
+                      }`}
+                    >
                       {d.unit}
                     </span>
                   </div>
                   <div className="mt-0.5 text-[12px] text-[#86868b]">{d.focus}</div>
-                  <ul className="mt-2.5 mb-0 flex list-disc flex-col gap-1 pl-4 text-[11.5px] text-[#a1a1a6]">
+                  <ul
+                    className={`mt-2.5 mb-0 flex list-disc flex-col gap-1 pl-4 text-[11.5px] ${
+                      darkMode ? 'text-[#a1a1a6]' : 'text-[#4b5568]'
+                    }`}
+                  >
                     {d.points.map((pt) => (
                       <li key={pt}>{pt}</li>
                     ))}
@@ -239,7 +273,11 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
                     href={d.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-white no-underline hover:bg-white/18"
+                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold no-underline ${
+                      darkMode
+                        ? 'bg-white/10 text-white hover:bg-white/18'
+                        : 'bg-white text-[#0071e3] shadow-xs hover:bg-[#0071e3] hover:text-white'
+                    }`}
                   >
                     官方文档 <ExternalLink className="h-2.5 w-2.5" />
                   </a>
@@ -248,7 +286,11 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
                       href={d.urlCn}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full border border-white/12 px-3 py-1 text-[11px] font-semibold text-slate-300 no-underline hover:bg-white/10"
+                      className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold no-underline ${
+                        darkMode
+                          ? 'border border-white/12 text-slate-300 hover:bg-white/10'
+                          : 'border border-black/8 bg-white text-[#4b5568] hover:text-[#1d1d1f]'
+                      }`}
                     >
                       中文版 ↗
                     </a>
@@ -260,25 +302,42 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
         </div>
 
         {/* 03 AI Direct-Apply Workbench */}
-        <div id="ai-spec" className="pro-tile scroll-mt-20 rounded-[32px] p-6 sm:p-8">
+        <div
+          id="ai-spec"
+          className={`scroll-mt-20 rounded-[32px] p-6 sm:p-8 ${
+            darkMode ? 'pro-tile text-[#f5f5f7]' : 'card-fintech text-[#1d1d1f]'
+          }`}
+        >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="mr-2 rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-300">
+              <span
+                className={`mr-2 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
+                  darkMode ? 'bg-white/10 text-slate-300' : 'bg-[#0071e3]/10 text-[#0071e3]'
+                }`}
+              >
                 03 · AI WORKBENCH
               </span>
-              <strong className="text-[18px] text-white">一键给 AI 套用的完整指令与 Tokens</strong>
+              <strong className="text-[18px]">一键给 AI 套用的完整指令与 Tokens</strong>
               <div className="mt-1 text-[12.5px] text-[#86868b]">
-                当前已同步主题：<span className="font-semibold text-white">{activePalette.name}</span> · 支持粘贴给 Claude / Cursor / Codex / Antigravity
+                当前已同步主题：<span className="font-semibold text-[#0071e3]">{activePalette.name}</span> · 直接粘贴给 Claude / Cursor / Codex / Antigravity
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex gap-1 rounded-full bg-white/8 p-1">
+              <div
+                className={`inline-flex gap-1 rounded-full p-1 ${
+                  darkMode ? 'bg-white/8' : 'bg-[#f5f5f7]'
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setWbTab('prompt')}
                   className={`cursor-pointer rounded-full px-3.5 py-1 text-[12px] font-semibold ${
-                    wbTab === 'prompt' ? 'bg-white text-[#1d1d1f]' : 'text-slate-300'
+                    wbTab === 'prompt'
+                      ? 'bg-[#1d1d1f] text-white'
+                      : darkMode
+                        ? 'text-slate-300'
+                        : 'text-[#6e6e73]'
                   }`}
                 >
                   AI 指令（Prompt）
@@ -287,7 +346,11 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
                   type="button"
                   onClick={() => setWbTab('css')}
                   className={`cursor-pointer rounded-full px-3.5 py-1 text-[12px] font-semibold ${
-                    wbTab === 'css' ? 'bg-white text-[#1d1d1f]' : 'text-slate-300'
+                    wbTab === 'css'
+                      ? 'bg-[#1d1d1f] text-white'
+                      : darkMode
+                        ? 'text-slate-300'
+                        : 'text-[#6e6e73]'
                   }`}
                 >
                   CSS Tokens
@@ -296,14 +359,14 @@ export function ConcentricLab({ activePalette, promptText, cssText }: Concentric
               <button
                 type="button"
                 onClick={copyWorkbench}
-                className="btn-apple-dark inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-[12.5px] font-semibold"
+                className="btn-apple-blue inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-[12.5px] font-semibold"
               >
                 <Copy className="h-3.5 w-3.5" /> 复制
               </button>
             </div>
           </div>
 
-          <pre className="m-0 overflow-x-auto rounded-[20px] border border-white/8 bg-[#0b0b0e] p-5 font-mono text-[12px] leading-[1.7] whitespace-pre-wrap break-words text-slate-200">
+          <pre className="m-0 overflow-x-auto rounded-[20px] border border-white/8 bg-[#111318] p-5 font-mono text-[12px] leading-[1.7] whitespace-pre-wrap break-words text-slate-200">
             {wbTab === 'prompt' ? promptText : cssText}
           </pre>
         </div>

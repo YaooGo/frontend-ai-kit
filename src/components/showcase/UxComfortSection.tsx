@@ -26,6 +26,7 @@ import { ParallaxSlot } from '../apple/ScrollEffects';
 
 interface UxComfortSectionProps {
   onOpenGlobalCmdk: () => void;
+  darkMode: boolean;
 }
 
 const INLINE_ACTIONS = [
@@ -42,7 +43,7 @@ const PLACEMENTS: { value: Placement; label: string }[] = [
   { value: 'left', label: 'Left' },
 ];
 
-export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
+export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectionProps) {
   const [placement, setPlacement] = useState<Placement>('top');
   const [popoverOpen, setPopoverOpen] = useState(true);
   const [yearly, setYearly] = useState(true);
@@ -70,13 +71,22 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
   };
 
   return (
-    <section id="ux-comfort" className="w-full bg-[#f5f5f7] py-24 sm:py-28">
+    <section
+      id="ux-comfort"
+      className={`w-full py-24 transition-colors duration-500 sm:py-28 ${
+        darkMode ? 'bg-[#08080a] text-[#f5f5f7]' : 'bg-[#f5f5f7] text-[#1d1d1f]'
+      }`}
+    >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#6e6e73] uppercase">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
             CHAPTER 01 · INTERACTION CRAFT
           </div>
-          <h2 className="apple-headline-light m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px]">
+          <h2
+            className={`m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px] ${
+              darkMode ? 'apple-headline-dark' : 'apple-headline-light'
+            }`}
+          >
             每一下点击，
             <br />
             都像原生系统般顺手。
@@ -88,6 +98,7 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
           {/* Tile 1 (Wide 7 cols): cmdk Spotlight Stage */}
           <ParallaxSlot offset={16} className="lg:col-span-7">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="cmdk"
               title="一按 ⌘K，触达一切。"
               subtitle="在下方直接输入关键词测试实时过滤，或一键唤起全屏 Spotlight。"
@@ -145,6 +156,7 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
           {/* Tile 2 (5 cols): Sonner Interactive Toast Console */}
           <ParallaxSlot offset={-18} className="lg:col-span-5">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="Sonner"
               title="消息通知，优雅堆叠。"
               subtitle="替换 AI 默认生硬弹窗，支持 Promise 流转与手势滑动关闭。"
@@ -227,6 +239,7 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
           {/* Tile 3 (5 cols): Floating UI Boundary Flip Stage */}
           <ParallaxSlot offset={-14} className="lg:col-span-5">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="Floating UI"
               title="遇边翻转，永不遮挡。"
               subtitle="拖动下方小窗滚动条，观察黑色气泡自动 flip() / shift()。"
@@ -285,6 +298,7 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
           {/* Tile 4 (Wide 7 cols): Monumental NumberFlow Display Odometer */}
           <ParallaxSlot offset={18} className="lg:col-span-7">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="NumberFlow"
               title="数字流动，如机械表盘般丝滑。"
               subtitle="告别硬跳的数字变化，原生支持货币、百分比与千分位。"
@@ -344,7 +358,7 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
                     setRevenue(Math.floor(18000 + Math.random() * 82000));
                     setGrowth(+(4.2 + Math.random() * 24).toFixed(1));
                   }}
-                  className="btn-apple-light cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-semibold"
+                  className="btn-apple-blue cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-semibold"
                 >
                   随机滚动数字 ↻
                 </button>
