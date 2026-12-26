@@ -55,7 +55,17 @@
 
 ## 3. 首选现代组件栈（React + Tailwind / Headless 优先）
 
-遇到以下常见交互时，**优先直接选用成熟的 Headless / Unstyled 开源库**，不要手搓简陋版本或引入整套笨重样式库（详见 [README.md](./README.md)）：
+按三大核心价值选型，优先使用成熟开源库，避免让 AI 手搓高 Bug 率的底层交互（详见 [README.md](./README.md)）：
+
+- **一、让交互体验更舒服**：`cmdk`（⌘K 全局命令面板）、`Sonner`（消息堆叠通知）、`Floating UI`（防遮挡智能浮层定位）
+- **二、提升页面视觉质感**：`NumberFlow`（数字滚动过渡）、`Embla Carousel`（触屏惯性轮播）
+- **三、解决最容易让 AI 写出 Bug 的功能**：`TanStack Table`（排序筛选分页表格）、`dnd kit`（看板与列表拖拽）、`React Dropzone`（拖拽上传与校验）、`DayPicker`（单日/区间日历）、`Input OTP`（6 格验证码焦点与粘贴）
+
+**按网站类型推荐组合**：
+- **SaaS 后台**：`cmdk` + `TanStack Table` + `Sonner` + `DayPicker`
+- **产品官网**：`NumberFlow` + `Embla Carousel` + `Floating UI`
+- **项目管理工具**：`dnd kit` + `DayPicker` + `TanStack Table`
+- **登录注册及文件管理**：`Input OTP` + `React Dropzone` + `Sonner`
 
 | 场景 | 首选库 | 安装命令 | 说明 |
 | :--- | :--- | :--- | :--- |

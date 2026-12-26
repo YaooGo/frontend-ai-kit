@@ -15,15 +15,17 @@ import { ALL_REPOS, type RepoItem } from '../data/kitData';
 const columnHelper = createColumnHelper<RepoItem>();
 
 export function RepoDirectory() {
-  const [groupFilter, setGroupFilter] = useState<'all' | 'motion' | 'base' | 'live'>('all');
+  const [groupFilter, setGroupFilter] = useState<'all' | 'ux' | 'visual' | 'antibug' | 'motion' | 'live'>('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [globalFilter, setGlobalFilter] = useState('');
   const [sorting, setSorting] = useState<SortingState>([{ id: 'stars', desc: true }]);
 
   const filteredData = useMemo(() => {
     return ALL_REPOS.filter((item) => {
+      if (groupFilter === 'ux') return item.pillar === 'ux';
+      if (groupFilter === 'visual') return item.pillar === 'visual';
+      if (groupFilter === 'antibug') return item.pillar === 'antibug';
       if (groupFilter === 'motion') return item.group === 'motion' || item.group === 'both';
-      if (groupFilter === 'base') return item.group === 'base' || item.group === 'both';
       if (groupFilter === 'live') return Boolean(item.usedLive);
       return true;
     });
@@ -162,11 +164,13 @@ export function RepoDirectory() {
             />
           </div>
 
-          <div className="inline-flex gap-1 rounded-[12px] bg-[#eaedf4] p-1">
+          <div className="inline-flex flex-wrap gap-1 rounded-[12px] bg-[#eaedf4] p-1">
             {[
               ['all', '全部 19'],
-              ['motion', '微交互动效 10'],
-              ['base', '基础组件 10'],
+              ['ux', '交互体验 (3)'],
+              ['visual', '视觉质感 (2)'],
+              ['antibug', '防 AI 写 Bug (5)'],
+              ['motion', '微交互动效 (10)'],
               ['live', '本站已用'],
             ].map(([k, label]) => (
               <button

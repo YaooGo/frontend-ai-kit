@@ -31,9 +31,17 @@ npm run dev
 
 ---
 
-## 一、基础无样式组件库（10 个 · Headless / Unstyled）
+## 一、基础无样式组件库（10 个 · 按三大核心价值分类）
 
-偏重 **Headless + TypeScript + 无障碍（a11y）**，全部 MIT 协议，适合配合 Tailwind CSS / `shadcn/ui`：
+- **让交互体验更舒服**：`cmdk`（⌘K 命令面板）、`Sonner`（消息通知）、`Floating UI`（防遮挡浮层定位）
+- **提升页面视觉质感**：`NumberFlow`（数字滚动）、`Embla Carousel`（惯性轮播）
+- **解决最容易让 AI 写出 Bug 的功能**：`TanStack Table`（复杂表格）、`dnd kit`（拖拽交互）、`React Dropzone`（文件上传）、`DayPicker`（日期选择）、`Input OTP`（验证码输入）
+
+**不同网站类型推荐组合（在线站支持一键套用）**：
+- **SaaS 后台**：`cmdk` + `TanStack Table` + `Sonner` + `DayPicker`
+- **产品官网**：`NumberFlow` + `Embla Carousel` + `Floating UI`
+- **项目管理工具**：`dnd kit` + `DayPicker` + `TanStack Table`
+- **登录注册及文件管理**：`Input OTP` + `React Dropzone` + `Sonner`
 
 | # | 分类 | 项目名称 | GitHub 仓库 | 官网 / 文档 | Stars | 框架支持 | 安装命令 |
 | :-: | :--- | :--- | :--- | :--- | --: | :--- | :--- |

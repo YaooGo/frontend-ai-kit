@@ -2,9 +2,10 @@ import { useMemo, useRef, useState } from 'react';
 import { Toaster, toast } from 'sonner';
 import { Search, Copy, Sparkles, Command as CommandIcon } from 'lucide-react';
 import { useReward, confetti } from 'react-rewards';
-import { ALL_REPOS, PALETTES, buildCssText, buildPromptText } from './data/kitData';
+import { ALL_REPOS, PALETTES, buildCssText, buildPromptText, type ScenarioRecipe } from './data/kitData';
 import { CommandPalette } from './components/CommandPalette';
 import { SendMoneyDemo } from './components/SendMoneyDemo';
+import { ScenarioPresets } from './components/ScenarioPresets';
 import { ComponentLab } from './components/ComponentLab';
 import { RepoDirectory } from './components/RepoDirectory';
 import { ConcentricLab } from './components/ConcentricLab';
@@ -23,8 +24,18 @@ const DEFAULT_STACK = [
 export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [activePaletteId, setActivePaletteId] = useState(PALETTES[0].id);
+  const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
   const [stackOrder, setStackOrder] = useState<string[]>(DEFAULT_STACK);
   const [wbTab, setWbTab] = useState<'prompt' | 'css'>('prompt');
+
+  const handleApplyRecipe = (recipe: ScenarioRecipe) => {
+    setActiveRecipeId(recipe.id);
+    setStackOrder(recipe.stackLabels);
+    setActivePaletteId(recipe.recommendedPalette);
+    toast.success(`已套用「${recipe.name}」组合`, {
+      description: `${recipe.libs.join(' + ')} · 已同步到 AI 指令工作台`,
+    });
+  };
 
   const copyBtnRef = useRef<HTMLButtonElement>(null);
   const { reward: copyReward } = useReward(copyBtnRef, confetti, {
@@ -83,6 +94,12 @@ export default function App() {
             </a>
 
             <div className="flex flex-wrap items-center gap-1">
+              <a
+                href="#recipes"
+                className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
+              >
+                场景组合
+              </a>
               <a
                 href="#lab"
                 className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
@@ -199,8 +216,17 @@ export default function App() {
           <SendMoneyDemo />
         </header>
 
+        {/* Scenario Recipes: 4 one-click website combinations */}
+        <ScenarioPresets activeRecipeId={activeRecipeId} onApplyRecipe={handleApplyRecipe} />
+
         {/* Section 1: Real Interactive Component Lab */}
-        <ComponentLab stackOrder={stackOrder} onStackOrderChange={setStackOrder} />
+        <ComponentLab
+          stackOrder={stackOrder}
+          onStackOrderChange={(next) => {
+            setStackOrder(next);
+            setActiveRecipeId(null);
+          }}
+        />
 
         {/* Section 2: 19 Repos Directory (Card Grid + TanStack Table) */}
         <RepoDirectory />
