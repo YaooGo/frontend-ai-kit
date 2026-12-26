@@ -22,6 +22,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
+import { ParallaxSlot } from '../apple/ScrollEffects';
 
 interface UxComfortSectionProps {
   onOpenGlobalCmdk: () => void;
@@ -82,17 +83,18 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
           </h2>
         </AppleReveal>
 
-        {/* Apple Keynote Asymmetric Bento Grid: Row 1 (7 + 5), Row 2 (5 + 7) */}
+        {/* Apple Keynote Asymmetric Bento Grid with live scroll parallax */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Tile 1 (Wide 7 cols): cmdk Spotlight Stage */}
-          <BentoTile
-            eyebrow="cmdk"
-            title="一按 ⌘K，触达一切。"
-            subtitle="在下方直接输入关键词测试实时过滤，或一键唤起全屏 Spotlight。"
-            repoUrl="https://github.com/dip/cmdk"
-            installCmd="npm i cmdk"
-            className="lg:col-span-7"
-          >
+          <ParallaxSlot offset={16} className="lg:col-span-7">
+            <BentoTile
+              eyebrow="cmdk"
+              title="一按 ⌘K，触达一切。"
+              subtitle="在下方直接输入关键词测试实时过滤，或一键唤起全屏 Spotlight。"
+              repoUrl="https://github.com/dip/cmdk"
+              installCmd="npm i cmdk"
+              className="h-full"
+            >
             <div className="rounded-[20px] bg-[#f5f5f7] p-3">
               <div className="overflow-hidden rounded-[14px] border border-black/6 bg-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)]">
                 <Command label="内联 cmdk 演示" className="!rounded-[14px] !border-0 !shadow-none">
@@ -138,17 +140,19 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
               </div>
             </div>
           </BentoTile>
+          </ParallaxSlot>
 
           {/* Tile 2 (5 cols): Sonner Interactive Toast Console */}
-          <BentoTile
-            eyebrow="Sonner"
-            title="消息通知，优雅堆叠。"
-            subtitle="替换 AI 默认生硬弹窗，支持 Promise 流转与手势滑动关闭。"
-            repoUrl="https://github.com/emilkowalski/sonner"
-            docsUrl="https://sonner.emilkowal.ski"
-            installCmd="npm i sonner"
-            className="lg:col-span-5"
-          >
+          <ParallaxSlot offset={-18} className="lg:col-span-5">
+            <BentoTile
+              eyebrow="Sonner"
+              title="消息通知，优雅堆叠。"
+              subtitle="替换 AI 默认生硬弹窗，支持 Promise 流转与手势滑动关闭。"
+              repoUrl="https://github.com/emilkowalski/sonner"
+              docsUrl="https://sonner.emilkowal.ski"
+              installCmd="npm i sonner"
+              className="h-full"
+            >
             <div className="grid grid-cols-2 gap-2.5 rounded-[20px] bg-[#f5f5f7] p-3">
               <button
                 type="button"
@@ -218,17 +222,19 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
               </button>
             </div>
           </BentoTile>
+          </ParallaxSlot>
 
           {/* Tile 3 (5 cols): Floating UI Boundary Flip Stage */}
-          <BentoTile
-            eyebrow="Floating UI"
-            title="遇边翻转，永不遮挡。"
-            subtitle="拖动下方小窗滚动条，观察黑色气泡自动 flip() / shift()。"
-            repoUrl="https://github.com/floating-ui/floating-ui"
-            docsUrl="https://floating-ui.com"
-            installCmd="npm i @floating-ui/react"
-            className="lg:col-span-5"
-          >
+          <ParallaxSlot offset={-14} className="lg:col-span-5">
+            <BentoTile
+              eyebrow="Floating UI"
+              title="遇边翻转，永不遮挡。"
+              subtitle="拖动下方小窗滚动条，观察黑色气泡自动 flip() / shift()。"
+              repoUrl="https://github.com/floating-ui/floating-ui"
+              docsUrl="https://floating-ui.com"
+              installCmd="npm i @floating-ui/react"
+              className="h-full"
+            >
             <div className="rounded-[20px] bg-[#f5f5f7] p-3">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <div className="inline-flex gap-1 rounded-full bg-white p-1 shadow-xs">
@@ -274,17 +280,19 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
               </div>
             </div>
           </BentoTile>
+          </ParallaxSlot>
 
           {/* Tile 4 (Wide 7 cols): Monumental NumberFlow Display Odometer */}
-          <BentoTile
-            eyebrow="NumberFlow"
-            title="数字流动，如机械表盘般丝滑。"
-            subtitle="告别硬跳的数字变化，原生支持货币、百分比与千分位。"
-            repoUrl="https://github.com/barvian/number-flow"
-            docsUrl="https://number-flow.barvian.me"
-            installCmd="npm i @number-flow/react"
-            className="lg:col-span-7"
-          >
+          <ParallaxSlot offset={18} className="lg:col-span-7">
+            <BentoTile
+              eyebrow="NumberFlow"
+              title="数字流动，如机械表盘般丝滑。"
+              subtitle="告别硬跳的数字变化，原生支持货币、百分比与千分位。"
+              repoUrl="https://github.com/barvian/number-flow"
+              docsUrl="https://number-flow.barvian.me"
+              installCmd="npm i @number-flow/react"
+              className="h-full"
+            >
             <div className="flex flex-col justify-between gap-6 rounded-[20px] bg-[#f5f5f7] p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -343,6 +351,7 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
               </div>
             </div>
           </BentoTile>
+          </ParallaxSlot>
         </div>
       </div>
     </section>

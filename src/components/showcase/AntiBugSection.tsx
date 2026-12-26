@@ -31,6 +31,7 @@ import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 import { ArrowUpDown, GripVertical, Search, UploadCloud, X } from 'lucide-react';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
+import { ParallaxSlot } from '../apple/ScrollEffects';
 
 interface TxRow {
   id: string;
@@ -190,11 +191,17 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, maxFiles: 3 });
 
   return (
-    <section id="anti-bug" className="w-full bg-white py-24 sm:py-28">
+    <section
+      id="anti-bug"
+      className="w-full py-24 sm:py-28"
+      style={{
+        background: 'linear-gradient(180deg, #f5f5f7 0%, #ffffff 12%, #ffffff 88%, #f5f5f7 100%)',
+      }}
+    >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
           <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#6e6e73] uppercase">
-            CHAPTER 03 · ZERO-BUG FOUNDATION
+            CHAPTER 02 · ZERO-BUG FOUNDATION
           </div>
           <h2 className="apple-headline-light m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px]">
             复杂交互，稳如原生。
@@ -286,16 +293,17 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
             </div>
           </BentoTile>
 
-          {/* Row 2: 7 + 5 asymmetric pair (dnd kit + Apple-ID style Input OTP) */}
-          <BentoTile
-            eyebrow="dnd kit"
-            title="丝滑拖拽，实时改写 AI 栈顺序。"
-            subtitle="按住左侧手柄拖动排序，底部 AI Prompt 中的组件优先级同步生效。"
-            repoUrl="https://github.com/clauderic/dnd-kit"
-            docsUrl="http://dndkit.com"
-            installCmd="npm i @dnd-kit/core @dnd-kit/sortable"
-            className="!bg-[#f5f5f7] !shadow-none lg:col-span-7"
-          >
+          {/* Row 2: 7 + 5 asymmetric pair with opposing scroll parallax */}
+          <ParallaxSlot offset={16} className="lg:col-span-7">
+            <BentoTile
+              eyebrow="dnd kit"
+              title="丝滑拖拽，实时改写 AI 栈顺序。"
+              subtitle="按住左侧手柄拖动排序，底部 AI Prompt 中的组件优先级同步生效。"
+              repoUrl="https://github.com/clauderic/dnd-kit"
+              docsUrl="http://dndkit.com"
+              installCmd="npm i @dnd-kit/core @dnd-kit/sortable"
+              className="h-full !bg-[#f5f5f7] !shadow-none"
+            >
             <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={stackOrder} strategy={verticalListSortingStrategy}>
                 <div className="flex flex-col gap-2">
@@ -306,16 +314,18 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
               </SortableContext>
             </DndContext>
           </BentoTile>
+          </ParallaxSlot>
 
-          <BentoTile
-            eyebrow="Input OTP"
-            title="Apple ID 级验证码体验。"
-            subtitle="自动跳格、整串粘贴、无障碍朗读一步到位。"
-            repoUrl="https://github.com/guilhermerodz/input-otp"
-            docsUrl="https://input-otp.rodz.dev"
-            installCmd="npm i input-otp"
-            className="!bg-[#f5f5f7] !shadow-none lg:col-span-5"
-          >
+          <ParallaxSlot offset={-18} className="lg:col-span-5">
+            <BentoTile
+              eyebrow="Input OTP"
+              title="Apple ID 级验证码体验。"
+              subtitle="自动跳格、整串粘贴、无障碍朗读一步到位。"
+              repoUrl="https://github.com/guilhermerodz/input-otp"
+              docsUrl="https://input-otp.rodz.dev"
+              installCmd="npm i input-otp"
+              className="h-full !bg-[#f5f5f7] !shadow-none"
+            >
             <div className="flex flex-1 flex-col items-center justify-center gap-5 rounded-[20px] border border-black/6 bg-white px-4 py-7">
               <div className="text-center">
                 <div className="text-[14px] font-bold text-[#1d1d1f]">双重认证验证码</div>
@@ -361,16 +371,18 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
               </div>
             </div>
           </BentoTile>
+          </ParallaxSlot>
 
-          {/* Row 3: 5 + 7 asymmetric pair (DayPicker + AirDrop Dropzone) */}
-          <BentoTile
-            eyebrow="React DayPicker"
-            title="优雅的日期区间选择。"
-            repoUrl="https://github.com/gpbl/react-day-picker"
-            docsUrl="https://daypicker.dev"
-            installCmd="npm i react-day-picker"
-            className="!bg-[#f5f5f7] !shadow-none lg:col-span-5"
-          >
+          {/* Row 3: 5 + 7 asymmetric pair with opposing scroll parallax */}
+          <ParallaxSlot offset={-14} className="lg:col-span-5">
+            <BentoTile
+              eyebrow="React DayPicker"
+              title="优雅的日期区间选择。"
+              repoUrl="https://github.com/gpbl/react-day-picker"
+              docsUrl="https://daypicker.dev"
+              installCmd="npm i react-day-picker"
+              className="h-full !bg-[#f5f5f7] !shadow-none"
+            >
             <div className="flex justify-center overflow-x-auto rounded-[20px] border border-black/6 bg-white p-2.5">
               <DayPicker
                 mode="range"
@@ -386,16 +398,18 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
               />
             </div>
           </BentoTile>
+          </ParallaxSlot>
 
-          <BentoTile
-            eyebrow="React Dropzone"
-            title="像 AirDrop 一样自然的文件拖入。"
-            subtitle="自动识别文件名、大小与类型校验，省去大量重复上传交互代码。"
-            repoUrl="https://github.com/react-dropzone/react-dropzone"
-            docsUrl="https://react-dropzone.js.org/"
-            installCmd="npm i react-dropzone"
-            className="!bg-[#f5f5f7] !shadow-none lg:col-span-7"
-          >
+          <ParallaxSlot offset={16} className="lg:col-span-7">
+            <BentoTile
+              eyebrow="React Dropzone"
+              title="像 AirDrop 一样自然的文件拖入。"
+              subtitle="自动识别文件名、大小与类型校验，省去大量重复上传交互代码。"
+              repoUrl="https://github.com/react-dropzone/react-dropzone"
+              docsUrl="https://react-dropzone.js.org/"
+              installCmd="npm i react-dropzone"
+              className="h-full !bg-[#f5f5f7] !shadow-none"
+            >
             <div className="flex flex-1 flex-col justify-between gap-3">
               <div
                 {...getRootProps()}
@@ -439,6 +453,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
               )}
             </div>
           </BentoTile>
+          </ParallaxSlot>
         </div>
       </div>
     </section>

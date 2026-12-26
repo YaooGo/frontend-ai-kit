@@ -17,6 +17,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
+import { ParallaxSlot } from '../apple/ScrollEffects';
 
 const CAROUSEL_SLIDES = [
   { num: '01', title: 'Swiss-Fintech 秩序感', desc: '高信噪比白灰层级，零多余装饰', tag: 'R32 → r24 → r16' },
@@ -101,41 +102,36 @@ export function VisualMotionSection() {
   return (
     <section
       id="visual-motion"
-      className="relative w-full overflow-hidden bg-black py-24 text-[#f5f5f7] sm:py-32"
+      className="relative w-full overflow-hidden bg-black pt-6 pb-24 text-[#f5f5f7] sm:pt-10 sm:pb-32"
     >
-      {/* Subtle Apple Pro top spotlight glow */}
-      <div
-        className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[860px] -translate-x-1/2 rounded-full opacity-25 blur-[130px]"
-        style={{ background: 'radial-gradient(circle, #3b82f6 0%, #111116 68%)' }}
-      />
-
       <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-6">
-        <AppleReveal className="mb-14 text-center">
+        <AppleReveal className="mb-12 text-center">
           <div className="mb-2 text-[12px] font-semibold tracking-[0.1em] text-[#86868b] uppercase">
-            CHAPTER 02 · PRO MOTION THEATER
+            CHAPTER 04 · PRO MOTION THEATER
           </div>
-          <h2 className="apple-headline-dark m-0 text-[36px] leading-[1.06] font-bold tracking-[-0.04em] sm:text-[58px]">
+          <h2 className="apple-headline-dark m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.04em] sm:text-[52px]">
             微交互，精细到半秒。
           </h2>
-          <p className="mx-auto mt-4 max-w-[540px] text-[15px] leading-relaxed text-[#86868b]">
-            在纯黑舞台上检验每一帧动效：流光边框、动态图标、撒花奖励、纯 CSS 加载与弹簧惯性。
+          <p className="mx-auto mt-3 max-w-[540px] text-[15px] leading-relaxed text-[#86868b]">
+            流光边框、动态图标、撒花奖励、纯 CSS 加载与弹簧惯性——悬停与滑动皆有真实物理反馈。
           </p>
         </AppleReveal>
 
-        {/* Asymmetric Apple Pro Dark Bento Grid */}
+        {/* Asymmetric Apple Pro Dark Bento Grid with continuous scroll parallax */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* 1) interior (6 cols) */}
-          <BentoTile
-            theme="dark"
-            eyebrow="interior"
-            title="为点完后的半秒而生。"
-            subtitle="零跳动复制、弹簧开关与免费 MCP，AI 可直接调用。"
-            repoUrl="https://github.com/ddoemonn/interior"
-            docsUrl="https://interior.dev"
-            installCmd="claude mcp add --transport http interior https://www.interior.dev/api/mcp"
-            badge="MCP"
-            className="lg:col-span-6"
-          >
+          <ParallaxSlot offset={16} className="lg:col-span-6">
+            <BentoTile
+              theme="dark"
+              eyebrow="interior"
+              title="为点完后的半秒而生。"
+              subtitle="零跳动复制、弹簧开关与免费 MCP，AI 可直接调用。"
+              repoUrl="https://github.com/ddoemonn/interior"
+              docsUrl="https://interior.dev"
+              installCmd="claude mcp add --transport http interior https://www.interior.dev/api/mcp"
+              badge="MCP"
+              className="h-full"
+            >
             <div className="flex flex-col gap-3 rounded-[20px] border border-white/8 bg-[#1d1d22] p-4">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-medium text-slate-200">固定宽度无跳动复制</span>
@@ -186,18 +182,20 @@ export function VisualMotionSection() {
               </motion.button>
             </div>
           </BentoTile>
+          </ParallaxSlot>
 
           {/* 2) Magic UI + tailwindcss-motion (6 cols) */}
-          <BentoTile
-            theme="dark"
-            eyebrow="Magic UI + tw-motion"
-            title="一道克制的流光，点亮主角。"
-            subtitle="在纯黑背景下，流光边框与声明式进场动效更具硬件质感。"
-            repoUrl="https://github.com/magicuidesign/magicui"
-            docsUrl="https://magicui.design"
-            installCmd="npm i -D tailwindcss-motion"
-            className="lg:col-span-6"
-          >
+          <ParallaxSlot offset={-18} className="lg:col-span-6">
+            <BentoTile
+              theme="dark"
+              eyebrow="Magic UI + tw-motion"
+              title="一道克制的流光，点亮主角。"
+              subtitle="在纯黑背景下，流光边框与声明式进场动效更具硬件质感。"
+              repoUrl="https://github.com/magicuidesign/magicui"
+              docsUrl="https://magicui.design"
+              installCmd="npm i -D tailwindcss-motion"
+              className="h-full"
+            >
             <div className="border-beam-dark">
               <div
                 key={motionKey}
@@ -230,6 +228,7 @@ export function VisualMotionSection() {
               </div>
             </div>
           </BentoTile>
+          </ParallaxSlot>
 
           {/* 3) react-rewards (4 cols) */}
           <BentoTile

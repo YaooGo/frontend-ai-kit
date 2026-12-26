@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, PointerEvent } from 'react';
 import { motion } from 'motion/react';
 import { Copy, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
@@ -55,17 +55,34 @@ export function BentoTile({
     toast.success(`已复制 ${eyebrow} 安装命令`, { description: installCmd });
   };
 
+  const handleMove = (e: PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`);
+  };
+
   return (
     <motion.article
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      onPointerMove={handleMove}
+      initial={{ opacity: 0, y: 26, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={`flex flex-col justify-between gap-5 rounded-[32px] p-6 sm:p-7 ${
+      transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+      className={`group/tile relative flex flex-col justify-between gap-5 overflow-hidden rounded-[32px] p-6 sm:p-7 ${
         isDark ? 'pro-tile text-[#f5f5f7]' : 'card-fintech text-[#1d1d1f]'
       } ${className}`}
     >
-      <div className="flex items-start justify-between gap-3">
+      {/* Subtle interactive cursor spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100"
+        style={{
+          background: isDark
+            ? 'radial-gradient(360px circle at var(--sx, 50%) var(--sy, 20%), rgba(255,255,255,0.07), transparent 65%)'
+            : 'radial-gradient(360px circle at var(--sx, 50%) var(--sy, 20%), rgba(15,23,42,0.035), transparent 65%)',
+        }}
+      />
+
+      <div className="relative z-10 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span
@@ -147,7 +164,7 @@ export function BentoTile({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-end">{children}</div>
+      <div className="relative z-10 flex flex-1 flex-col justify-end">{children}</div>
     </motion.article>
   );
 }

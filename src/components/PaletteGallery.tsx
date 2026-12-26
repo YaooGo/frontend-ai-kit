@@ -1,4 +1,5 @@
-import { useState, useCallback, type PointerEvent } from 'react';
+import { useState, useCallback, useRef, type PointerEvent } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight, LayoutGrid, GalleryHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
@@ -31,6 +32,15 @@ export function PaletteGallery({
   const [cat, setCat] = useState<'all' | 'daily' | 'landing' | 'poster'>('all');
   const [mode, setMode] = useState<'carousel' | 'grid'>('carousel');
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', dragFree: true });
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const driftX = useSpring(useTransform(scrollYProgress, [0, 1], [36, -36]), {
+    stiffness: 140,
+    damping: 26,
+  });
 
   const list = cat === 'all' ? PALETTES : PALETTES.filter((p) => p.cat === cat);
 
@@ -152,13 +162,13 @@ export function PaletteGallery({
   };
 
   return (
-    <section id="palettes" className="w-full bg-[#f5f5f7] py-24 sm:py-28">
+    <section id="palettes" ref={sectionRef} className="w-full bg-[#f5f5f7] py-24 sm:py-28">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         {/* Frosted Glass Color Specimens */}
         <AppleReveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#6e6e73] uppercase">
-              CHAPTER 04 · APPLE FROSTED GLASS SPECIMENS
+              CHAPTER 03 · APPLE FROSTED GLASS SPECIMENS
             </div>
             <h2 className="apple-headline-light m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[50px]">
               十四种情绪，一镜磨砂呈现。
@@ -212,13 +222,13 @@ export function PaletteGallery({
         {mode === 'carousel' ? (
           <>
             <div className="overflow-hidden" ref={emblaRef}>
-              <div className="flex gap-4 py-2">
+              <motion.div style={{ x: driftX }} className="flex gap-4 py-2">
                 {list.map((p) => (
                   <div key={p.id} className="min-w-0 flex-[0_0_296px] sm:flex-[0_0_320px]">
                     {renderCard(p)}
                   </div>
                 ))}
-              </div>
+              </motion.div>
             </div>
             {/* Apple Store signature bottom-right circular carousel controls */}
             <div className="mt-5 flex items-center justify-between">
