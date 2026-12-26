@@ -97,9 +97,10 @@ function SortableItem({ id, idx }: { id: string; idx: number }) {
 interface AntiBugSectionProps {
   stackOrder: string[];
   onStackOrderChange: (next: string[]) => void;
+  darkMode: boolean;
 }
 
-export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectionProps) {
+export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: AntiBugSectionProps) {
   const [sorting, setSorting] = useState<SortingState>([{ id: 'amount', desc: true }]);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | '已完成' | '处理中'>('all');
@@ -193,20 +194,26 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
   return (
     <section
       id="anti-bug"
-      className="w-full py-24 sm:py-28"
+      className="w-full py-24 transition-colors duration-500 sm:py-28"
       style={{
-        background: 'linear-gradient(180deg, #f5f5f7 0%, #ffffff 12%, #ffffff 88%, #f5f5f7 100%)',
+        background: darkMode
+          ? 'linear-gradient(180deg, #08080a 0%, #000000 14%, #000000 86%, #08080a 100%)'
+          : 'linear-gradient(180deg, #f5f5f7 0%, #ffffff 12%, #ffffff 88%, #f5f5f7 100%)',
       }}
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#6e6e73] uppercase">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
             CHAPTER 02 · ZERO-BUG FOUNDATION
           </div>
-          <h2 className="apple-headline-light m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px]">
+          <h2
+            className={`m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px] ${
+              darkMode ? 'apple-headline-dark' : 'apple-headline-light'
+            }`}
+          >
             复杂交互，稳如原生。
           </h2>
-          <p className="mt-3 text-[15px] text-[#6e6e73]">
+          <p className={`mt-3 text-[15px] ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
             这 5 类功能最容易让 AI 手搓出焦点错乱与边界 Bug——直接上成熟 Headless 引擎。
           </p>
         </AppleReveal>
@@ -214,13 +221,14 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Full-width 12-col TanStack Table macOS Window */}
           <BentoTile
+            theme={darkMode ? 'dark' : 'light'}
             eyebrow="TanStack Table"
             title="百万行级表格引擎，样式完全由你掌控。"
             subtitle="试试搜索收款方、点击「金额/日期」表头排序、按状态筛选。"
             repoUrl="https://github.com/TanStack/table"
             docsUrl="https://tanstack.com/table"
             installCmd="npm i @tanstack/react-table"
-            className="!bg-[#f5f5f7] !shadow-none lg:col-span-12"
+            className={`${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'} lg:col-span-12`}
           >
             <div className="rounded-[20px] border border-black/6 bg-white p-4 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.08)]">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
@@ -296,13 +304,14 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
           {/* Row 2: 7 + 5 asymmetric pair with opposing scroll parallax */}
           <ParallaxSlot offset={16} className="lg:col-span-7">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="dnd kit"
               title="丝滑拖拽，实时改写 AI 栈顺序。"
               subtitle="按住左侧手柄拖动排序，底部 AI Prompt 中的组件优先级同步生效。"
               repoUrl="https://github.com/clauderic/dnd-kit"
               docsUrl="http://dndkit.com"
               installCmd="npm i @dnd-kit/core @dnd-kit/sortable"
-              className="h-full !bg-[#f5f5f7] !shadow-none"
+              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
             >
             <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={stackOrder} strategy={verticalListSortingStrategy}>
@@ -318,13 +327,14 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
 
           <ParallaxSlot offset={-18} className="lg:col-span-5">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="Input OTP"
               title="Apple ID 级验证码体验。"
               subtitle="自动跳格、整串粘贴、无障碍朗读一步到位。"
               repoUrl="https://github.com/guilhermerodz/input-otp"
               docsUrl="https://input-otp.rodz.dev"
               installCmd="npm i input-otp"
-              className="h-full !bg-[#f5f5f7] !shadow-none"
+              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
             >
             <div className="flex flex-1 flex-col items-center justify-center gap-5 rounded-[20px] border border-black/6 bg-white px-4 py-7">
               <div className="text-center">
@@ -376,12 +386,13 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
           {/* Row 3: 5 + 7 asymmetric pair with opposing scroll parallax */}
           <ParallaxSlot offset={-14} className="lg:col-span-5">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="React DayPicker"
               title="优雅的日期区间选择。"
               repoUrl="https://github.com/gpbl/react-day-picker"
               docsUrl="https://daypicker.dev"
               installCmd="npm i react-day-picker"
-              className="h-full !bg-[#f5f5f7] !shadow-none"
+              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
             >
             <div className="flex justify-center overflow-x-auto rounded-[20px] border border-black/6 bg-white p-2.5">
               <DayPicker
@@ -402,13 +413,14 @@ export function AntiBugSection({ stackOrder, onStackOrderChange }: AntiBugSectio
 
           <ParallaxSlot offset={16} className="lg:col-span-7">
             <BentoTile
+              theme={darkMode ? 'dark' : 'light'}
               eyebrow="React Dropzone"
               title="像 AirDrop 一样自然的文件拖入。"
               subtitle="自动识别文件名、大小与类型校验，省去大量重复上传交互代码。"
               repoUrl="https://github.com/react-dropzone/react-dropzone"
               docsUrl="https://react-dropzone.js.org/"
               installCmd="npm i react-dropzone"
-              className="h-full !bg-[#f5f5f7] !shadow-none"
+              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
             >
             <div className="flex flex-1 flex-col justify-between gap-3">
               <div

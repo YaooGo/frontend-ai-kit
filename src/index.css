@@ -78,6 +78,20 @@ body {
   background: #ffffff;
 }
 
+/* Signature 5% Apple Blue primary CTA */
+.btn-apple-blue {
+  background: linear-gradient(180deg, #0a84ff 0%, #0071e3 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -10px rgba(0, 113, 227, 0.52);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.btn-apple-blue:hover {
+  filter: brightness(1.06);
+}
+.btn-apple-blue:active {
+  transform: scale(0.985);
+}
+
 /* Crisp Swiss-Fintech card elevation */
 .card-fintech {
   background: #ffffff;

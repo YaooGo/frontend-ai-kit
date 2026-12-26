@@ -22,7 +22,7 @@ import { ParallaxSlot } from '../apple/ScrollEffects';
 const CAROUSEL_SLIDES = [
   { num: '01', title: 'Swiss-Fintech 秩序感', desc: '高信噪比白灰层级，零多余装饰', tag: 'R32 → r24 → r16' },
   { num: '02', title: '点后半秒阻尼物理', desc: '空间预留、零跳动、键盘同权', tag: 'interior · MCP' },
-  { num: '03', title: 'Pro 暗黑流光剧场', desc: '纯黑舞台上的一道克制流光', tag: 'Magic UI' },
+  { num: '03', title: '克制流光卡片', desc: '局部炭黑焦点上的一道微光', tag: 'Magic UI' },
   { num: '04', title: '零依赖触屏惯性', desc: '丝滑如原生 iOS 卡片滑动', tag: 'Embla Carousel' },
 ];
 
@@ -44,7 +44,11 @@ const WEATHERS: { id: WeatherKind; city: string; temp: number; label: string }[]
   { id: 'rain', city: 'Seattle', temp: 11, label: '小雨 · 雨滴循环' },
 ];
 
-export function VisualMotionSection() {
+interface VisualMotionSectionProps {
+  darkMode: boolean;
+}
+
+export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', loop: true });
   const prevSlide = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const nextSlide = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -59,7 +63,7 @@ export function VisualMotionSection() {
   const { reward: fireConfetti } = useReward(confettiRef, confetti, {
     count: 38,
     spread: 62,
-    colors: ['#ffffff', '#60a5fa', '#34d399', '#fbbf24'],
+    colors: ['#0071e3', '#1d1d1f', '#168356', '#60a5fa'],
   });
   const { reward: fireEmoji } = useReward(emojiRef, emoji, {
     emojis: ['✨', '🎉', '⚡️', '🚀'],
@@ -77,6 +81,13 @@ export function VisualMotionSection() {
   const [motionKey, setMotionKey] = useState(0);
 
   const activeWeather = WEATHERS.find((w) => w.id === weather)!;
+  const tileTheme = darkMode ? 'dark' : 'light';
+  const wellCls = darkMode
+    ? 'border border-white/8 bg-[#1d1d22]'
+    : 'border border-black/5 bg-[#f5f5f7]';
+  const itemBtnCls = darkMode
+    ? 'border border-white/8 bg-[#1d1d22] text-slate-100 hover:bg-white/12'
+    : 'border border-black/6 bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#ececf0]';
 
   const handleInteriorCopy = () => {
     setCopiedState(true);
@@ -102,27 +113,35 @@ export function VisualMotionSection() {
   return (
     <section
       id="visual-motion"
-      className="relative w-full overflow-hidden bg-black pt-6 pb-24 text-[#f5f5f7] sm:pt-10 sm:pb-32"
+      className="relative w-full overflow-hidden py-24 transition-colors duration-500 sm:py-28"
+      style={{
+        background: darkMode
+          ? 'linear-gradient(180deg, #08080a 0%, #000000 14%, #000000 86%, #08080a 100%)'
+          : 'linear-gradient(180deg, #f5f5f7 0%, #ffffff 12%, #ffffff 88%, #f5f5f7 100%)',
+      }}
     >
       <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-6">
-        <AppleReveal className="mb-12 text-center">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.1em] text-[#86868b] uppercase">
-            CHAPTER 04 · PRO MOTION THEATER
+        <AppleReveal className="mb-12 max-w-[700px]">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
+            CHAPTER 04 · MOTION &amp; MICRO-INTERACTIONS
           </div>
-          <h2 className="apple-headline-dark m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.04em] sm:text-[52px]">
+          <h2
+            className={`m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px] ${
+              darkMode ? 'apple-headline-dark' : 'apple-headline-light'
+            }`}
+          >
             微交互，精细到半秒。
           </h2>
-          <p className="mx-auto mt-3 max-w-[540px] text-[15px] leading-relaxed text-[#86868b]">
-            流光边框、动态图标、撒花奖励、纯 CSS 加载与弹簧惯性——悬停与滑动皆有真实物理反馈。
+          <p className={`mt-3 text-[15px] leading-relaxed ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
+            无需整屏变黑，同样可以优雅展示流光边框、动态图标、撒花奖励、纯 CSS 加载与弹簧惯性。
           </p>
         </AppleReveal>
 
-        {/* Asymmetric Apple Pro Dark Bento Grid with continuous scroll parallax */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* 1) interior (6 cols) */}
           <ParallaxSlot offset={16} className="lg:col-span-6">
             <BentoTile
-              theme="dark"
+              theme={tileTheme}
               eyebrow="interior"
               title="为点完后的半秒而生。"
               subtitle="零跳动复制、弹簧开关与免费 MCP，AI 可直接调用。"
@@ -132,107 +151,111 @@ export function VisualMotionSection() {
               badge="MCP"
               className="h-full"
             >
-            <div className="flex flex-col gap-3 rounded-[20px] border border-white/8 bg-[#1d1d22] p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-slate-200">固定宽度无跳动复制</span>
+              <div className={`flex flex-col gap-3 rounded-[20px] p-4 ${wellCls}`}>
+                <div className="flex items-center justify-between">
+                  <span className="text-[13px] font-medium">固定宽度无跳动复制</span>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.96 }}
+                    onClick={handleInteriorCopy}
+                    className={`inline-flex w-[112px] cursor-pointer items-center justify-center gap-1.5 rounded-full py-1.5 text-[12px] font-semibold ${
+                      darkMode
+                        ? 'border border-white/12 bg-white/10 text-white'
+                        : 'border border-black/8 bg-white text-[#1d1d1f] shadow-xs'
+                    }`}
+                  >
+                    {copiedState ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#168356]" />
+                        <span className="text-[#168356]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5 opacity-65" />
+                        <span>Copy MCP</span>
+                      </>
+                    )}
+                  </motion.button>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-[13px] font-medium">弹簧物理阻尼开关</span>
+                  <button
+                    type="button"
+                    onClick={() => setToggled((v) => !v)}
+                    className={`flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
+                      toggled ? 'justify-end bg-[#0071e3]' : darkMode ? 'justify-start bg-white/18' : 'justify-start bg-black/15'
+                    }`}
+                  >
+                    <motion.span
+                      layout
+                      transition={{ type: 'spring', stiffness: 520, damping: 32 }}
+                      className="h-6 w-6 rounded-full bg-white shadow"
+                    />
+                  </button>
+                </div>
+
                 <motion.button
                   type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={handleInteriorCopy}
-                  className="inline-flex w-[112px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/8 py-1.5 text-[12px] font-semibold text-white hover:bg-white/14"
+                  whileTap={{ scale: 0.985 }}
+                  onClick={handleInteriorSubmit}
+                  className="btn-apple-blue mt-1 flex h-10 w-full cursor-pointer items-center justify-center rounded-full text-[13px] font-semibold"
                 >
-                  {copiedState ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5 text-slate-300" />
-                      <span>Copy MCP</span>
-                    </>
-                  )}
+                  {submitting ? '正在保存状态…' : '预留空间零抖动提交'}
                 </motion.button>
               </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-slate-200">弹簧物理阻尼开关</span>
-                <button
-                  type="button"
-                  onClick={() => setToggled((v) => !v)}
-                  className={`flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
-                    toggled ? 'justify-end bg-emerald-500' : 'justify-start bg-white/18'
-                  }`}
-                >
-                  <motion.span
-                    layout
-                    transition={{ type: 'spring', stiffness: 520, damping: 32 }}
-                    className="h-6 w-6 rounded-full bg-white shadow"
-                  />
-                </button>
-              </div>
-
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.985 }}
-                onClick={handleInteriorSubmit}
-                className="btn-apple-dark mt-1 flex h-10 w-full cursor-pointer items-center justify-center rounded-full text-[13px] font-semibold"
-              >
-                {submitting ? '正在保存状态…' : '预留空间零抖动提交'}
-              </motion.button>
-            </div>
-          </BentoTile>
+            </BentoTile>
           </ParallaxSlot>
 
-          {/* 2) Magic UI + tailwindcss-motion (6 cols) */}
+          {/* 2) Magic UI + tailwindcss-motion (6 cols — surgical matte charcoal inner card for luminous beam!) */}
           <ParallaxSlot offset={-18} className="lg:col-span-6">
             <BentoTile
-              theme="dark"
+              theme={tileTheme}
               eyebrow="Magic UI + tw-motion"
-              title="一道克制的流光，点亮主角。"
-              subtitle="在纯黑背景下，流光边框与声明式进场动效更具硬件质感。"
+              title="局部暗调流光，高级不刺眼。"
+              subtitle="浅色页面里只让流光主角卡用深炭黑托底，视觉聚焦又克制。"
               repoUrl="https://github.com/magicuidesign/magicui"
               docsUrl="https://magicui.design"
               installCmd="npm i -D tailwindcss-motion"
               className="h-full"
             >
-            <div className="border-beam-dark">
-              <div
-                key={motionKey}
-                className="border-beam-dark-inner motion-preset-pop motion-duration-500 p-5"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[14px] font-bold text-white">Border Beam · Pro Card</span>
-                  <Wand2 className="h-4 w-4 text-sky-400" />
-                </div>
-                <p className="mt-1.5 mb-4 text-[12.5px] leading-relaxed text-[#a1a1a6]">
-                  单道冷白至天蓝流光绕边游走，点击按钮可重播 `tailwindcss-motion` 弹簧进场。
-                </p>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setMotionKey((k) => k + 1)}
-                    className="cursor-pointer rounded-full bg-white/12 px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-white/20"
-                  >
-                    重播进场动效 ↻
-                  </button>
-                  <a
-                    href="https://github.com/romboHQ/tailwindcss-motion"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full border border-white/12 px-3 py-1.5 text-[11.5px] font-semibold text-slate-300 no-underline hover:bg-white/10"
-                  >
-                    tailwindcss-motion ↗
-                  </a>
+              <div className="border-beam-dark">
+                <div
+                  key={motionKey}
+                  className="border-beam-dark-inner motion-preset-pop motion-duration-500 p-5 text-white"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[14px] font-bold text-white">Border Beam · Spotlight</span>
+                    <Wand2 className="h-4 w-4 text-sky-400" />
+                  </div>
+                  <p className="mt-1.5 mb-4 text-[12.5px] leading-relaxed text-[#a1a1a6]">
+                    单道冷白至天蓝流光绕边游走，点击按钮可重播 `tailwindcss-motion` 弹簧进场。
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setMotionKey((k) => k + 1)}
+                      className="cursor-pointer rounded-full bg-white/14 px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-white/22"
+                    >
+                      重播进场动效 ↻
+                    </button>
+                    <a
+                      href="https://github.com/romboHQ/tailwindcss-motion"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-white/15 px-3 py-1.5 text-[11.5px] font-semibold text-slate-200 no-underline hover:bg-white/10"
+                    >
+                      tailwindcss-motion ↗
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-          </BentoTile>
+            </BentoTile>
           </ParallaxSlot>
 
           {/* 3) react-rewards (4 cols) */}
           <BentoTile
-            theme="dark"
+            theme={tileTheme}
             eyebrow="react-rewards"
             title="小动作，大奖励。"
             repoUrl="https://github.com/thedevelobear/react-rewards"
@@ -245,7 +268,7 @@ export function VisualMotionSection() {
                 ref={confettiRef}
                 type="button"
                 onClick={() => fireConfetti()}
-                className="flex cursor-pointer flex-col items-center gap-2 rounded-[16px] border border-white/10 bg-[#1d1d22] py-5 text-[12px] font-semibold text-white transition hover:bg-white/12"
+                className={`flex cursor-pointer flex-col items-center gap-2 rounded-[16px] py-5 text-[12px] font-semibold transition ${itemBtnCls}`}
               >
                 <span className="text-[22px]">🎊</span>
                 <span>撒彩带</span>
@@ -254,7 +277,7 @@ export function VisualMotionSection() {
                 ref={emojiRef}
                 type="button"
                 onClick={() => fireEmoji()}
-                className="flex cursor-pointer flex-col items-center gap-2 rounded-[16px] border border-white/10 bg-[#1d1d22] py-5 text-[12px] font-semibold text-white transition hover:bg-white/12"
+                className={`flex cursor-pointer flex-col items-center gap-2 rounded-[16px] py-5 text-[12px] font-semibold transition ${itemBtnCls}`}
               >
                 <span className="text-[22px]">✨</span>
                 <span>撒表情</span>
@@ -263,7 +286,7 @@ export function VisualMotionSection() {
                 ref={balloonRef}
                 type="button"
                 onClick={() => fireBalloon()}
-                className="flex cursor-pointer flex-col items-center gap-2 rounded-[16px] border border-white/10 bg-[#1d1d22] py-5 text-[12px] font-semibold text-white transition hover:bg-white/12"
+                className={`flex cursor-pointer flex-col items-center gap-2 rounded-[16px] py-5 text-[12px] font-semibold transition ${itemBtnCls}`}
               >
                 <span className="text-[22px]">🎈</span>
                 <span>放气球</span>
@@ -273,7 +296,7 @@ export function VisualMotionSection() {
 
           {/* 4) lucide-animated (4 cols) */}
           <BentoTile
-            theme="dark"
+            theme={tileTheme}
             eyebrow="lucide-animated"
             title="悬浮即动的图标。"
             repoUrl="https://github.com/pqoqubbw/icons"
@@ -286,10 +309,10 @@ export function VisualMotionSection() {
                 type="button"
                 whileHover={{ y: -2 }}
                 onClick={() => setLiked((v) => !v)}
-                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+                className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] py-3 text-[11px] font-semibold ${itemBtnCls}`}
               >
                 <motion.span animate={{ scale: liked ? [1, 1.38, 1] : 1 }}>
-                  <Heart className={`h-4 w-4 ${liked ? 'fill-rose-500 text-rose-500' : 'text-slate-300'}`} />
+                  <Heart className={`h-4 w-4 ${liked ? 'fill-rose-500 text-rose-500' : 'opacity-75'}`} />
                 </motion.span>
                 <span>收藏</span>
               </motion.button>
@@ -297,14 +320,14 @@ export function VisualMotionSection() {
                 type="button"
                 whileHover={{ y: -2 }}
                 onClick={() => setBellCount((c) => c + 1)}
-                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+                className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] py-3 text-[11px] font-semibold ${itemBtnCls}`}
               >
                 <motion.span
                   key={bellCount}
                   animate={bellCount ? { rotate: [0, -22, 18, -12, 6, 0] } : {}}
                   transition={{ duration: 0.5 }}
                 >
-                  <Bell className="h-4 w-4 text-slate-300" />
+                  <Bell className="h-4 w-4 opacity-75" />
                 </motion.span>
                 <span>摇铃</span>
               </motion.button>
@@ -312,36 +335,36 @@ export function VisualMotionSection() {
                 type="button"
                 whileHover={{ y: -2 }}
                 onClick={() => setSent((c) => c + 1)}
-                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+                className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] py-3 text-[11px] font-semibold ${itemBtnCls}`}
               >
                 <motion.span
                   key={sent}
                   animate={sent ? { x: [0, 8, -3, 0], y: [0, -8, 2, 0] } : {}}
                   transition={{ duration: 0.48 }}
                 >
-                  <Send className="h-4 w-4 text-slate-300" />
+                  <Send className="h-4 w-4 opacity-75" />
                 </motion.span>
                 <span>发送</span>
               </motion.button>
               <button
                 type="button"
-                className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+                className={`group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] py-3 text-[11px] font-semibold ${itemBtnCls}`}
               >
-                <RefreshCw className="h-4 w-4 text-slate-300 transition-transform duration-500 group-hover:rotate-180" />
+                <RefreshCw className="h-4 w-4 opacity-75 transition-transform duration-500 group-hover:rotate-180" />
                 <span>旋转</span>
               </button>
               <button
                 type="button"
-                className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+                className={`group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] py-3 text-[11px] font-semibold ${itemBtnCls}`}
               >
-                <Sparkles className="h-4 w-4 text-sky-400 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                <Sparkles className="h-4 w-4 text-[#0071e3] transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
                 <span>星光</span>
               </button>
               <button
                 type="button"
-                className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+                className={`group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] py-3 text-[11px] font-semibold ${itemBtnCls}`}
               >
-                <Check className="h-4 w-4 text-emerald-400 transition-transform duration-200 group-hover:scale-125" />
+                <Check className="h-4 w-4 text-[#168356] transition-transform duration-200 group-hover:scale-125" />
                 <span>确认</span>
               </button>
             </div>
@@ -349,7 +372,7 @@ export function VisualMotionSection() {
 
           {/* 5) Meteocons (4 cols) */}
           <BentoTile
-            theme="dark"
+            theme={tileTheme}
             eyebrow="Meteocons"
             title="活起来的天气图标。"
             repoUrl="https://github.com/basmilius/meteocons"
@@ -358,15 +381,19 @@ export function VisualMotionSection() {
             className="lg:col-span-4"
           >
             <div className="flex flex-col gap-2.5">
-              <div className="flex items-center justify-between rounded-[16px] border border-white/8 bg-[#1d1d22] p-4">
+              <div className={`flex items-center justify-between rounded-[16px] p-4 ${wellCls}`}>
                 <div>
                   <div className="text-[11px] font-semibold text-[#86868b]">{activeWeather.city}</div>
-                  <div className="text-[32px] leading-tight font-bold text-white">
+                  <div className="text-[32px] leading-tight font-bold">
                     <NumberFlow value={activeWeather.temp} suffix="°C" />
                   </div>
-                  <div className="text-[11px] text-[#a1a1a6]">{activeWeather.label}</div>
+                  <div className="text-[11px] opacity-70">{activeWeather.label}</div>
                 </div>
-                <div className="flex h-16 w-16 items-center justify-center rounded-[14px] bg-black/50">
+                <div
+                  className={`flex h-16 w-16 items-center justify-center rounded-[14px] ${
+                    darkMode ? 'bg-black/45' : 'bg-white shadow-xs'
+                  }`}
+                >
                   {weather === 'sun' && (
                     <motion.svg
                       viewBox="0 0 64 64"
@@ -374,7 +401,7 @@ export function VisualMotionSection() {
                       animate={{ rotate: 360 }}
                       transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
                     >
-                      <circle cx="32" cy="32" r="11" fill="#fbbf24" />
+                      <circle cx="32" cy="32" r="11" fill="#f59e0b" />
                       {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
                         <line
                           key={deg}
@@ -382,7 +409,7 @@ export function VisualMotionSection() {
                           y1="8"
                           x2="32"
                           y2="14"
-                          stroke="#fbbf24"
+                          stroke="#f59e0b"
                           strokeWidth="3"
                           strokeLinecap="round"
                           transform={`rotate(${deg} 32 32)`}
@@ -398,7 +425,7 @@ export function VisualMotionSection() {
                       >
                         <path
                           d="M20 44h25a9 9 0 0 0 1-17.9A13 13 0 0 0 21 23a10 10 0 0 0-1 21Z"
-                          fill="#cbd5e1"
+                          fill="#94a3b8"
                         />
                       </motion.g>
                     </svg>
@@ -407,7 +434,7 @@ export function VisualMotionSection() {
                     <svg viewBox="0 0 64 64" className="h-12 w-12">
                       <path
                         d="M19 36h25a8 8 0 0 0 1-15.9A12 12 0 0 0 22 17a9 9 0 0 0-3 19Z"
-                        fill="#94a3b8"
+                        fill="#64748b"
                       />
                       {[23, 32, 41].map((x, idx) => (
                         <motion.line
@@ -416,7 +443,7 @@ export function VisualMotionSection() {
                           y1="40"
                           x2={x - 2}
                           y2="49"
-                          stroke="#60a5fa"
+                          stroke="#0071e3"
                           strokeWidth="2.8"
                           strokeLinecap="round"
                           animate={{ y: [0, 7, 0], opacity: [0.2, 1, 0.2] }}
@@ -435,8 +462,10 @@ export function VisualMotionSection() {
                     onClick={() => setWeather(w.id)}
                     className={`cursor-pointer rounded-full py-1.5 text-[11px] font-semibold transition ${
                       weather === w.id
-                        ? 'bg-white text-[#1d1d1f]'
-                        : 'bg-white/8 text-slate-300 hover:bg-white/14'
+                        ? 'bg-[#0071e3] text-white'
+                        : darkMode
+                          ? 'bg-white/8 text-slate-300 hover:bg-white/14'
+                          : 'bg-[#f5f5f7] text-[#4b5568] hover:bg-[#e8e8ed]'
                     }`}
                   >
                     {w.city}
@@ -448,7 +477,7 @@ export function VisualMotionSection() {
 
           {/* 6) SpinKit (4 cols) */}
           <BentoTile
-            theme="dark"
+            theme={tileTheme}
             eyebrow="SpinKit"
             title="纯 CSS 加载艺术。"
             subtitle="点选任意一款复制 HTML 类名。"
@@ -459,7 +488,7 @@ export function VisualMotionSection() {
           >
             <div
               className="grid grid-cols-3 gap-2"
-              style={{ ['--sk-color' as string]: '#f5f5f7', ['--sk-size' as string]: '20px' }}
+              style={{ ['--sk-color' as string]: darkMode ? '#f5f5f7' : '#1d1d1f', ['--sk-size' as string]: '20px' }}
             >
               {SPINKIT_ITEMS.map((item) => (
                 <button
@@ -469,7 +498,7 @@ export function VisualMotionSection() {
                     navigator.clipboard?.writeText(item.html);
                     toast.success(`已复制 ${item.label}`);
                   }}
-                  className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3.5 transition hover:bg-white/12"
+                  className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] py-3.5 transition ${itemBtnCls}`}
                 >
                   {item.id === 'sk-wave' && (
                     <div className="sk-wave">
@@ -515,7 +544,7 @@ export function VisualMotionSection() {
 
           {/* 7) SmoothUI + Micron (4 cols) */}
           <BentoTile
-            theme="dark"
+            theme={tileTheme}
             eyebrow="SmoothUI + Micron"
             title="弹簧滑块与果冻反馈。"
             repoUrl="https://github.com/educlopez/smoothui"
@@ -524,21 +553,27 @@ export function VisualMotionSection() {
             className="lg:col-span-4"
           >
             <div className="flex flex-col gap-3">
-              <div className="relative grid grid-cols-3 rounded-full border border-white/10 bg-[#1d1d22] p-1">
+              <div className={`relative grid grid-cols-3 rounded-full p-1 ${wellCls}`}>
                 {SMOOTH_TABS.map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setSmoothTab(t)}
                     className={`relative z-10 cursor-pointer rounded-full py-2 text-[12px] font-semibold transition-colors ${
-                      smoothTab === t ? 'text-[#1d1d1f]' : 'text-slate-300'
+                      smoothTab === t
+                        ? darkMode
+                          ? 'text-[#1d1d1f]'
+                          : 'text-[#1d1d1f]'
+                        : darkMode
+                          ? 'text-slate-300'
+                          : 'text-[#6e6e73]'
                     }`}
                   >
                     {smoothTab === t && (
                       <motion.span
                         layoutId="appleSmoothPill"
                         transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                        className="absolute inset-0 -z-10 rounded-full bg-white"
+                        className="absolute inset-0 -z-10 rounded-full bg-white shadow-xs"
                       />
                     )}
                     {t}
@@ -555,7 +590,7 @@ export function VisualMotionSection() {
                     key={cls}
                     type="button"
                     onClick={() => triggerMicron(cls)}
-                    className={`cursor-pointer rounded-[12px] border border-white/10 bg-[#1d1d22] py-2.5 text-[11.5px] font-semibold text-white hover:bg-white/14 ${
+                    className={`cursor-pointer rounded-[12px] py-2.5 text-[11.5px] font-semibold ${itemBtnCls} ${
                       micronCls === cls ? cls : ''
                     }`}
                   >
@@ -568,7 +603,7 @@ export function VisualMotionSection() {
 
           {/* 8) Embla Carousel (4 cols) */}
           <BentoTile
-            theme="dark"
+            theme={tileTheme}
             eyebrow="Embla Carousel"
             title="原生级惯性滑屏。"
             subtitle="按住卡片直接左右拖动。"
@@ -581,14 +616,14 @@ export function VisualMotionSection() {
               <div className="flex">
                 {CAROUSEL_SLIDES.map((s) => (
                   <div key={s.num} className="min-w-0 flex-[0_0_88%] pr-2.5">
-                    <div className="flex h-[132px] select-none flex-col justify-between rounded-[16px] border border-white/10 bg-[#1d1d22] p-4">
+                    <div className={`flex h-[132px] select-none flex-col justify-between rounded-[16px] p-4 ${wellCls}`}>
                       <div className="flex items-center justify-between font-mono text-[10.5px] text-[#86868b]">
                         <span>{s.num}</span>
                         <span>{s.tag}</span>
                       </div>
                       <div>
-                        <div className="text-[15px] font-bold text-white">{s.title}</div>
-                        <div className="mt-0.5 text-[11.5px] text-[#a1a1a6]">{s.desc}</div>
+                        <div className="text-[15px] font-bold">{s.title}</div>
+                        <div className="mt-0.5 text-[11.5px] opacity-70">{s.desc}</div>
                       </div>
                     </div>
                   </div>
@@ -600,7 +635,9 @@ export function VisualMotionSection() {
                 type="button"
                 onClick={prevSlide}
                 aria-label="上一张"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition ${
+                  darkMode ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+                }`}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -608,7 +645,9 @@ export function VisualMotionSection() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="下一张"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition ${
+                  darkMode ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+                }`}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
