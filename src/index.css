@@ -11,7 +11,6 @@
   --apple-black: #000000;
   --apple-pro-tile: #141416;
   --apple-pro-well: #1d1d21;
-  --apple-blue: #0071e3;
   --emerald: #168356;
   --sk-color: #ffffff;
   --sk-size: 18px;
@@ -78,17 +77,17 @@ body {
   background: #ffffff;
 }
 
-/* Signature 5% Apple Blue primary CTA */
-.btn-apple-blue {
-  background: linear-gradient(180deg, #0a84ff 0%, #0071e3 100%);
+/* Primary tactile graphite button (replaces heavy blue) */
+.btn-apple-primary {
+  background: linear-gradient(180deg, #2d313d 0%, #171920 100%);
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -10px rgba(0, 113, 227, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px -8px rgba(0, 0, 0, 0.34);
   transition: transform 0.16s ease, filter 0.16s ease;
 }
-.btn-apple-blue:hover {
-  filter: brightness(1.06);
+.btn-apple-primary:hover {
+  filter: brightness(1.08);
 }
-.btn-apple-blue:active {
+.btn-apple-primary:active {
   transform: scale(0.985);
 }
 

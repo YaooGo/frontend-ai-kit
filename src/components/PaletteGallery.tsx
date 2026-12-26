@@ -179,8 +179,8 @@ export function PaletteGallery({
         } ${
           selected
             ? darkMode
-              ? '!border-[#0a84ff] ring-1 ring-[#0a84ff]'
-              : '!border-[#0071e3] ring-1 ring-[#0071e3]'
+              ? '!border-white ring-1 ring-white'
+              : '!border-[#1d1d1f] ring-1 ring-[#1d1d1f]'
             : ''
         }`}
       >
@@ -271,7 +271,9 @@ export function PaletteGallery({
           <span
             className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
               selected
-                ? 'bg-[#0071e3] text-white'
+                ? darkMode
+                  ? 'bg-white text-[#1d1d1f]'
+                  : 'bg-[#1d1d1f] text-white'
                 : darkMode
                   ? 'bg-white/10 text-slate-200'
                   : 'bg-[#f5f5f7] text-[#1d1d1f]'
@@ -294,7 +296,7 @@ export function PaletteGallery({
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
+            <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#86868b] uppercase">
               CHAPTER 03 · APPLE FROSTED GLASS SPECIMENS
             </div>
             <h2
@@ -324,7 +326,9 @@ export function PaletteGallery({
                   onClick={() => setCat(k as typeof cat)}
                   className={`cursor-pointer rounded-full px-3 py-1 text-[11.5px] font-semibold transition ${
                     cat === k
-                      ? 'bg-[#0071e3] text-white'
+                      ? darkMode
+                        ? 'bg-white text-[#1d1d1f]'
+                        : 'bg-[#1d1d1f] text-white'
                       : darkMode
                         ? 'text-slate-300'
                         : 'text-[#6e6e73]'

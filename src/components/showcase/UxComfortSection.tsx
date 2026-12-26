@@ -79,7 +79,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#86868b] uppercase">
             CHAPTER 01 · INTERACTION CRAFT
           </div>
           <h2
@@ -358,7 +358,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
                     setRevenue(Math.floor(18000 + Math.random() * 82000));
                     setGrowth(+(4.2 + Math.random() * 24).toFixed(1));
                   }}
-                  className="btn-apple-blue cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-semibold"
+                  className="btn-apple-primary cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-semibold"
                 >
                   随机滚动数字 ↻
                 </button>
