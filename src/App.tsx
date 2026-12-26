@@ -1,23 +1,25 @@
 import { useMemo, useRef, useState } from 'react';
 import { Toaster, toast } from 'sonner';
-import { Search, Copy, Sparkles, Command as CommandIcon } from 'lucide-react';
+import { Search, Copy, Sparkles, Command as CommandIcon, ChevronDown } from 'lucide-react';
 import { useReward, confetti } from 'react-rewards';
-import { ALL_REPOS, PALETTES, buildCssText, buildPromptText, type ScenarioRecipe } from './data/kitData';
+import { PALETTES, buildCssText, buildPromptText, type ScenarioRecipe } from './data/kitData';
 import { CommandPalette } from './components/CommandPalette';
 import { SendMoneyDemo } from './components/SendMoneyDemo';
+import { UxComfortSection } from './components/showcase/UxComfortSection';
+import { VisualMotionSection } from './components/showcase/VisualMotionSection';
+import { AntiBugSection } from './components/showcase/AntiBugSection';
 import { ScenarioPresets } from './components/ScenarioPresets';
-import { ComponentLab } from './components/ComponentLab';
 import { RepoDirectory } from './components/RepoDirectory';
 import { ConcentricLab } from './components/ConcentricLab';
 import { PaletteGallery } from './components/PaletteGallery';
 
 const DEFAULT_STACK = [
-  'Sonner（消息弹窗）',
-  'cmdk（⌘K 命令面板）',
-  'NumberFlow（数字滚动）',
-  'TanStack Table（数据表格）',
-  'Floating UI（浮层定位）',
-  'dnd kit（拖拽排序）',
+  'cmdk（⌘K 全局命令面板）',
+  'Sonner（消息通知 Toast）',
+  'TanStack Table（复杂数据表格）',
+  'NumberFlow（数字过渡动画）',
+  'dnd kit（拖拽与看板排序）',
+  'Floating UI（智能浮层定位）',
   'interior MCP（点后半秒微交互）',
 ];
 
@@ -27,15 +29,7 @@ export default function App() {
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
   const [stackOrder, setStackOrder] = useState<string[]>(DEFAULT_STACK);
   const [wbTab, setWbTab] = useState<'prompt' | 'css'>('prompt');
-
-  const handleApplyRecipe = (recipe: ScenarioRecipe) => {
-    setActiveRecipeId(recipe.id);
-    setStackOrder(recipe.stackLabels);
-    setActivePaletteId(recipe.recommendedPalette);
-    toast.success(`已套用「${recipe.name}」组合`, {
-      description: `${recipe.libs.join(' + ')} · 已同步到 AI 指令工作台`,
-    });
-  };
+  const [showFullIndex, setShowFullIndex] = useState(false);
 
   const copyBtnRef = useRef<HTMLButtonElement>(null);
   const { reward: copyReward } = useReward(copyBtnRef, confetti, {
@@ -49,12 +43,20 @@ export default function App() {
     [activePaletteId]
   );
 
-  const liveCount = useMemo(() => ALL_REPOS.filter((r) => r.usedLive).length, []);
   const promptText = useMemo(
     () => buildPromptText(activePalette, stackOrder),
     [activePalette, stackOrder]
   );
   const cssText = useMemo(() => buildCssText(activePalette), [activePalette]);
+
+  const handleApplyRecipe = (recipe: ScenarioRecipe) => {
+    setActiveRecipeId(recipe.id);
+    setStackOrder(recipe.stackLabels);
+    setActivePaletteId(recipe.recommendedPalette);
+    toast.success(`已套用「${recipe.name}」组合`, {
+      description: `${recipe.libs.join(' + ')} · 已同步到 dnd-kit 与 AI 工作台`,
+    });
+  };
 
   const handleCopyPrompt = () => {
     navigator.clipboard?.writeText(promptText);
@@ -95,34 +97,34 @@ export default function App() {
 
             <div className="flex flex-wrap items-center gap-1">
               <a
+                href="#ux-comfort"
+                className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
+              >
+                交互体验
+              </a>
+              <a
+                href="#visual-motion"
+                className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
+              >
+                视觉动效
+              </a>
+              <a
+                href="#anti-bug"
+                className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
+              >
+                防 Bug 组件
+              </a>
+              <a
                 href="#recipes"
                 className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
               >
                 场景组合
               </a>
               <a
-                href="#lab"
-                className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
-              >
-                组件实验室
-              </a>
-              <a
-                href="#repos"
-                className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
-              >
-                19 个开源库
-              </a>
-              <a
                 href="#design-systems"
                 className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
               >
                 布局与圆角
-              </a>
-              <a
-                href="#palettes"
-                className="rounded-[12px] px-2.5 py-1.5 text-[12.5px] font-medium text-[#4b5568] no-underline transition hover:bg-[#f3f5f9] hover:text-[#171c28]"
-              >
-                配色标本
               </a>
               <a
                 href="#ai-spec"
@@ -137,7 +139,6 @@ export default function App() {
                 className="ml-1 inline-flex cursor-pointer items-center gap-1.5 rounded-[12px] border border-slate-900/10 bg-[#f3f5f9] px-2.5 py-1.5 text-[12px] font-semibold text-[#4b5568] transition hover:bg-[#e8ecf4] hover:text-[#171c28]"
               >
                 <Search className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">搜索</span>
                 <kbd className="inline-flex items-center gap-0.5 rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#7c8698]">
                   <CommandIcon className="h-2.5 w-2.5" />K
                 </kbd>
@@ -155,26 +156,23 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Hero */}
-        <header id="top" className="mb-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.12fr_0.88fr]">
+        {/* Hero: Concise copy + Live Fintech Card */}
+        <header id="top" className="mb-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
           <div>
             <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-slate-900/8 bg-white px-3 py-1 text-[11.5px] font-semibold text-[#4b5568] shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
               <span className="h-2 w-2 rounded-full bg-[#168356]" />
-              <span>本站已真实集成 {liveCount} 个清单开源库 · 全部可直接交互体验</span>
+              <span>19 个开源组件全实景可玩 · 直接点、拖、搜、复制</span>
             </div>
 
             <h1 className="m-0 mb-3.5 text-[30px] leading-[1.14] font-bold tracking-[-0.035em] text-[#171c28] sm:text-[40px]">
-              克制、精准、真实跑起来的
+              每个组件都在首页真实运行，
               <br />
-              前端组件与 AI 规范工作台
+              看中哪个直接给 AI 套用
             </h1>
 
-            <p className="m-0 mb-5 max-w-[520px] text-[14.5px] leading-relaxed text-[#4b5568]">
-              右侧卡片与下方交互实验室直接运行着清单里的真实组件：
-              <strong className="text-[#171c28]">
-                Sonner · cmdk · NumberFlow · TanStack Table · Floating UI · dnd-kit · Embla · input-otp · DayPicker · Dropzone · react-rewards · SpinKit
-              </strong>
-              ，全部统一在极简石板白与 <code className="font-mono text-[#171c28]">r = R − p</code> 同心圆角体系下。
+            <p className="m-0 mb-5 max-w-[490px] text-[14.5px] leading-relaxed text-[#4b5568]">
+              不堆空洞文案——下面每一张卡片都是对应开源库的真实交互 Demo，自带一键复制安装命令与 GitHub 入口，统一采用冷静极简基调与{' '}
+              <code className="font-mono text-[#171c28]">r = R − p</code> 同心圆角。
             </p>
 
             <div className="mb-5 flex flex-wrap items-center gap-2.5">
@@ -184,7 +182,7 @@ export default function App() {
                 onClick={handleCopyPrompt}
                 className="btn-fintech inline-flex cursor-pointer items-center gap-2 rounded-[12px] px-4 py-2.5 text-[13px] font-semibold"
               >
-                <Sparkles className="h-4 w-4" /> 一键复制完整 AI 开发指令
+                <Sparkles className="h-4 w-4" /> 一键复制完整 AI 指令
               </button>
 
               <button
@@ -192,19 +190,19 @@ export default function App() {
                 onClick={() => setCmdOpen(true)}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-[12px] border border-slate-900/12 bg-white px-4 py-2.5 text-[13px] font-semibold text-[#171c28] shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition hover:bg-[#f3f5f9]"
               >
-                <Search className="h-3.5 w-3.5 text-[#5e677a]" /> 打开 ⌘K 命令搜索
+                <Search className="h-3.5 w-3.5 text-[#5e677a]" /> 打开 ⌘K 命令面板
               </button>
             </div>
 
             <div className="flex flex-wrap gap-5 text-[12px] text-[#7c8698]">
               <span>
-                <strong className="font-bold text-[#171c28]">19</strong> 去重开源组件与动效库
+                <strong className="font-bold text-[#171c28]">19</strong> 实时交互 Demo
               </span>
               <span>
-                <strong className="font-bold text-[#171c28]">6</strong> 大厂布局间距规范
+                <strong className="font-bold text-[#171c28]">4</strong> 网站场景一键组合
               </span>
               <span>
-                <strong className="font-bold text-[#171c28]">r = R − p</strong> 同心圆角体系
+                <strong className="font-bold text-[#171c28]">6</strong> 大厂布局与同心圆角
               </span>
               <span>
                 <strong className="font-bold text-[#171c28]">14</strong> 配色标本
@@ -212,15 +210,17 @@ export default function App() {
             </div>
           </div>
 
-          {/* Live Fintech "Send money" Card powered by 6 real libraries */}
           <SendMoneyDemo />
         </header>
 
-        {/* Scenario Recipes: 4 one-click website combinations */}
-        <ScenarioPresets activeRecipeId={activeRecipeId} onApplyRecipe={handleApplyRecipe} />
+        {/* Zone 1: Comfortable Interaction (cmdk, Sonner, Floating UI) */}
+        <UxComfortSection onOpenGlobalCmdk={() => setCmdOpen(true)} />
 
-        {/* Section 1: Real Interactive Component Lab */}
-        <ComponentLab
+        {/* Zone 2: Visual Craft & Micro-interactions (NumberFlow, Embla, interior, react-rewards, lucide-animated, Meteocons, SpinKit, Magic UI + tw-motion, SmoothUI + Micron) */}
+        <VisualMotionSection />
+
+        {/* Zone 3: Anti-Bug Complex Interactions (TanStack Table, dnd kit, DayPicker, Dropzone, Input OTP) */}
+        <AntiBugSection
           stackOrder={stackOrder}
           onStackOrderChange={(next) => {
             setStackOrder(next);
@@ -228,26 +228,53 @@ export default function App() {
           }}
         />
 
-        {/* Section 2: 19 Repos Directory (Card Grid + TanStack Table) */}
-        <RepoDirectory />
+        {/* Optional Collapsible Full 19-Repo Index Table */}
+        <div className="mb-14">
+          <button
+            type="button"
+            onClick={() => setShowFullIndex((v) => !v)}
+            className="card-fintech flex w-full cursor-pointer items-center justify-between rounded-[20px] px-5 py-3.5 text-left transition hover:border-slate-900/15"
+          >
+            <div>
+              <div className="text-[14px] font-bold text-[#171c28]">
+                {showFullIndex ? '收起' : '展开'} 19 个开源库全量索引表（含 Stars 排序与分类筛选）
+              </div>
+              <div className="text-[12px] text-[#7c8698]">
+                上面所有实景卡片对应的完整 GitHub 仓库、官网与安装命令速查表
+              </div>
+            </div>
+            <ChevronDown
+              className={`h-4 w-4 text-[#5e677a] transition-transform ${showFullIndex ? 'rotate-180' : ''}`}
+            />
+          </button>
 
-        {/* Section 3: 6 Design Systems + Matte Charcoal Concentric Lab */}
+          {showFullIndex && (
+            <div className="mt-5">
+              <RepoDirectory />
+            </div>
+          )}
+        </div>
+
+        {/* Zone 4: 4 Scenario Recipes */}
+        <ScenarioPresets activeRecipeId={activeRecipeId} onApplyRecipe={handleApplyRecipe} />
+
+        {/* Zone 5: 6 Design Systems + Matte Charcoal Concentric Lab */}
         <ConcentricLab />
 
-        {/* Section 4: 14 Palettes (Embla Carousel + Grid) */}
+        {/* Zone 6: 14 Palettes (Embla Carousel) */}
         <PaletteGallery activePaletteId={activePaletteId} onSelectPalette={setActivePaletteId} />
 
-        {/* Section 5: AI Workbench (Concentric R28 -> p12 -> r16) */}
+        {/* Zone 7: AI Direct Apply Workbench */}
         <section id="ai-spec" className="mb-10 scroll-mt-24">
           <div className="mb-4">
             <div className="mb-1 text-[11px] font-bold tracking-[0.08em] text-[#7c8698] uppercase">
-              05 · AI DIRECT APPLY WORKBENCH
+              AI DIRECT APPLY WORKBENCH
             </div>
             <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#171c28]">
               AI 一键套用工作台
             </h2>
             <p className="mt-0.5 text-[13px] text-[#4b5568]">
-              已自动同步当前选中配色（<strong className="text-[#171c28]">{activePalette.name}</strong>）与你在 dnd-kit 中拖拽排好的默认组件栈顺序。
+              自动同步你在上方选中的场景组合、dnd-kit 排序与配色（<strong className="text-[#171c28]">{activePalette.name}</strong>）。
             </p>
           </div>
 
@@ -299,7 +326,7 @@ export default function App() {
           >
             github.com/YaooGo/frontend-ai-kit
           </a>{' '}
-          · MIT License · React + Vite + Tailwind + 15 个真实运行的开源组件库
+          · MIT License · 全实景交互展厅
         </footer>
       </div>
     </div>
