@@ -2,11 +2,15 @@ import { useState, useCallback, type PointerEvent } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight, LayoutGrid, GalleryHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
-import { PALETTES, type PaletteItem } from '../data/kitData';
+import { PALETTES, type PaletteItem, type ScenarioRecipe } from '../data/kitData';
+import { AppleReveal } from './apple/AppleReveal';
+import { ScenarioPresets } from './ScenarioPresets';
 
 interface PaletteGalleryProps {
   activePaletteId: string;
   onSelectPalette: (id: string) => void;
+  activeRecipeId: string | null;
+  onApplyRecipe: (recipe: ScenarioRecipe) => void;
 }
 
 const DARK_PALETTE_IDS = new Set([
@@ -18,7 +22,12 @@ const DARK_PALETTE_IDS = new Set([
   'blazing-botanical',
 ]);
 
-export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGalleryProps) {
+export function PaletteGallery({
+  activePaletteId,
+  onSelectPalette,
+  activeRecipeId,
+  onApplyRecipe,
+}: PaletteGalleryProps) {
   const [cat, setCat] = useState<'all' | 'daily' | 'landing' | 'poster'>('all');
   const [mode, setMode] = useState<'carousel' | 'grid'>('carousel');
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', dragFree: true });
@@ -46,40 +55,37 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
           onSelectPalette(p.id);
           toast.success(`已选中配色：${p.name}`);
         }}
-        className={`card-fintech flex cursor-pointer flex-col gap-2 rounded-[28px] p-2 transition hover:-translate-y-0.5 ${
-          selected ? '!border-[#171c28] ring-1 ring-[#171c28]' : ''
+        className={`card-fintech flex cursor-pointer flex-col gap-2 rounded-[30px] p-2.5 transition duration-200 hover:-translate-y-1 ${
+          selected ? '!border-[#1d1d1f] ring-1 ring-[#1d1d1f]' : ''
         }`}
       >
-        {/* Concentric Frosted Glass Specimen Stage (R28 - p8 = r20 -> p8 -> r12) */}
         <div
-          className="relative overflow-hidden rounded-[20px] p-2.5"
+          className="relative overflow-hidden rounded-[20px] p-3"
           style={{ background: p.bg }}
         >
-          {/* Soft ambient refracted color orbs behind the Apple frosted glass */}
           <div
-            className="pointer-events-none absolute -top-10 -left-8 h-36 w-36 rounded-full opacity-90 blur-[32px]"
+            className="pointer-events-none absolute -top-10 -left-8 h-36 w-36 rounded-full opacity-90 blur-[34px]"
             style={{ background: p.colors[0][0] }}
           />
           <div
-            className="pointer-events-none absolute -right-8 -bottom-10 h-36 w-36 rounded-full opacity-90 blur-[32px]"
+            className="pointer-events-none absolute -right-8 -bottom-10 h-36 w-36 rounded-full opacity-90 blur-[34px]"
             style={{ background: p.colors[2][0] }}
           />
           <div
-            className="pointer-events-none absolute top-1/3 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full opacity-80 blur-[26px]"
+            className="pointer-events-none absolute top-1/3 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full opacity-80 blur-[28px]"
             style={{ background: p.colors[1][0] }}
           />
 
-          {/* Apple Frosted Glass Lens (r = 20 - 10 = 10~12px concentric) */}
           <div
             onPointerMove={handleLensMove}
-            className={`apple-frost-lens flex flex-col gap-3 rounded-[14px] p-3 ${
+            className={`apple-frost-lens flex flex-col gap-3.5 rounded-[14px] p-3.5 ${
               isDark ? 'apple-frost-dark' : 'apple-frost-light'
             }`}
             style={{ color: ink }}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="truncate text-[14px] font-bold tracking-[-0.015em]">{p.name}</div>
+                <div className="truncate text-[14.5px] font-bold tracking-[-0.015em]">{p.name}</div>
                 <div className="font-mono text-[10px] opacity-75">{p.id}</div>
               </div>
               <span
@@ -95,7 +101,6 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
               </span>
             </div>
 
-            {/* 3 Frosted Satin Glass Color Capsules */}
             <div className="grid grid-cols-3 gap-1.5">
               {p.colors.map(([hex, label]) => (
                 <button
@@ -130,14 +135,13 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
           </div>
         </div>
 
-        {/* Calm Swiss-Fintech Footer Strip */}
         <div className="flex items-center justify-between gap-2 px-2 pb-1">
-          <p className="m-0 truncate text-[11px] text-[#5e677a]" title={p.use}>
+          <p className="m-0 truncate text-[11.5px] text-[#6e6e73]" title={p.use}>
             {p.use}
           </p>
           <span
             className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-              selected ? 'bg-[#171c28] text-white' : 'bg-[#f3f5f9] text-[#4b5568]'
+              selected ? 'bg-[#1d1d1f] text-white' : 'bg-[#f5f5f7] text-[#1d1d1f]'
             }`}
           >
             {selected ? '已选中' : '选用'}
@@ -148,100 +152,108 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
   };
 
   return (
-    <section id="palettes" className="mb-14 scroll-mt-24">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <div className="mb-1 text-[11px] font-bold tracking-[0.08em] text-[#7c8698] uppercase">
-            COLOR SPECIMENS · APPLE FROSTED GLASS
+    <section id="palettes" className="w-full bg-[#f5f5f7] py-24 sm:py-28">
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
+        {/* Frosted Glass Color Specimens */}
+        <AppleReveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#6e6e73] uppercase">
+              CHAPTER 04 · APPLE FROSTED GLASS SPECIMENS
+            </div>
+            <h2 className="apple-headline-light m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[50px]">
+              十四种情绪，一镜磨砂呈现。
+            </h2>
           </div>
-          <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#171c28]">
-            14 套苹果磨砂玻璃配色标本（Embla 滑屏）
-          </h2>
-          <p className="mt-0.5 text-[13px] text-[#4b5568]">
-            外框保持冷静极简，色卡内部采用 Apple 风格蚀刻磨砂玻璃漫反射 + 丝绒高光棱线；点击色珠复制 Hex。
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex gap-1 rounded-[12px] bg-[#eaedf4] p-1">
-            {[
-              ['all', '全部 14'],
-              ['daily', '极简 / 日常'],
-              ['landing', '现代官网'],
-              ['poster', '高饱和海报'],
-            ].map(([k, label]) => (
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex gap-1 rounded-full bg-white p-1 shadow-xs">
+              {[
+                ['all', '全部 14'],
+                ['daily', '极简 / 日常'],
+                ['landing', '现代官网'],
+                ['poster', '高饱和海报'],
+              ].map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setCat(k as typeof cat)}
+                  className={`cursor-pointer rounded-full px-3 py-1 text-[11.5px] font-semibold transition ${
+                    cat === k ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="inline-flex gap-1 rounded-full bg-white p-1 shadow-xs">
               <button
-                key={k}
                 type="button"
-                onClick={() => setCat(k as typeof cat)}
-                className={`cursor-pointer rounded-[8px] px-2.5 py-1 text-[11.5px] font-semibold ${
-                  cat === k ? 'bg-white text-[#171c28] shadow-xs' : 'text-[#4b5568]'
+                onClick={() => setMode('carousel')}
+                className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${
+                  mode === 'carousel' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
                 }`}
               >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="inline-flex gap-1 rounded-[12px] bg-[#eaedf4] p-1">
-            <button
-              type="button"
-              onClick={() => setMode('carousel')}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-[8px] px-2.5 py-1 text-[11.5px] font-semibold ${
-                mode === 'carousel' ? 'bg-white text-[#171c28] shadow-xs' : 'text-[#4b5568]'
-              }`}
-            >
-              <GalleryHorizontal className="h-3.5 w-3.5" /> 轮播
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('grid')}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-[8px] px-2.5 py-1 text-[11.5px] font-semibold ${
-                mode === 'grid' ? 'bg-white text-[#171c28] shadow-xs' : 'text-[#4b5568]'
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" /> 网格
-            </button>
-          </div>
-
-          {mode === 'carousel' && (
-            <div className="inline-flex gap-1">
-              <button
-                type="button"
-                onClick={scrollPrev}
-                aria-label="上一组"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px] border border-slate-900/10 bg-white text-[#4b5568] hover:text-[#171c28]"
-              >
-                <ChevronLeft className="h-4 w-4" />
+                <GalleryHorizontal className="h-3.5 w-3.5" /> 轮播
               </button>
               <button
                 type="button"
-                onClick={scrollNext}
-                aria-label="下一组"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px] border border-slate-900/10 bg-white text-[#4b5568] hover:text-[#171c28]"
+                onClick={() => setMode('grid')}
+                className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${
+                  mode === 'grid' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                }`}
               >
-                <ChevronRight className="h-4 w-4" />
+                <LayoutGrid className="h-3.5 w-3.5" /> 网格
               </button>
             </div>
-          )}
+          </div>
+        </AppleReveal>
+
+        {mode === 'carousel' ? (
+          <>
+            <div className="overflow-hidden" ref={emblaRef}>
+              <div className="flex gap-4 py-2">
+                {list.map((p) => (
+                  <div key={p.id} className="min-w-0 flex-[0_0_296px] sm:flex-[0_0_320px]">
+                    {renderCard(p)}
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* Apple Store signature bottom-right circular carousel controls */}
+            <div className="mt-5 flex items-center justify-between">
+              <span className="text-[12px] text-[#86868b]">点击色珠复制 Hex · 点击整卡同步 AI 主题</span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={scrollPrev}
+                  aria-label="上一组配色"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#e8e8ed] text-[#1d1d1f] transition hover:bg-[#dcdce2]"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={scrollNext}
+                  aria-label="下一组配色"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#e8e8ed] text-[#1d1d1f] transition hover:bg-[#dcdce2]"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((p) => renderCard(p))}
+          </div>
+        )}
+
+        {/* 4 Website Scenario Recipes right below in the same calm Apple Silver chapter */}
+        <div className="mt-20">
+          <ScenarioPresets activeRecipeId={activeRecipeId} onApplyRecipe={onApplyRecipe} />
         </div>
       </div>
-
-      {mode === 'carousel' ? (
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-3.5 py-1">
-            {list.map((p) => (
-              <div key={p.id} className="min-w-0 flex-[0_0_288px] sm:flex-[0_0_304px]">
-                {renderCard(p)}
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => renderCard(p))}
-        </div>
-      )}
     </section>
   );
 }

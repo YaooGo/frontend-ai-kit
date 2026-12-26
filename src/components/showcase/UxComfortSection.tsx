@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Command } from 'cmdk';
+import NumberFlow from '@number-flow/react';
 import { toast } from 'sonner';
 import {
   useFloating,
@@ -20,7 +21,7 @@ import {
   Palette,
   Sparkles,
 } from 'lucide-react';
-import { WidgetCard } from './WidgetCard';
+import { AppleReveal, BentoTile } from '../apple/AppleReveal';
 
 interface UxComfortSectionProps {
   onOpenGlobalCmdk: () => void;
@@ -28,9 +29,9 @@ interface UxComfortSectionProps {
 
 const INLINE_ACTIONS = [
   { id: 'copy-tokens', label: '复制 CSS Design Tokens', tag: 'CSS', icon: FileCode2 },
-  { id: 'switch-theme', label: '查看 14 套配色标本', tag: 'Color', icon: Palette },
-  { id: 'jump-lab', label: '跳至防 AI 写 Bug 组件区', tag: 'Jump', icon: Sparkles },
-  { id: 'open-full', label: '打开全屏 ⌘K 搜索面板', tag: '⌘K', icon: CommandIcon },
+  { id: 'switch-theme', label: '前往苹果磨砂玻璃配色画廊', tag: 'Color', icon: Palette },
+  { id: 'jump-lab', label: '跳至零 Bug 硬核组件区', tag: 'Jump', icon: Sparkles },
+  { id: 'open-full', label: '打开全屏 ⌘K 命令面板', tag: '⌘K', icon: CommandIcon },
 ];
 
 const PLACEMENTS: { value: Placement; label: string }[] = [
@@ -43,6 +44,9 @@ const PLACEMENTS: { value: Placement; label: string }[] = [
 export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
   const [placement, setPlacement] = useState<Placement>('top');
   const [popoverOpen, setPopoverOpen] = useState(true);
+  const [yearly, setYearly] = useState(true);
+  const [revenue, setRevenue] = useState(48290);
+  const [growth, setGrowth] = useState(14.8);
 
   const { refs, floatingStyles, placement: computedPlacement } = useFloating({
     open: popoverOpen,
@@ -64,216 +68,282 @@ export function UxComfortSection({ onOpenGlobalCmdk }: UxComfortSectionProps) {
     toast.success(`已执行：${label}`);
   };
 
-  const triggerPromiseToast = () => {
-    const p = new Promise<string>((resolve) => setTimeout(() => resolve('设计规范已同步完成'), 1100));
-    toast.promise(p, {
-      loading: '正在同步 Design Tokens…',
-      success: (msg) => msg,
-      error: '同步失败',
-    });
-  };
-
-  const triggerUndoToast = () => {
-    toast('已归档 3 条草稿组件', {
-      description: '点击右侧按钮可立即撤销',
-      action: {
-        label: '撤销',
-        onClick: () => toast.success('已撤销归档'),
-      },
-    });
-  };
-
-  const triggerStackToasts = () => {
-    toast.info('1/3 · 已校验同心圆角 r = R − p');
-    setTimeout(() => toast.success('2/3 · Tailwind Tokens 已加载'), 180);
-    setTimeout(() => toast.success('3/3 · 全部组件就绪（悬停可展开堆叠）'), 360);
-  };
-
   return (
-    <section id="ux-comfort" className="mb-14 scroll-mt-24">
-      <div className="mb-4">
-        <div className="mb-1 text-[11px] font-bold tracking-[0.08em] text-[#7c8698] uppercase">
-          01 · COMFORTABLE INTERACTION
-        </div>
-        <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#171c28]">
-          一、让网站交互体验更舒服（直接点着试）
-        </h2>
-      </div>
+    <section id="ux-comfort" className="w-full bg-[#f5f5f7] py-24 sm:py-28">
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
+        <AppleReveal className="mb-12 max-w-[700px]">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#6e6e73] uppercase">
+            CHAPTER 01 · INTERACTION CRAFT
+          </div>
+          <h2 className="apple-headline-light m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px]">
+            每一下点击，
+            <br />
+            都像原生系统般顺手。
+          </h2>
+        </AppleReveal>
 
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
-        {/* 1) cmdk inline playable command palette */}
-        <WidgetCard
-          name="cmdk"
-          subtitle="全局命令面板 · 支持直接打字过滤与回车执行"
-          repoUrl="https://github.com/dip/cmdk"
-          installCmd="npm i cmdk"
-        >
-          <div className="overflow-hidden rounded-[12px] border border-slate-900/8 bg-white shadow-xs">
-            <Command label="内联 cmdk 演示" className="!rounded-[12px] !border-0 !shadow-none">
-              <div className="flex items-center gap-2 border-b border-slate-900/8 px-3 py-2">
-                <Search className="h-3.5 w-3.5 text-[#7c8698]" />
-                <Command.Input
-                  placeholder="试着输入：复制 / 配色 / ⌘K…"
-                  className="w-full bg-transparent text-[12px] text-[#171c28] outline-none placeholder:text-[#8c95a6]"
-                />
-              </div>
-              <Command.List className="max-h-[164px] overflow-y-auto p-1.5">
-                <Command.Empty className="py-6 text-center text-[11.5px] text-[#7c8698]">
-                  无匹配指令
-                </Command.Empty>
-                {INLINE_ACTIONS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Command.Item
-                      key={item.id}
-                      value={`${item.label} ${item.tag}`}
-                      onSelect={() => runAction(item.id, item.label)}
-                      className="!rounded-[9px] !px-2.5 !py-1.5 !text-[12px]"
+        {/* Apple Keynote Asymmetric Bento Grid: Row 1 (7 + 5), Row 2 (5 + 7) */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Tile 1 (Wide 7 cols): cmdk Spotlight Stage */}
+          <BentoTile
+            eyebrow="cmdk"
+            title="一按 ⌘K，触达一切。"
+            subtitle="在下方直接输入关键词测试实时过滤，或一键唤起全屏 Spotlight。"
+            repoUrl="https://github.com/dip/cmdk"
+            installCmd="npm i cmdk"
+            className="lg:col-span-7"
+          >
+            <div className="rounded-[20px] bg-[#f5f5f7] p-3">
+              <div className="overflow-hidden rounded-[14px] border border-black/6 bg-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+                <Command label="内联 cmdk 演示" className="!rounded-[14px] !border-0 !shadow-none">
+                  <div className="flex items-center gap-2.5 border-b border-black/6 px-3.5 py-2.5">
+                    <Search className="h-4 w-4 text-[#86868b]" />
+                    <Command.Input
+                      placeholder="输入关键词：复制 / 配色 / ⌘K…"
+                      className="w-full bg-transparent text-[13px] text-[#1d1d1f] outline-none placeholder:text-[#86868b]"
+                    />
+                    <button
+                      type="button"
+                      onClick={onOpenGlobalCmdk}
+                      className="shrink-0 cursor-pointer rounded-md bg-[#f5f5f7] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#1d1d1f] hover:bg-[#e8e8ed]"
                     >
-                      <span className="inline-flex items-center gap-2">
-                        <Icon className="h-3.5 w-3.5 text-[#5e677a]" />
-                        <span>{item.label}</span>
-                      </span>
-                      <span className="rounded bg-[#f3f5f9] px-1.5 py-0.5 font-mono text-[10px] text-[#7c8698]">
-                        {item.tag}
-                      </span>
-                    </Command.Item>
-                  );
-                })}
-              </Command.List>
-            </Command>
-          </div>
-          <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#7c8698]">
-            <span>键盘 ↑↓ 选择 · Enter 触发</span>
-            <button
-              type="button"
-              onClick={onOpenGlobalCmdk}
-              className="cursor-pointer font-semibold text-[#171c28] underline decoration-slate-300 underline-offset-2"
-            >
-              全屏 ⌘K 体验 →
-            </button>
-          </div>
-        </WidgetCard>
-
-        {/* 2) Sonner interactive toast console */}
-        <WidgetCard
-          name="Sonner"
-          subtitle="丝滑堆叠消息通知 · 替换 AI 默认丑弹窗"
-          repoUrl="https://github.com/emilkowalski/sonner"
-          docsUrl="https://sonner.emilkowal.ski"
-          installCmd="npm i sonner"
-        >
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                toast.success('配置已保存', {
-                  description: '所有 14 套配色变量已写入本地',
-                })
-              }
-              className="flex cursor-pointer flex-col items-start gap-1.5 rounded-[12px] border border-slate-900/8 bg-white p-3 text-left transition hover:border-slate-900/20"
-            >
-              <CheckCircle2 className="h-4 w-4 text-[#168356]" />
-              <div className="text-[12.5px] font-bold text-[#171c28]">成功通知</div>
-              <div className="text-[10.5px] text-[#7c8698]">toast.success</div>
-            </button>
-
-            <button
-              type="button"
-              onClick={triggerPromiseToast}
-              className="flex cursor-pointer flex-col items-start gap-1.5 rounded-[12px] border border-slate-900/8 bg-white p-3 text-left transition hover:border-slate-900/20"
-            >
-              <Loader2 className="h-4 w-4 text-[#272e3f]" />
-              <div className="text-[12.5px] font-bold text-[#171c28]">异步流转</div>
-              <div className="text-[10.5px] text-[#7c8698]">toast.promise</div>
-            </button>
-
-            <button
-              type="button"
-              onClick={triggerUndoToast}
-              className="flex cursor-pointer flex-col items-start gap-1.5 rounded-[12px] border border-slate-900/8 bg-white p-3 text-left transition hover:border-slate-900/20"
-            >
-              <Undo2 className="h-4 w-4 text-[#4b5568]" />
-              <div className="text-[12.5px] font-bold text-[#171c28]">带撤销按钮</div>
-              <div className="text-[10.5px] text-[#7c8698]">Action Toast</div>
-            </button>
-
-            <button
-              type="button"
-              onClick={triggerStackToasts}
-              className="flex cursor-pointer flex-col items-start gap-1.5 rounded-[12px] border border-slate-900/8 bg-white p-3 text-left transition hover:border-slate-900/20"
-            >
-              <Layers className="h-4 w-4 text-[#4b5568]" />
-              <div className="text-[12.5px] font-bold text-[#171c28]">三连堆叠</div>
-              <div className="text-[10.5px] text-[#7c8698]">右下角悬停展开</div>
-            </button>
-          </div>
-          <p className="mt-2.5 mb-0 text-[11px] text-[#7c8698]">
-            点击任意卡片观察右下角真实 Sonner 动画，支持直接向右滑走关闭。
-          </p>
-        </WidgetCard>
-
-        {/* 3) Floating UI live flip & shift boundary demo */}
-        <WidgetCard
-          name="Floating UI"
-          subtitle="智能浮层定位 · 滚动或换边自动翻转防遮挡"
-          repoUrl="https://github.com/floating-ui/floating-ui"
-          docsUrl="https://floating-ui.com"
-          installCmd="npm i @floating-ui/react"
-        >
-          <div className="mb-2 flex items-center justify-between gap-1.5">
-            <div className="inline-flex gap-1 rounded-[10px] bg-white p-1 ring-1 ring-slate-900/6">
-              {PLACEMENTS.map((pl) => (
-                <button
-                  key={pl.value}
-                  type="button"
-                  onClick={() => setPlacement(pl.value)}
-                  className={`cursor-pointer rounded-[7px] px-2 py-0.5 font-mono text-[10.5px] font-semibold transition ${
-                    placement === pl.value
-                      ? 'bg-[#171c28] text-white'
-                      : 'text-[#5e677a] hover:text-[#171c28]'
-                  }`}
-                >
-                  {pl.label}
-                </button>
-              ))}
+                      全屏 ⌘K
+                    </button>
+                  </div>
+                  <Command.List className="max-h-[184px] overflow-y-auto p-1.5">
+                    <Command.Empty className="py-8 text-center text-[12px] text-[#86868b]">
+                      无匹配指令
+                    </Command.Empty>
+                    {INLINE_ACTIONS.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Command.Item
+                          key={item.id}
+                          value={`${item.label} ${item.tag}`}
+                          onSelect={() => runAction(item.id, item.label)}
+                          className="!rounded-[10px] !px-3 !py-2 !text-[12.5px]"
+                        >
+                          <span className="inline-flex items-center gap-2.5">
+                            <Icon className="h-4 w-4 text-[#6e6e73]" />
+                            <span className="font-medium">{item.label}</span>
+                          </span>
+                          <span className="rounded-md bg-[#f5f5f7] px-2 py-0.5 font-mono text-[10.5px] text-[#6e6e73]">
+                            {item.tag}
+                          </span>
+                        </Command.Item>
+                      );
+                    })}
+                  </Command.List>
+                </Command>
+              </div>
             </div>
-            <span className="font-mono text-[10.5px] text-[#7c8698]">
-              实际：{computedPlacement}
-            </span>
-          </div>
+          </BentoTile>
 
-          {/* Scrollable bounded viewport to visibly demonstrate flip() & shift() */}
-          <div className="relative h-[160px] overflow-auto rounded-[12px] border border-slate-900/8 bg-white">
-            <div className="flex h-[270px] w-[420px] items-center justify-center">
+          {/* Tile 2 (5 cols): Sonner Interactive Toast Console */}
+          <BentoTile
+            eyebrow="Sonner"
+            title="消息通知，优雅堆叠。"
+            subtitle="替换 AI 默认生硬弹窗，支持 Promise 流转与手势滑动关闭。"
+            repoUrl="https://github.com/emilkowalski/sonner"
+            docsUrl="https://sonner.emilkowal.ski"
+            installCmd="npm i sonner"
+            className="lg:col-span-5"
+          >
+            <div className="grid grid-cols-2 gap-2.5 rounded-[20px] bg-[#f5f5f7] p-3">
               <button
-                ref={refs.setReference}
                 type="button"
-                onClick={() => setPopoverOpen((o) => !o)}
-                className="btn-fintech cursor-pointer rounded-[10px] px-3.5 py-2 text-[12px] font-semibold"
+                onClick={() =>
+                  toast.success('配置已保存', {
+                    description: '14 套磨砂配色变量已写入工作台',
+                  })
+                }
+                className="flex cursor-pointer flex-col items-start gap-2 rounded-[14px] bg-white p-3.5 text-left shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition hover:-translate-y-0.5"
               >
-                锚点元素（点击显隐）
+                <CheckCircle2 className="h-4 w-4 text-[#168356]" />
+                <div>
+                  <div className="text-[13px] font-bold text-[#1d1d1f]">成功通知</div>
+                  <div className="text-[11px] text-[#86868b]">toast.success</div>
+                </div>
               </button>
 
-              {popoverOpen && (
-                <div
-                  ref={refs.setFloating}
-                  style={floatingStyles}
-                  className="z-10 w-[178px] rounded-[12px] border border-slate-900/10 bg-[#171c28] px-3 py-2 text-[11px] text-white shadow-lg"
-                >
-                  <div className="font-semibold">智能定位浮层</div>
-                  <div className="mt-0.5 text-[10.5px] text-slate-300">
-                    滚动这个小框试试，贴边时自动 flip() 翻转！
+              <button
+                type="button"
+                onClick={() => {
+                  const p = new Promise<string>((r) => setTimeout(() => r('设计规范同步完成'), 1000));
+                  toast.promise(p, {
+                    loading: '正在同步 Tokens…',
+                    success: (m) => m,
+                    error: '失败',
+                  });
+                }}
+                className="flex cursor-pointer flex-col items-start gap-2 rounded-[14px] bg-white p-3.5 text-left shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition hover:-translate-y-0.5"
+              >
+                <Loader2 className="h-4 w-4 text-[#1d1d1f]" />
+                <div>
+                  <div className="text-[13px] font-bold text-[#1d1d1f]">异步流转</div>
+                  <div className="text-[11px] text-[#86868b]">toast.promise</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  toast('已归档 3 条草稿', {
+                    action: { label: '撤销', onClick: () => toast.success('已撤销') },
+                  })
+                }
+                className="flex cursor-pointer flex-col items-start gap-2 rounded-[14px] bg-white p-3.5 text-left shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition hover:-translate-y-0.5"
+              >
+                <Undo2 className="h-4 w-4 text-[#6e6e73]" />
+                <div>
+                  <div className="text-[13px] font-bold text-[#1d1d1f]">撤销操作</div>
+                  <div className="text-[11px] text-[#86868b]">Action Toast</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  toast.info('1/3 · 同心圆角 r = R − p');
+                  setTimeout(() => toast.success('2/3 · 磨砂玻璃就绪'), 180);
+                  setTimeout(() => toast.success('3/3 · 悬停右下角展开堆叠'), 360);
+                }}
+                className="flex cursor-pointer flex-col items-start gap-2 rounded-[14px] bg-white p-3.5 text-left shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition hover:-translate-y-0.5"
+              >
+                <Layers className="h-4 w-4 text-[#6e6e73]" />
+                <div>
+                  <div className="text-[13px] font-bold text-[#1d1d1f]">三连堆叠</div>
+                  <div className="text-[11px] text-[#86868b]">Stack Demo</div>
+                </div>
+              </button>
+            </div>
+          </BentoTile>
+
+          {/* Tile 3 (5 cols): Floating UI Boundary Flip Stage */}
+          <BentoTile
+            eyebrow="Floating UI"
+            title="遇边翻转，永不遮挡。"
+            subtitle="拖动下方小窗滚动条，观察黑色气泡自动 flip() / shift()。"
+            repoUrl="https://github.com/floating-ui/floating-ui"
+            docsUrl="https://floating-ui.com"
+            installCmd="npm i @floating-ui/react"
+            className="lg:col-span-5"
+          >
+            <div className="rounded-[20px] bg-[#f5f5f7] p-3">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <div className="inline-flex gap-1 rounded-full bg-white p-1 shadow-xs">
+                  {PLACEMENTS.map((pl) => (
+                    <button
+                      key={pl.value}
+                      type="button"
+                      onClick={() => setPlacement(pl.value)}
+                      className={`cursor-pointer rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-semibold transition ${
+                        placement === pl.value ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                      }`}
+                    >
+                      {pl.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="font-mono text-[11px] text-[#6e6e73]">{computedPlacement}</span>
+              </div>
+
+              <div className="relative h-[168px] overflow-auto rounded-[14px] border border-black/6 bg-white">
+                <div className="flex h-[270px] w-[420px] items-center justify-center">
+                  <button
+                    ref={refs.setReference}
+                    type="button"
+                    onClick={() => setPopoverOpen((o) => !o)}
+                    className="btn-apple-light cursor-pointer rounded-full px-4 py-2 text-[12px] font-semibold"
+                  >
+                    锚点按钮
+                  </button>
+                  {popoverOpen && (
+                    <div
+                      ref={refs.setFloating}
+                      style={floatingStyles}
+                      className="z-10 w-[176px] rounded-[14px] bg-[#1d1d1f] px-3 py-2 text-[11px] text-white shadow-xl"
+                    >
+                      <div className="font-semibold">智能防遮挡浮层</div>
+                      <div className="mt-0.5 text-[10.5px] text-neutral-300">
+                        滚动视口看边界自动翻转
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </BentoTile>
+
+          {/* Tile 4 (Wide 7 cols): Monumental NumberFlow Display Odometer */}
+          <BentoTile
+            eyebrow="NumberFlow"
+            title="数字流动，如机械表盘般丝滑。"
+            subtitle="告别硬跳的数字变化，原生支持货币、百分比与千分位。"
+            repoUrl="https://github.com/barvian/number-flow"
+            docsUrl="https://number-flow.barvian.me"
+            installCmd="npm i @number-flow/react"
+            className="lg:col-span-7"
+          >
+            <div className="flex flex-col justify-between gap-6 rounded-[20px] bg-[#f5f5f7] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="text-[11px] font-semibold tracking-[0.06em] text-[#86868b] uppercase">
+                    ANNUALIZED REVENUE · LIVE ODOMETER
+                  </div>
+                  <div className="mt-1 text-[44px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f] tabular-nums sm:text-[58px]">
+                    <NumberFlow
+                      value={yearly ? revenue : Math.round(revenue * 1.24)}
+                      format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
+                    />
                   </div>
                 </div>
-              )}
-            </div>
-          </div>
+                <span className="rounded-full bg-[#168356]/10 px-3.5 py-1.5 font-mono text-[14px] font-bold text-[#168356]">
+                  +
+                  <NumberFlow
+                    value={growth}
+                    format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
+                  />
+                  %
+                </span>
+              </div>
 
-          <div className="mt-2 text-[11px] text-[#7c8698]">
-            上下/左右拖动上方小视口滚动条，观察黑色浮层自动避让边界。
-          </div>
-        </WidgetCard>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex rounded-full bg-white p-1 shadow-xs">
+                  <button
+                    type="button"
+                    onClick={() => setYearly(true)}
+                    className={`cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
+                      yearly ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                    }`}
+                  >
+                    年付方案
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setYearly(false)}
+                    className={`cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
+                      !yearly ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                    }`}
+                  >
+                    月付方案
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRevenue(Math.floor(18000 + Math.random() * 82000));
+                    setGrowth(+(4.2 + Math.random() * 24).toFixed(1));
+                  }}
+                  className="btn-apple-light cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-semibold"
+                >
+                  随机滚动数字 ↻
+                </button>
+              </div>
+            </div>
+          </BentoTile>
+        </div>
       </div>
     </section>
   );

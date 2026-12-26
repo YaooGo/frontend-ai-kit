@@ -4,23 +4,92 @@
 @import "react-day-picker/style.css";
 
 :root {
-  --canvas: #f4f5f8;
-  --surface: #ffffff;
-  --well: #f3f5f9;
-  --well-hover: #eceff6;
-  --ink: #171c28;
-  --ink-2: #4b5568;
-  --muted: #7c8698;
-  --line: rgba(15, 23, 42, 0.08);
-  --line-strong: rgba(15, 23, 42, 0.14);
-  --btn-top: #373f54;
-  --btn-bot: #232938;
+  --apple-white: #ffffff;
+  --apple-silver: #f5f5f7;
+  --apple-ink: #1d1d1f;
+  --apple-muted: #6e6e73;
+  --apple-black: #000000;
+  --apple-pro-tile: #141416;
+  --apple-pro-well: #1d1d21;
+  --apple-blue: #0071e3;
   --emerald: #168356;
-  --charcoal: #111318;
-  --charcoal-well: #1a1e28;
   --sk-color: #ffffff;
   --sk-size: 18px;
   --apple-frost-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+/* Apple display gradient headline */
+.apple-headline-light {
+  background: linear-gradient(180deg, #1d1d1f 25%, #55555a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.apple-headline-dark {
+  background: linear-gradient(180deg, #ffffff 30%, #9b9ba3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Apple tactile pill buttons */
+.btn-fintech {
+  background: linear-gradient(180deg, #2d313d 0%, #171920 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px -8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.btn-fintech:hover {
+  filter: brightness(1.08);
+}
+.btn-fintech:active {
+  transform: scale(0.985);
+}
+
+.btn-apple-light {
+  background: #1d1d1f;
+  color: #ffffff;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.btn-apple-light:hover {
+  background: #323236;
+}
+
+.btn-apple-dark {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.btn-apple-dark:hover {
+  background: #ffffff;
+}
+
+/* Crisp Swiss-Fintech card elevation */
+.card-fintech {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 16px 40px -20px rgba(0, 0, 0, 0.08);
+}
+
+/* Apple Pro Dark Bento Tile */
+.pro-tile {
+  background: linear-gradient(180deg, #18181c 0%, #121215 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.75);
 }
 
 /* Apple Frosted Glass lens for color specimens */
@@ -36,7 +105,7 @@
   inset: 0;
   border-radius: inherit;
   background:
-    radial-gradient(200px circle at var(--mx, 22%) var(--my, 16%), rgba(255, 255, 255, 0.28), transparent 68%),
+    radial-gradient(220px circle at var(--mx, 22%) var(--my, 16%), rgba(255, 255, 255, 0.28), transparent 68%),
     linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0.12) 100%);
   pointer-events: none;
   z-index: 0;
@@ -90,71 +159,37 @@
   background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.06) 52%, rgba(0, 0, 0, 0.1) 100%);
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Inter", "Segoe UI", sans-serif;
-}
-
-/* Tactile Swiss-Fintech primary button */
-.btn-fintech {
-  background: linear-gradient(180deg, #373f54 0%, #232938 100%);
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -6px rgba(23, 28, 40, 0.34);
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-.btn-fintech:hover {
-  filter: brightness(1.06);
-}
-.btn-fintech:active {
-  transform: scale(0.985);
-}
-
-/* Crisp Swiss-Fintech card elevation */
-.card-fintech {
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -14px rgba(15, 23, 42, 0.08);
-}
-
-/* Subtle Magic UI style Border Beam (restrained monochrome slate beam) */
+/* Luminous Dark Border Beam (Magic UI Pro Theater) */
 @keyframes border-beam-spin {
   to {
     transform: rotate(360deg);
   }
 }
-.border-beam-wrap {
+.border-beam-dark {
   position: relative;
   overflow: hidden;
   padding: 1.5px;
   border-radius: 20px;
-  background: rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
-.border-beam-wrap::before {
+.border-beam-dark::before {
   content: "";
   position: absolute;
   inset: -120%;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 290deg,
-    rgba(39, 46, 63, 0.22) 320deg,
-    #171c28 345deg,
-    #168356 355deg,
+    transparent 0deg 285deg,
+    rgba(255, 255, 255, 0.18) 315deg,
+    #ffffff 342deg,
+    #60a5fa 352deg,
     transparent 360deg
   );
-  animation: border-beam-spin 4.2s linear infinite;
+  animation: border-beam-spin 3.8s linear infinite;
 }
-.border-beam-inner {
+.border-beam-dark-inner {
   position: relative;
   z-index: 1;
-  background: #ffffff;
+  background: #141418;
   border-radius: 18.5px;
 }
 
@@ -181,8 +216,8 @@ body {
 
 /* React DayPicker refined monochrome styling */
 .rdp-root {
-  --rdp-accent-color: #272e3f;
-  --rdp-accent-background-color: #eef1f6;
+  --rdp-accent-color: #1d1d1f;
+  --rdp-accent-background-color: #efeff2;
   --rdp-day-height: 34px;
   --rdp-day-width: 34px;
   --rdp-day_button-border-radius: 10px;
@@ -194,8 +229,8 @@ body {
   width: 100%;
   background: #ffffff;
   border-radius: 24px;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 24px 64px -16px rgba(15, 23, 42, 0.24);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 }
 [cmdk-group-heading] {
@@ -204,7 +239,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7c8698;
+  color: #86868b;
 }
 [cmdk-item] {
   display: flex;
@@ -214,11 +249,11 @@ body {
   padding: 9px 12px;
   border-radius: 12px;
   font-size: 13px;
-  color: #171c28;
+  color: #1d1d1f;
   cursor: pointer;
   user-select: none;
   transition: background 0.12s ease;
 }
 [cmdk-item][data-selected="true"] {
-  background: #f3f5f9;
+  background: #f5f5f7;
 }

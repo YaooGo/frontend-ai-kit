@@ -16,13 +16,13 @@ import {
   ChevronRight,
   Wand2,
 } from 'lucide-react';
-import { WidgetCard } from './WidgetCard';
+import { AppleReveal, BentoTile } from '../apple/AppleReveal';
 
 const CAROUSEL_SLIDES = [
-  { tag: '01 · Precision', title: 'Swiss-Fintech 中性层次', metric: 'R32 → r24 → r16', accent: '#171c28' },
-  { tag: '02 · Motion', title: '点完后半秒的阻尼反馈', metric: 'Spring 320 / 24', accent: '#168356' },
-  { tag: '03 · Zero Bug', title: 'Headless 逻辑与样式解耦', metric: '19 MIT Repos', accent: '#2e4980' },
-  { tag: '04 · AI Ready', title: '一键同步规范与 Tokens', metric: 'Copy & Apply', accent: '#d53740' },
+  { num: '01', title: 'Swiss-Fintech 秩序感', desc: '高信噪比白灰层级，零多余装饰', tag: 'R32 → r24 → r16' },
+  { num: '02', title: '点后半秒阻尼物理', desc: '空间预留、零跳动、键盘同权', tag: 'interior · MCP' },
+  { num: '03', title: 'Pro 暗黑流光剧场', desc: '纯黑舞台上的一道克制流光', tag: 'Magic UI' },
+  { num: '04', title: '零依赖触屏惯性', desc: '丝滑如原生 iOS 卡片滑动', tag: 'Embla Carousel' },
 ];
 
 const SPINKIT_ITEMS = [
@@ -34,7 +34,7 @@ const SPINKIT_ITEMS = [
   { id: 'sk-grid', label: 'sk-grid', html: '<div class="sk-grid">...</div>' },
 ];
 
-const SMOOTH_TABS = ['Overview', 'Tokens', 'Motion'];
+const SMOOTH_TABS = ['Overview', 'Motion', 'Physics'];
 
 type WeatherKind = 'sun' | 'cloud' | 'rain';
 const WEATHERS: { id: WeatherKind; city: string; temp: number; label: string }[] = [
@@ -44,58 +44,43 @@ const WEATHERS: { id: WeatherKind; city: string; temp: number; label: string }[]
 ];
 
 export function VisualMotionSection() {
-  // 1) NumberFlow live KPI
-  const [yearly, setYearly] = useState(true);
-  const [revenue, setRevenue] = useState(48290);
-  const [growth, setGrowth] = useState(14.8);
-
-  // 2) Embla Carousel
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', loop: true });
   const prevSlide = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const nextSlide = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
-  // 3) interior "half-second after click" micro-interactions
   const [copiedState, setCopiedState] = useState(false);
   const [toggled, setToggled] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
-  // 4) react-rewards (3 distinct effects: confetti, emoji, balloon)
   const confettiRef = useRef<HTMLButtonElement>(null);
   const emojiRef = useRef<HTMLButtonElement>(null);
   const balloonRef = useRef<HTMLButtonElement>(null);
   const { reward: fireConfetti } = useReward(confettiRef, confetti, {
-    count: 34,
-    spread: 60,
-    colors: ['#171c28', '#373f54', '#168356', '#94a3b8'],
+    count: 38,
+    spread: 62,
+    colors: ['#ffffff', '#60a5fa', '#34d399', '#fbbf24'],
   });
   const { reward: fireEmoji } = useReward(emojiRef, emoji, {
     emojis: ['✨', '🎉', '⚡️', '🚀'],
-    count: 16,
-    spread: 55,
+    count: 18,
+    spread: 58,
   });
-  const { reward: fireBalloon } = useReward(balloonRef, balloon, {
-    count: 8,
-    spread: 50,
-  });
+  const { reward: fireBalloon } = useReward(balloonRef, balloon, { count: 8, spread: 50 });
 
-  // 5) lucide-animated icons
   const [liked, setLiked] = useState(false);
   const [sent, setSent] = useState(0);
   const [bellCount, setBellCount] = useState(0);
-
-  // 6) Meteocons animated SVG weather
   const [weather, setWeather] = useState<WeatherKind>('sun');
-  const activeWeather = WEATHERS.find((w) => w.id === weather)!;
-
-  // 7) SmoothUI spring tabs + Micron + tailwindcss-motion
   const [smoothTab, setSmoothTab] = useState(SMOOTH_TABS[0]);
   const [micronCls, setMicronCls] = useState('');
   const [motionKey, setMotionKey] = useState(0);
 
+  const activeWeather = WEATHERS.find((w) => w.id === weather)!;
+
   const handleInteriorCopy = () => {
     setCopiedState(true);
     navigator.clipboard?.writeText('claude mcp add --transport http interior https://www.interior.dev/api/mcp');
-    toast.success('已复制 interior MCP 命令');
+    toast.success('已复制 interior 免费 MCP 命令');
     setTimeout(() => setCopiedState(false), 1400);
   };
 
@@ -104,8 +89,8 @@ export function VisualMotionSection() {
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
-      toast.success('提交完成（按钮宽度全程零跳动）');
-    }, 750);
+      toast.success('提交完成（按钮宽度零跳动）');
+    }, 700);
   };
 
   const triggerMicron = (cls: string) => {
@@ -114,559 +99,523 @@ export function VisualMotionSection() {
   };
 
   return (
-    <section id="visual-motion" className="mb-14 scroll-mt-24">
-      <div className="mb-4">
-        <div className="mb-1 text-[11px] font-bold tracking-[0.08em] text-[#7c8698] uppercase">
-          02 · VISUAL CRAFT &amp; MICRO-INTERACTIONS
-        </div>
-        <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#171c28]">
-          二、提升页面视觉质感与微交互动效（全套直接上手玩）
-        </h2>
-      </div>
+    <section
+      id="visual-motion"
+      className="relative w-full overflow-hidden bg-black py-24 text-[#f5f5f7] sm:py-32"
+    >
+      {/* Subtle Apple Pro top spotlight glow */}
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[860px] -translate-x-1/2 rounded-full opacity-25 blur-[130px]"
+        style={{ background: 'radial-gradient(circle, #3b82f6 0%, #111116 68%)' }}
+      />
 
-      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-        {/* 1) NumberFlow */}
-        <WidgetCard
-          name="NumberFlow"
-          subtitle="数字滚动过渡 · 价格、行情与数据看板"
-          repoUrl="https://github.com/barvian/number-flow"
-          docsUrl="https://number-flow.barvian.me"
-          installCmd="npm i @number-flow/react"
-        >
-          <div className="flex flex-col gap-3 rounded-[12px] border border-slate-900/8 bg-white p-3.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#7c8698]">月度经常性收入 (MRR)</span>
-              <span className="rounded-full bg-[#168356]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#168356]">
-                +<NumberFlow value={growth} format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }} />%
-              </span>
-            </div>
-            <div className="text-[30px] leading-none font-bold tracking-[-0.035em] text-[#171c28] tabular-nums">
-              <NumberFlow
-                value={yearly ? revenue : Math.round(revenue * 1.2)}
-                format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
-              />
-            </div>
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <div className="inline-flex rounded-[9px] bg-[#f3f5f9] p-0.5 text-[11px] font-semibold">
+      <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-6">
+        <AppleReveal className="mb-14 text-center">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.1em] text-[#86868b] uppercase">
+            CHAPTER 02 · PRO MOTION THEATER
+          </div>
+          <h2 className="apple-headline-dark m-0 text-[36px] leading-[1.06] font-bold tracking-[-0.04em] sm:text-[58px]">
+            微交互，精细到半秒。
+          </h2>
+          <p className="mx-auto mt-4 max-w-[540px] text-[15px] leading-relaxed text-[#86868b]">
+            在纯黑舞台上检验每一帧动效：流光边框、动态图标、撒花奖励、纯 CSS 加载与弹簧惯性。
+          </p>
+        </AppleReveal>
+
+        {/* Asymmetric Apple Pro Dark Bento Grid */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* 1) interior (6 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="interior"
+            title="为点完后的半秒而生。"
+            subtitle="零跳动复制、弹簧开关与免费 MCP，AI 可直接调用。"
+            repoUrl="https://github.com/ddoemonn/interior"
+            docsUrl="https://interior.dev"
+            installCmd="claude mcp add --transport http interior https://www.interior.dev/api/mcp"
+            badge="MCP"
+            className="lg:col-span-6"
+          >
+            <div className="flex flex-col gap-3 rounded-[20px] border border-white/8 bg-[#1d1d22] p-4">
+              <div className="flex items-center justify-between">
+                <span className="text-[13px] font-medium text-slate-200">固定宽度无跳动复制</span>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={handleInteriorCopy}
+                  className="inline-flex w-[112px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/8 py-1.5 text-[12px] font-semibold text-white hover:bg-white/14"
+                >
+                  {copiedState ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <span className="text-emerald-400">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-slate-300" />
+                      <span>Copy MCP</span>
+                    </>
+                  )}
+                </motion.button>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="text-[13px] font-medium text-slate-200">弹簧物理阻尼开关</span>
                 <button
                   type="button"
-                  onClick={() => setYearly(true)}
-                  className={`cursor-pointer rounded-[7px] px-2.5 py-1 ${yearly ? 'bg-white text-[#171c28] shadow-xs' : 'text-[#5e677a]'}`}
+                  onClick={() => setToggled((v) => !v)}
+                  className={`flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
+                    toggled ? 'justify-end bg-emerald-500' : 'justify-start bg-white/18'
+                  }`}
                 >
-                  年付
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setYearly(false)}
-                  className={`cursor-pointer rounded-[7px] px-2.5 py-1 ${!yearly ? 'bg-white text-[#171c28] shadow-xs' : 'text-[#5e677a]'}`}
-                >
-                  月付
+                  <motion.span
+                    layout
+                    transition={{ type: 'spring', stiffness: 520, damping: 32 }}
+                    className="h-6 w-6 rounded-full bg-white shadow"
+                  />
                 </button>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setRevenue(Math.floor(18000 + Math.random() * 82000));
-                  setGrowth(+(4 + Math.random() * 24).toFixed(1));
-                }}
-                className="cursor-pointer rounded-[9px] border border-slate-900/10 bg-[#f3f5f9] px-2.5 py-1 text-[11px] font-semibold text-[#171c28] hover:bg-[#e6eaf3]"
-              >
-                随机刷新数字 ↻
-              </button>
-            </div>
-          </div>
-        </WidgetCard>
 
-        {/* 2) Embla Carousel */}
-        <WidgetCard
-          name="Embla Carousel"
-          subtitle="零依赖惯性轮播 · 支持鼠标/触屏直接拖动"
-          repoUrl="https://github.com/davidjerleke/embla-carousel"
-          docsUrl="https://www.embla-carousel.com"
-          installCmd="npm i embla-carousel-react"
-        >
-          <div className="overflow-hidden rounded-[12px]" ref={emblaRef}>
-            <div className="flex">
-              {CAROUSEL_SLIDES.map((s) => (
-                <div key={s.tag} className="min-w-0 flex-[0_0_88%] pr-2.5">
-                  <div className="flex h-[126px] select-none flex-col justify-between rounded-[12px] border border-slate-900/8 bg-white p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10.5px] font-semibold text-[#7c8698]">{s.tag}</span>
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ background: s.accent }} />
-                    </div>
-                    <div>
-                      <div className="text-[14px] font-bold text-[#171c28]">{s.title}</div>
-                      <div className="mt-1 font-mono text-[11px] text-[#5e677a]">{s.metric}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#7c8698]">
-            <span>按住卡片左右拖动试试惯性</span>
-            <div className="flex gap-1">
-              <button
-                type="button"
-                onClick={prevSlide}
-                className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-white text-[#4b5568] ring-1 ring-slate-900/8 hover:text-[#171c28]"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={nextSlide}
-                className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-white text-[#4b5568] ring-1 ring-slate-900/8 hover:text-[#171c28]"
-              >
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        </WidgetCard>
-
-        {/* 3) interior — half-second micro-interactions + MCP */}
-        <WidgetCard
-          name="interior"
-          subtitle="点完那半秒的微交互 · 零跳动 + 免费 MCP"
-          repoUrl="https://github.com/ddoemonn/interior"
-          docsUrl="https://interior.dev"
-          installCmd="claude mcp add --transport http interior https://www.interior.dev/api/mcp"
-          badge="MCP"
-        >
-          <div className="flex flex-col gap-2.5 rounded-[12px] border border-slate-900/8 bg-white p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] font-semibold text-[#171c28]">固定宽度无跳动复制</span>
               <motion.button
                 type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={handleInteriorCopy}
-                className="inline-flex w-[104px] cursor-pointer items-center justify-center gap-1.5 rounded-[9px] border border-slate-900/10 bg-[#f3f5f9] py-1.5 text-[11.5px] font-semibold text-[#171c28]"
+                whileTap={{ scale: 0.985 }}
+                onClick={handleInteriorSubmit}
+                className="btn-apple-dark mt-1 flex h-10 w-full cursor-pointer items-center justify-center rounded-full text-[13px] font-semibold"
               >
-                {copiedState ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#168356]" />
-                    <span className="text-[#168356]">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5 text-[#5e677a]" />
-                    <span>Copy MCP</span>
-                  </>
-                )}
+                {submitting ? '正在保存状态…' : '预留空间零抖动提交'}
               </motion.button>
             </div>
+          </BentoTile>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] font-semibold text-[#171c28]">弹簧开关（物理阻尼）</span>
+          {/* 2) Magic UI + tailwindcss-motion (6 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="Magic UI + tw-motion"
+            title="一道克制的流光，点亮主角。"
+            subtitle="在纯黑背景下，流光边框与声明式进场动效更具硬件质感。"
+            repoUrl="https://github.com/magicuidesign/magicui"
+            docsUrl="https://magicui.design"
+            installCmd="npm i -D tailwindcss-motion"
+            className="lg:col-span-6"
+          >
+            <div className="border-beam-dark">
+              <div
+                key={motionKey}
+                className="border-beam-dark-inner motion-preset-pop motion-duration-500 p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[14px] font-bold text-white">Border Beam · Pro Card</span>
+                  <Wand2 className="h-4 w-4 text-sky-400" />
+                </div>
+                <p className="mt-1.5 mb-4 text-[12.5px] leading-relaxed text-[#a1a1a6]">
+                  单道冷白至天蓝流光绕边游走，点击按钮可重播 `tailwindcss-motion` 弹簧进场。
+                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setMotionKey((k) => k + 1)}
+                    className="cursor-pointer rounded-full bg-white/12 px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-white/20"
+                  >
+                    重播进场动效 ↻
+                  </button>
+                  <a
+                    href="https://github.com/romboHQ/tailwindcss-motion"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/12 px-3 py-1.5 text-[11.5px] font-semibold text-slate-300 no-underline hover:bg-white/10"
+                  >
+                    tailwindcss-motion ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </BentoTile>
+
+          {/* 3) react-rewards (4 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="react-rewards"
+            title="小动作，大奖励。"
+            repoUrl="https://github.com/thedevelobear/react-rewards"
+            docsUrl="https://thedevelobear.github.io/react-rewards/"
+            installCmd="npm i react-rewards"
+            className="lg:col-span-4"
+          >
+            <div className="grid grid-cols-3 gap-2">
               <button
+                ref={confettiRef}
                 type="button"
-                onClick={() => setToggled((v) => !v)}
-                className={`flex h-6 w-11 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
-                  toggled ? 'justify-end bg-[#171c28]' : 'justify-start bg-slate-200'
-                }`}
+                onClick={() => fireConfetti()}
+                className="flex cursor-pointer flex-col items-center gap-2 rounded-[16px] border border-white/10 bg-[#1d1d22] py-5 text-[12px] font-semibold text-white transition hover:bg-white/12"
+              >
+                <span className="text-[22px]">🎊</span>
+                <span>撒彩带</span>
+              </button>
+              <button
+                ref={emojiRef}
+                type="button"
+                onClick={() => fireEmoji()}
+                className="flex cursor-pointer flex-col items-center gap-2 rounded-[16px] border border-white/10 bg-[#1d1d22] py-5 text-[12px] font-semibold text-white transition hover:bg-white/12"
+              >
+                <span className="text-[22px]">✨</span>
+                <span>撒表情</span>
+              </button>
+              <button
+                ref={balloonRef}
+                type="button"
+                onClick={() => fireBalloon()}
+                className="flex cursor-pointer flex-col items-center gap-2 rounded-[16px] border border-white/10 bg-[#1d1d22] py-5 text-[12px] font-semibold text-white transition hover:bg-white/12"
+              >
+                <span className="text-[22px]">🎈</span>
+                <span>放气球</span>
+              </button>
+            </div>
+          </BentoTile>
+
+          {/* 4) lucide-animated (4 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="lucide-animated"
+            title="悬浮即动的图标。"
+            repoUrl="https://github.com/pqoqubbw/icons"
+            docsUrl="https://lucide-animated.com"
+            installCmd="npx shadcn@latest add https://lucide-animated.com/r/sparkles.json"
+            className="lg:col-span-4"
+          >
+            <div className="grid grid-cols-3 gap-2">
+              <motion.button
+                type="button"
+                whileHover={{ y: -2 }}
+                onClick={() => setLiked((v) => !v)}
+                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+              >
+                <motion.span animate={{ scale: liked ? [1, 1.38, 1] : 1 }}>
+                  <Heart className={`h-4 w-4 ${liked ? 'fill-rose-500 text-rose-500' : 'text-slate-300'}`} />
+                </motion.span>
+                <span>收藏</span>
+              </motion.button>
+              <motion.button
+                type="button"
+                whileHover={{ y: -2 }}
+                onClick={() => setBellCount((c) => c + 1)}
+                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
               >
                 <motion.span
-                  layout
-                  transition={{ type: 'spring', stiffness: 520, damping: 32 }}
-                  className="h-5 w-5 rounded-full bg-white shadow-sm"
-                />
-              </button>
-            </div>
-
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.985 }}
-              onClick={handleInteriorSubmit}
-              className="btn-fintech flex h-9 w-full cursor-pointer items-center justify-center rounded-[10px] text-[12px] font-semibold"
-            >
-              {submitting ? '正在保存状态…' : '预留空间的零抖动提交'}
-            </motion.button>
-          </div>
-        </WidgetCard>
-
-        {/* 4) react-rewards */}
-        <WidgetCard
-          name="react-rewards"
-          subtitle="完成小动作就撒花、撒表情、放气球"
-          repoUrl="https://github.com/thedevelobear/react-rewards"
-          docsUrl="https://thedevelobear.github.io/react-rewards/"
-          installCmd="npm i react-rewards"
-        >
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              ref={confettiRef}
-              type="button"
-              onClick={() => fireConfetti()}
-              className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-5 text-[12px] font-bold text-[#171c28] transition hover:-translate-y-0.5"
-            >
-              <span className="text-[20px]">🎊</span>
-              <span>撒彩带</span>
-            </button>
-            <button
-              ref={emojiRef}
-              type="button"
-              onClick={() => fireEmoji()}
-              className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-5 text-[12px] font-bold text-[#171c28] transition hover:-translate-y-0.5"
-            >
-              <span className="text-[20px]">✨</span>
-              <span>撒表情</span>
-            </button>
-            <button
-              ref={balloonRef}
-              type="button"
-              onClick={() => fireBalloon()}
-              className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-5 text-[12px] font-bold text-[#171c28] transition hover:-translate-y-0.5"
-            >
-              <span className="text-[20px]">🎈</span>
-              <span>放气球</span>
-            </button>
-          </div>
-          <div className="mt-2.5 text-[11px] text-[#7c8698]">
-            三个按钮分别绑定真实 `confetti` / `emoji` / `balloon` 粒子效果。
-          </div>
-        </WidgetCard>
-
-        {/* 5) lucide-animated */}
-        <WidgetCard
-          name="lucide-animated"
-          subtitle="会动的 Lucide 图标 · 悬浮或点击看小动作"
-          repoUrl="https://github.com/pqoqubbw/icons"
-          docsUrl="https://lucide-animated.com"
-          installCmd="npx shadcn@latest add https://lucide-animated.com/r/sparkles.json"
-        >
-          <div className="grid grid-cols-3 gap-2">
-            <motion.button
-              type="button"
-              whileHover={{ y: -2 }}
-              onClick={() => setLiked((v) => !v)}
-              className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-3.5 text-[11px] font-semibold text-[#171c28]"
-            >
-              <motion.span animate={{ scale: liked ? [1, 1.35, 1] : 1 }} transition={{ duration: 0.3 }}>
-                <Heart className={`h-4 w-4 ${liked ? 'fill-rose-500 text-rose-500' : 'text-[#4b5568]'}`} />
-              </motion.span>
-              <span>收藏</span>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              whileHover={{ y: -2 }}
-              onClick={() => setBellCount((c) => c + 1)}
-              className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-3.5 text-[11px] font-semibold text-[#171c28]"
-            >
-              <motion.span
-                key={bellCount}
-                animate={bellCount ? { rotate: [0, -20, 18, -12, 6, 0] } : {}}
-                transition={{ duration: 0.5 }}
-              >
-                <Bell className="h-4 w-4 text-[#4b5568]" />
-              </motion.span>
-              <span>摇铃</span>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              whileHover={{ y: -2 }}
-              onClick={() => setSent((c) => c + 1)}
-              className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-3.5 text-[11px] font-semibold text-[#171c28]"
-            >
-              <motion.span
-                key={sent}
-                animate={sent ? { x: [0, 8, -3, 0], y: [0, -8, 2, 0] } : {}}
-                transition={{ duration: 0.48 }}
-              >
-                <Send className="h-4 w-4 text-[#4b5568]" />
-              </motion.span>
-              <span>发送</span>
-            </motion.button>
-
-            <button
-              type="button"
-              className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-3 text-[11px] font-semibold text-[#171c28]"
-            >
-              <RefreshCw className="h-4 w-4 text-[#4b5568] transition-transform duration-500 group-hover:rotate-180" />
-              <span>悬停旋转</span>
-            </button>
-
-            <button
-              type="button"
-              className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-3 text-[11px] font-semibold text-[#171c28]"
-            >
-              <Sparkles className="h-4 w-4 text-[#4b5568] transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
-              <span>星光放大</span>
-            </button>
-
-            <button
-              type="button"
-              className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[12px] border border-slate-900/8 bg-white py-3 text-[11px] font-semibold text-[#171c28]"
-            >
-              <Check className="h-4 w-4 text-[#168356] transition-transform duration-200 group-hover:scale-125" />
-              <span>勾选确认</span>
-            </button>
-          </div>
-        </WidgetCard>
-
-        {/* 6) Meteocons animated SVG weather */}
-        <WidgetCard
-          name="Meteocons"
-          subtitle="动态天气图标 · 太阳转、云飘、雨滴落"
-          repoUrl="https://github.com/basmilius/meteocons"
-          docsUrl="https://meteocons.com"
-          installCmd="npm i @bybas/weather-icons"
-        >
-          <div className="flex items-center justify-between gap-3 rounded-[12px] border border-slate-900/8 bg-white p-3.5">
-            <div>
-              <div className="text-[11px] font-semibold text-[#7c8698]">{activeWeather.city}</div>
-              <div className="text-[28px] leading-tight font-bold text-[#171c28]">
-                <NumberFlow value={activeWeather.temp} suffix="°C" />
-              </div>
-              <div className="text-[11px] text-[#5e677a]">{activeWeather.label}</div>
-            </div>
-
-            {/* Animated SVG Weather Icon */}
-            <div className="flex h-16 w-16 items-center justify-center rounded-[14px] bg-[#f3f5f9]">
-              {weather === 'sun' && (
-                <motion.svg
-                  viewBox="0 0 64 64"
-                  className="h-12 w-12"
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
+                  key={bellCount}
+                  animate={bellCount ? { rotate: [0, -22, 18, -12, 6, 0] } : {}}
+                  transition={{ duration: 0.5 }}
                 >
-                  <circle cx="32" cy="32" r="11" fill="#f59e0b" />
-                  {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-                    <line
-                      key={deg}
-                      x1="32"
-                      y1="8"
-                      x2="32"
-                      y2="14"
-                      stroke="#f59e0b"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      transform={`rotate(${deg} 32 32)`}
-                    />
-                  ))}
-                </motion.svg>
-              )}
-              {weather === 'cloud' && (
-                <svg viewBox="0 0 64 64" className="h-12 w-12">
-                  <motion.g
-                    animate={{ x: [-3, 3, -3] }}
-                    transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-                  >
-                    <path
-                      d="M20 44h25a9 9 0 0 0 1-17.9A13 13 0 0 0 21 23a10 10 0 0 0-1 21Z"
-                      fill="#94a3b8"
-                    />
-                  </motion.g>
-                </svg>
-              )}
-              {weather === 'rain' && (
-                <svg viewBox="0 0 64 64" className="h-12 w-12">
-                  <path
-                    d="M19 36h25a8 8 0 0 0 1-15.9A12 12 0 0 0 22 17a9 9 0 0 0-3 19Z"
-                    fill="#64748b"
-                  />
-                  {[23, 32, 41].map((x, idx) => (
-                    <motion.line
-                      key={x}
-                      x1={x}
-                      y1="40"
-                      x2={x - 2}
-                      y2="49"
-                      stroke="#3b82f6"
-                      strokeWidth="2.8"
-                      strokeLinecap="round"
-                      animate={{ y: [0, 7, 0], opacity: [0.2, 1, 0.2] }}
-                      transition={{ repeat: Infinity, duration: 1.1, delay: idx * 0.25 }}
-                    />
-                  ))}
-                </svg>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-            {WEATHERS.map((w) => (
-              <button
-                key={w.id}
+                  <Bell className="h-4 w-4 text-slate-300" />
+                </motion.span>
+                <span>摇铃</span>
+              </motion.button>
+              <motion.button
                 type="button"
-                onClick={() => setWeather(w.id)}
-                className={`cursor-pointer rounded-[9px] py-1.5 text-[11px] font-semibold transition ${
-                  weather === w.id
-                    ? 'bg-[#171c28] text-white'
-                    : 'border border-slate-900/8 bg-white text-[#4b5568]'
-                }`}
+                whileHover={{ y: -2 }}
+                onClick={() => setSent((c) => c + 1)}
+                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
               >
-                {w.city}
+                <motion.span
+                  key={sent}
+                  animate={sent ? { x: [0, 8, -3, 0], y: [0, -8, 2, 0] } : {}}
+                  transition={{ duration: 0.48 }}
+                >
+                  <Send className="h-4 w-4 text-slate-300" />
+                </motion.span>
+                <span>发送</span>
+              </motion.button>
+              <button
+                type="button"
+                className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+              >
+                <RefreshCw className="h-4 w-4 text-slate-300 transition-transform duration-500 group-hover:rotate-180" />
+                <span>旋转</span>
               </button>
-            ))}
-          </div>
-        </WidgetCard>
+              <button
+                type="button"
+                className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+              >
+                <Sparkles className="h-4 w-4 text-sky-400 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                <span>星光</span>
+              </button>
+              <button
+                type="button"
+                className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3 text-[11px] text-slate-200"
+              >
+                <Check className="h-4 w-4 text-emerald-400 transition-transform duration-200 group-hover:scale-125" />
+                <span>确认</span>
+              </button>
+            </div>
+          </BentoTile>
 
-        {/* 7) SpinKit 6 CSS loaders */}
-        <WidgetCard
-          name="SpinKit"
-          subtitle="纯 CSS 加载动画 · 点击直接复制类名"
-          repoUrl="https://github.com/tobiasahlin/SpinKit"
-          docsUrl="http://tobiasahlin.com/spinkit/"
-          installCmd="npm i spinkit"
-        >
-          <div
-            className="grid grid-cols-3 gap-2"
-            style={{ ['--sk-color' as string]: '#272e3f', ['--sk-size' as string]: '20px' }}
+          {/* 5) Meteocons (4 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="Meteocons"
+            title="活起来的天气图标。"
+            repoUrl="https://github.com/basmilius/meteocons"
+            docsUrl="https://meteocons.com"
+            installCmd="npm i @bybas/weather-icons"
+            className="lg:col-span-4"
           >
-            {SPINKIT_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText(item.html);
-                  toast.success(`已复制 ${item.label}`);
-                }}
-                className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border border-slate-900/8 bg-white py-3.5 transition hover:border-slate-900/20"
-              >
-                {item.id === 'sk-wave' && (
-                  <div className="sk-wave">
-                    <div className="sk-wave-rect" />
-                    <div className="sk-wave-rect" />
-                    <div className="sk-wave-rect" />
-                    <div className="sk-wave-rect" />
-                    <div className="sk-wave-rect" />
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between rounded-[16px] border border-white/8 bg-[#1d1d22] p-4">
+                <div>
+                  <div className="text-[11px] font-semibold text-[#86868b]">{activeWeather.city}</div>
+                  <div className="text-[32px] leading-tight font-bold text-white">
+                    <NumberFlow value={activeWeather.temp} suffix="°C" />
                   </div>
-                )}
-                {item.id === 'sk-flow' && (
-                  <div className="sk-flow">
-                    <div className="sk-flow-dot" />
-                    <div className="sk-flow-dot" />
-                    <div className="sk-flow-dot" />
-                  </div>
-                )}
-                {item.id === 'sk-pulse' && <div className="sk-pulse" />}
-                {item.id === 'sk-bounce' && (
-                  <div className="sk-bounce">
-                    <div className="sk-bounce-dot" />
-                    <div className="sk-bounce-dot" />
-                  </div>
-                )}
-                {item.id === 'sk-swing' && (
-                  <div className="sk-swing">
-                    <div className="sk-swing-dot" />
-                    <div className="sk-swing-dot" />
-                  </div>
-                )}
-                {item.id === 'sk-grid' && (
-                  <div className="sk-grid">
-                    {Array.from({ length: 9 }).map((_, idx) => (
-                      <div key={idx} className="sk-grid-cube" />
-                    ))}
-                  </div>
-                )}
-                <span className="font-mono text-[10px] text-[#7c8698]">{item.label}</span>
-              </button>
-            ))}
-          </div>
-        </WidgetCard>
-
-        {/* 8) Magic UI + tailwindcss-motion */}
-        <WidgetCard
-          name="Magic UI + tw-motion"
-          subtitle="流光边框 + Tailwind 免写 keyframes 进场"
-          repoUrl="https://github.com/magicuidesign/magicui"
-          docsUrl="https://magicui.design"
-          installCmd="npm i -D tailwindcss-motion"
-        >
-          <div className="border-beam-wrap">
-            <div
-              key={motionKey}
-              className="border-beam-inner motion-preset-pop motion-duration-500 p-4"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold text-[#171c28]">Border Beam Card</span>
-                <Wand2 className="h-4 w-4 text-[#168356]" />
+                  <div className="text-[11px] text-[#a1a1a6]">{activeWeather.label}</div>
+                </div>
+                <div className="flex h-16 w-16 items-center justify-center rounded-[14px] bg-black/50">
+                  {weather === 'sun' && (
+                    <motion.svg
+                      viewBox="0 0 64 64"
+                      className="h-12 w-12"
+                      animate={{ rotate: 360 }}
+                      transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
+                    >
+                      <circle cx="32" cy="32" r="11" fill="#fbbf24" />
+                      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+                        <line
+                          key={deg}
+                          x1="32"
+                          y1="8"
+                          x2="32"
+                          y2="14"
+                          stroke="#fbbf24"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          transform={`rotate(${deg} 32 32)`}
+                        />
+                      ))}
+                    </motion.svg>
+                  )}
+                  {weather === 'cloud' && (
+                    <svg viewBox="0 0 64 64" className="h-12 w-12">
+                      <motion.g
+                        animate={{ x: [-3, 3, -3] }}
+                        transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
+                      >
+                        <path
+                          d="M20 44h25a9 9 0 0 0 1-17.9A13 13 0 0 0 21 23a10 10 0 0 0-1 21Z"
+                          fill="#cbd5e1"
+                        />
+                      </motion.g>
+                    </svg>
+                  )}
+                  {weather === 'rain' && (
+                    <svg viewBox="0 0 64 64" className="h-12 w-12">
+                      <path
+                        d="M19 36h25a8 8 0 0 0 1-15.9A12 12 0 0 0 22 17a9 9 0 0 0-3 19Z"
+                        fill="#94a3b8"
+                      />
+                      {[23, 32, 41].map((x, idx) => (
+                        <motion.line
+                          key={x}
+                          x1={x}
+                          y1="40"
+                          x2={x - 2}
+                          y2="49"
+                          stroke="#60a5fa"
+                          strokeWidth="2.8"
+                          strokeLinecap="round"
+                          animate={{ y: [0, 7, 0], opacity: [0.2, 1, 0.2] }}
+                          transition={{ repeat: Infinity, duration: 1.1, delay: idx * 0.25 }}
+                        />
+                      ))}
+                    </svg>
+                  )}
+                </div>
               </div>
-              <p className="mt-1 mb-0 text-[11.5px] text-[#5e677a]">
-                克制单色流光环绕边框，点击下方按钮重播 `tailwindcss-motion` 弹簧弹出。
-              </p>
+              <div className="grid grid-cols-3 gap-1.5">
+                {WEATHERS.map((w) => (
+                  <button
+                    key={w.id}
+                    type="button"
+                    onClick={() => setWeather(w.id)}
+                    className={`cursor-pointer rounded-full py-1.5 text-[11px] font-semibold transition ${
+                      weather === w.id
+                        ? 'bg-white text-[#1d1d1f]'
+                        : 'bg-white/8 text-slate-300 hover:bg-white/14'
+                    }`}
+                  >
+                    {w.city}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          </BentoTile>
 
-          <div className="mt-2.5 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => setMotionKey((k) => k + 1)}
-              className="flex-1 cursor-pointer rounded-[10px] border border-slate-900/10 bg-white py-1.5 text-[11.5px] font-semibold text-[#171c28] hover:bg-slate-50"
+          {/* 6) SpinKit (4 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="SpinKit"
+            title="纯 CSS 加载艺术。"
+            subtitle="点选任意一款复制 HTML 类名。"
+            repoUrl="https://github.com/tobiasahlin/SpinKit"
+            docsUrl="http://tobiasahlin.com/spinkit/"
+            installCmd="npm i spinkit"
+            className="lg:col-span-4"
+          >
+            <div
+              className="grid grid-cols-3 gap-2"
+              style={{ ['--sk-color' as string]: '#f5f5f7', ['--sk-size' as string]: '20px' }}
             >
-              重播 motion-preset-pop ↻
-            </button>
-            <a
-              href="https://github.com/romboHQ/tailwindcss-motion"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-[10px] border border-slate-900/10 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#5e677a] no-underline hover:text-[#171c28]"
-            >
-              tw-motion ↗
-            </a>
-          </div>
-        </WidgetCard>
+              {SPINKIT_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(item.html);
+                    toast.success(`已复制 ${item.label}`);
+                  }}
+                  className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-white/8 bg-[#1d1d22] py-3.5 transition hover:bg-white/12"
+                >
+                  {item.id === 'sk-wave' && (
+                    <div className="sk-wave">
+                      <div className="sk-wave-rect" />
+                      <div className="sk-wave-rect" />
+                      <div className="sk-wave-rect" />
+                      <div className="sk-wave-rect" />
+                      <div className="sk-wave-rect" />
+                    </div>
+                  )}
+                  {item.id === 'sk-flow' && (
+                    <div className="sk-flow">
+                      <div className="sk-flow-dot" />
+                      <div className="sk-flow-dot" />
+                      <div className="sk-flow-dot" />
+                    </div>
+                  )}
+                  {item.id === 'sk-pulse' && <div className="sk-pulse" />}
+                  {item.id === 'sk-bounce' && (
+                    <div className="sk-bounce">
+                      <div className="sk-bounce-dot" />
+                      <div className="sk-bounce-dot" />
+                    </div>
+                  )}
+                  {item.id === 'sk-swing' && (
+                    <div className="sk-swing">
+                      <div className="sk-swing-dot" />
+                      <div className="sk-swing-dot" />
+                    </div>
+                  )}
+                  {item.id === 'sk-grid' && (
+                    <div className="sk-grid">
+                      {Array.from({ length: 9 }).map((_, idx) => (
+                        <div key={idx} className="sk-grid-cube" />
+                      ))}
+                    </div>
+                  )}
+                  <span className="font-mono text-[10px] text-[#86868b]">{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </BentoTile>
 
-        {/* 9) SmoothUI + Micron */}
-        <WidgetCard
-          name="SmoothUI + Micron"
-          subtitle="共享布局弹簧滑块 + 纯 CSS 果冻/抖动"
-          repoUrl="https://github.com/educlopez/smoothui"
-          docsUrl="https://smoothui.dev"
-          installCmd="npm i webkul-micron"
-        >
-          <div className="flex flex-col gap-3">
-            {/* SmoothUI style shared-layout spring pill tabs */}
-            <div className="rounded-[12px] border border-slate-900/8 bg-white p-2.5">
-              <div className="mb-2 text-[10.5px] font-semibold text-[#7c8698]">
-                SmoothUI 风格弹簧滑块（点切感受阻尼）
-              </div>
-              <div className="relative grid grid-cols-3 rounded-[10px] bg-[#f3f5f9] p-1">
+          {/* 7) SmoothUI + Micron (4 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="SmoothUI + Micron"
+            title="弹簧滑块与果冻反馈。"
+            repoUrl="https://github.com/educlopez/smoothui"
+            docsUrl="https://smoothui.dev"
+            installCmd="npm i webkul-micron"
+            className="lg:col-span-4"
+          >
+            <div className="flex flex-col gap-3">
+              <div className="relative grid grid-cols-3 rounded-full border border-white/10 bg-[#1d1d22] p-1">
                 {SMOOTH_TABS.map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setSmoothTab(t)}
-                    className={`relative z-10 cursor-pointer rounded-[8px] py-1.5 text-[11.5px] font-semibold transition-colors ${
-                      smoothTab === t ? 'text-[#171c28]' : 'text-[#5e677a]'
+                    className={`relative z-10 cursor-pointer rounded-full py-2 text-[12px] font-semibold transition-colors ${
+                      smoothTab === t ? 'text-[#1d1d1f]' : 'text-slate-300'
                     }`}
                   >
                     {smoothTab === t && (
                       <motion.span
-                        layoutId="smoothPillIndicator"
+                        layoutId="appleSmoothPill"
                         transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                        className="absolute inset-0 -z-10 rounded-[8px] bg-white shadow-xs"
+                        className="absolute inset-0 -z-10 rounded-full bg-white"
                       />
                     )}
                     {t}
                   </button>
                 ))}
               </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  ['animate-micron-jelly', '果冻 Jelly'],
+                  ['animate-micron-shake', '抖动 Shake'],
+                  ['animate-micron-pop', '弹出 Pop'],
+                ].map(([cls, label]) => (
+                  <button
+                    key={cls}
+                    type="button"
+                    onClick={() => triggerMicron(cls)}
+                    className={`cursor-pointer rounded-[12px] border border-white/10 bg-[#1d1d22] py-2.5 text-[11.5px] font-semibold text-white hover:bg-white/14 ${
+                      micronCls === cls ? cls : ''
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
+          </BentoTile>
 
-            {/* Micron pure CSS micro-interactions */}
-            <div className="grid grid-cols-3 gap-1.5">
-              {[
-                ['animate-micron-jelly', '果冻 Jelly'],
-                ['animate-micron-shake', '抖动 Shake'],
-                ['animate-micron-pop', '弹出 Pop'],
-              ].map(([cls, label]) => (
-                <button
-                  key={cls}
-                  type="button"
-                  onClick={() => triggerMicron(cls)}
-                  className={`cursor-pointer rounded-[10px] border border-slate-900/8 bg-white py-2 text-[11px] font-semibold text-[#171c28] ${
-                    micronCls === cls ? cls : ''
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+          {/* 8) Embla Carousel (4 cols) */}
+          <BentoTile
+            theme="dark"
+            eyebrow="Embla Carousel"
+            title="原生级惯性滑屏。"
+            subtitle="按住卡片直接左右拖动。"
+            repoUrl="https://github.com/davidjerleke/embla-carousel"
+            docsUrl="https://www.embla-carousel.com"
+            installCmd="npm i embla-carousel-react"
+            className="lg:col-span-4"
+          >
+            <div className="overflow-hidden rounded-[16px]" ref={emblaRef}>
+              <div className="flex">
+                {CAROUSEL_SLIDES.map((s) => (
+                  <div key={s.num} className="min-w-0 flex-[0_0_88%] pr-2.5">
+                    <div className="flex h-[132px] select-none flex-col justify-between rounded-[16px] border border-white/10 bg-[#1d1d22] p-4">
+                      <div className="flex items-center justify-between font-mono text-[10.5px] text-[#86868b]">
+                        <span>{s.num}</span>
+                        <span>{s.tag}</span>
+                      </div>
+                      <div>
+                        <div className="text-[15px] font-bold text-white">{s.title}</div>
+                        <div className="mt-0.5 text-[11.5px] text-[#a1a1a6]">{s.desc}</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </WidgetCard>
+            <div className="mt-3 flex justify-end gap-1.5">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="上一张"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="下一张"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </BentoTile>
+        </div>
       </div>
     </section>
   );
