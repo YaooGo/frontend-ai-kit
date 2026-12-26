@@ -238,6 +238,14 @@ body {
   font-size: 12.5px;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* cmdk Dialog clean styling */
 [cmdk-root] {
   width: 100%;
