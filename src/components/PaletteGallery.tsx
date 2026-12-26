@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, type PointerEvent } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight, LayoutGrid, GalleryHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
@@ -8,6 +8,15 @@ interface PaletteGalleryProps {
   activePaletteId: string;
   onSelectPalette: (id: string) => void;
 }
+
+const DARK_PALETTE_IDS = new Set([
+  'midnight-opera',
+  'flux-dark',
+  'sky-pink',
+  'solix-blue',
+  'club-punk',
+  'blazing-botanical',
+]);
 
 export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGalleryProps) {
   const [cat, setCat] = useState<'all' | 'daily' | 'landing' | 'poster'>('all');
@@ -19,8 +28,17 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
+  const handleLensMove = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+  };
+
   const renderCard = (p: PaletteItem) => {
     const selected = p.id === activePaletteId;
+    const isDark = DARK_PALETTE_IDS.has(p.id);
+    const ink = isDark ? '#ffffff' : p.fg;
+
     return (
       <article
         key={p.id}
@@ -28,48 +46,97 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
           onSelectPalette(p.id);
           toast.success(`已选中配色：${p.name}`);
         }}
-        className={`card-fintech flex cursor-pointer flex-col gap-2 rounded-[24px] p-2 transition hover:-translate-y-0.5 ${
+        className={`card-fintech flex cursor-pointer flex-col gap-2 rounded-[28px] p-2 transition hover:-translate-y-0.5 ${
           selected ? '!border-[#171c28] ring-1 ring-[#171c28]' : ''
         }`}
       >
-        <div className="flex flex-col gap-2.5 rounded-[16px] bg-[#f3f5f9] p-2.5">
-          <div className="relative grid h-11 grid-cols-[3fr_1.6fr_1fr] overflow-hidden rounded-[10px] border border-slate-900/8">
-            <div style={{ background: p.colors[0][0] }} />
-            <div style={{ background: p.colors[1][0] }} />
-            <div style={{ background: p.colors[2][0] }} />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-black/5" />
-          </div>
+        {/* Concentric Frosted Glass Specimen Stage (R28 - p8 = r20 -> p8 -> r12) */}
+        <div
+          className="relative overflow-hidden rounded-[20px] p-2.5"
+          style={{ background: p.bg }}
+        >
+          {/* Soft ambient refracted color orbs behind the Apple frosted glass */}
+          <div
+            className="pointer-events-none absolute -top-10 -left-8 h-36 w-36 rounded-full opacity-90 blur-[32px]"
+            style={{ background: p.colors[0][0] }}
+          />
+          <div
+            className="pointer-events-none absolute -right-8 -bottom-10 h-36 w-36 rounded-full opacity-90 blur-[32px]"
+            style={{ background: p.colors[2][0] }}
+          />
+          <div
+            className="pointer-events-none absolute top-1/3 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full opacity-80 blur-[26px]"
+            style={{ background: p.colors[1][0] }}
+          />
 
-          <div className="grid grid-cols-3 gap-1.5">
-            {p.colors.map(([hex, label]) => (
-              <button
-                key={hex + label}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  navigator.clipboard?.writeText(hex);
-                  toast.success(`已复制色值 ${hex}`, { description: `${p.name} · ${label}` });
+          {/* Apple Frosted Glass Lens (r = 20 - 10 = 10~12px concentric) */}
+          <div
+            onPointerMove={handleLensMove}
+            className={`apple-frost-lens flex flex-col gap-3 rounded-[14px] p-3 ${
+              isDark ? 'apple-frost-dark' : 'apple-frost-light'
+            }`}
+            style={{ color: ink }}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="truncate text-[14px] font-bold tracking-[-0.015em]">{p.name}</div>
+                <div className="font-mono text-[10px] opacity-75">{p.id}</div>
+              </div>
+              <span
+                className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                style={{
+                  background: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.62)',
+                  border: isDark
+                    ? '1px solid rgba(255,255,255,0.22)'
+                    : '1px solid rgba(255,255,255,0.85)',
                 }}
-                className="flex cursor-pointer flex-col items-center gap-1 rounded-[10px] border border-slate-900/7 bg-white px-1 py-1.5 transition hover:border-slate-900/20"
               >
-                <span
-                  className="h-3.5 w-3.5 rounded-full border border-slate-900/15"
-                  style={{ background: hex }}
-                />
-                <span className="font-mono text-[10px] font-bold text-[#171c28]">{hex}</span>
-                <span className="max-w-full truncate text-[9.5px] text-[#7c8698]">{label}</span>
-              </button>
-            ))}
+                磨砂玻璃
+              </span>
+            </div>
+
+            {/* 3 Frosted Satin Glass Color Capsules */}
+            <div className="grid grid-cols-3 gap-1.5">
+              {p.colors.map(([hex, label]) => (
+                <button
+                  key={hex + label}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigator.clipboard?.writeText(hex);
+                    toast.success(`已复制色值 ${hex}`, { description: `${p.name} · ${label}` });
+                  }}
+                  className="flex cursor-pointer flex-col items-center gap-1 rounded-[10px] px-1 py-1.5 transition hover:-translate-y-0.5"
+                  style={{
+                    color: ink,
+                    background: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.58)',
+                    border: isDark
+                      ? '1px solid rgba(255,255,255,0.20)'
+                      : '1px solid rgba(255,255,255,0.84)',
+                    boxShadow: isDark
+                      ? 'inset 0 1px 0.5px rgba(255,255,255,0.34)'
+                      : 'inset 0 1px 0.5px rgba(255,255,255,0.92)',
+                  }}
+                >
+                  <span
+                    className="apple-frost-orb h-5 w-5 rounded-full"
+                    style={{ background: hex }}
+                  />
+                  <span className="font-mono text-[9.5px] font-bold leading-none">{hex}</span>
+                  <span className="max-w-full truncate text-[9px] opacity-80">{label}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 px-1.5 pb-1">
-          <div className="min-w-0">
-            <h3 className="truncate text-[13.5px] font-bold text-[#171c28]">{p.name}</h3>
-            <p className="truncate text-[11px] text-[#7c8698]">{p.use}</p>
-          </div>
+        {/* Calm Swiss-Fintech Footer Strip */}
+        <div className="flex items-center justify-between gap-2 px-2 pb-1">
+          <p className="m-0 truncate text-[11px] text-[#5e677a]" title={p.use}>
+            {p.use}
+          </p>
           <span
-            className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
               selected ? 'bg-[#171c28] text-white' : 'bg-[#f3f5f9] text-[#4b5568]'
             }`}
           >
@@ -85,13 +152,13 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="mb-1 text-[11px] font-bold tracking-[0.08em] text-[#7c8698] uppercase">
-            04 · COLOR SPECIMENS (EMBLA CAROUSEL POWERED)
+            COLOR SPECIMENS · APPLE FROSTED GLASS
           </div>
           <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#171c28]">
-            14 套配色标本（支持 Embla 丝滑滑动）
+            14 套苹果磨砂玻璃配色标本（Embla 滑屏）
           </h2>
           <p className="mt-0.5 text-[13px] text-[#4b5568]">
-            克制的画廊式色卡，支持左右拖拽滑屏或展开网格；选中后自动同步到 AI 工作台。
+            外框保持冷静极简，色卡内部采用 Apple 风格蚀刻磨砂玻璃漫反射 + 丝绒高光棱线；点击色珠复制 Hex。
           </p>
         </div>
 
@@ -164,14 +231,14 @@ export function PaletteGallery({ activePaletteId, onSelectPalette }: PaletteGall
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex gap-3.5 py-1">
             {list.map((p) => (
-              <div key={p.id} className="min-w-0 flex-[0_0_280px] sm:flex-[0_0_296px]">
+              <div key={p.id} className="min-w-0 flex-[0_0_288px] sm:flex-[0_0_304px]">
                 {renderCard(p)}
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p) => renderCard(p))}
         </div>
       )}
