@@ -63,7 +63,7 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
   const { reward: fireConfetti } = useReward(confettiRef, confetti, {
     count: 38,
     spread: 62,
-    colors: ['#0071e3', '#1d1d1f', '#168356', '#60a5fa'],
+    colors: ['#1d1d1f', '#52525b', '#168356', '#a1a1aa'],
   });
   const { reward: fireEmoji } = useReward(emojiRef, emoji, {
     emojis: ['✨', '🎉', '⚡️', '🚀'],
@@ -122,7 +122,7 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
     >
       <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#86868b] uppercase">
             CHAPTER 04 · MOTION &amp; MICRO-INTERACTIONS
           </div>
           <h2
@@ -184,7 +184,7 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
                     type="button"
                     onClick={() => setToggled((v) => !v)}
                     className={`flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
-                      toggled ? 'justify-end bg-[#0071e3]' : darkMode ? 'justify-start bg-white/18' : 'justify-start bg-black/15'
+                      toggled ? 'justify-end bg-[#168356]' : darkMode ? 'justify-start bg-white/18' : 'justify-start bg-black/15'
                     }`}
                   >
                     <motion.span
@@ -199,7 +199,9 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
                   type="button"
                   whileTap={{ scale: 0.985 }}
                   onClick={handleInteriorSubmit}
-                  className="btn-apple-blue mt-1 flex h-10 w-full cursor-pointer items-center justify-center rounded-full text-[13px] font-semibold"
+                  className={`mt-1 flex h-10 w-full cursor-pointer items-center justify-center rounded-full text-[13px] font-semibold ${
+                    darkMode ? 'btn-apple-dark' : 'btn-apple-primary'
+                  }`}
                 >
                   {submitting ? '正在保存状态…' : '预留空间零抖动提交'}
                 </motion.button>
@@ -357,7 +359,7 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
                 type="button"
                 className={`group flex cursor-pointer flex-col items-center gap-1.5 rounded-[14px] py-3 text-[11px] font-semibold ${itemBtnCls}`}
               >
-                <Sparkles className="h-4 w-4 text-[#0071e3] transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                <Sparkles className="h-4 w-4 opacity-80 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
                 <span>星光</span>
               </button>
               <button
@@ -443,7 +445,7 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
                           y1="40"
                           x2={x - 2}
                           y2="49"
-                          stroke="#0071e3"
+                          stroke="#60a5fa"
                           strokeWidth="2.8"
                           strokeLinecap="round"
                           animate={{ y: [0, 7, 0], opacity: [0.2, 1, 0.2] }}
@@ -462,7 +464,9 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
                     onClick={() => setWeather(w.id)}
                     className={`cursor-pointer rounded-full py-1.5 text-[11px] font-semibold transition ${
                       weather === w.id
-                        ? 'bg-[#0071e3] text-white'
+                        ? darkMode
+                          ? 'bg-white text-[#1d1d1f]'
+                          : 'bg-[#1d1d1f] text-white'
                         : darkMode
                           ? 'bg-white/8 text-slate-300 hover:bg-white/14'
                           : 'bg-[#f5f5f7] text-[#4b5568] hover:bg-[#e8e8ed]'

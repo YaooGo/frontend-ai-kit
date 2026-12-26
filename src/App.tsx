@@ -93,7 +93,7 @@ export default function App() {
   const { reward: copyReward } = useReward(copyBtnRef, confetti, {
     count: 32,
     spread: 58,
-    colors: ['#0071e3', '#1d1d1f', '#168356', '#60a5fa'],
+    colors: ['#1d1d1f', '#52525b', '#168356', '#a1a1aa'],
   });
 
   const activePalette = useMemo(
@@ -158,7 +158,11 @@ export default function App() {
             href="#top"
             className="inline-flex items-center gap-2 text-[14px] font-bold tracking-[-0.02em] text-current no-underline"
           >
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-[6px] bg-[#0071e3] text-[10px] font-bold text-white">
+            <span
+              className={`inline-flex h-5 w-5 items-center justify-center rounded-[6px] text-[10px] font-bold transition-colors duration-500 ${
+                darkMode ? 'bg-white text-[#1d1d1f]' : 'bg-[#1d1d1f] text-white'
+              }`}
+            >
               F
             </span>
             <span>Frontend AI Kit</span>
@@ -173,10 +177,12 @@ export default function App() {
                   href={`#${ch.id}`}
                   className={`no-underline transition ${
                     isAct
-                      ? 'font-semibold text-[#0071e3]'
+                      ? darkMode
+                        ? 'font-semibold text-white'
+                        : 'font-semibold text-[#1d1d1f]'
                       : darkMode
-                        ? 'text-white/60 hover:text-white'
-                        : 'text-[#1d1d1f]/65 hover:text-[#1d1d1f]'
+                        ? 'text-white/50 hover:text-white'
+                        : 'text-[#1d1d1f]/55 hover:text-[#1d1d1f]'
                   }`}
                 >
                   {ch.label.replace(/^0\d\s/, '')}
@@ -230,8 +236,13 @@ export default function App() {
             </a>
           </div>
         </div>
-        {/* Signature 5% Apple Blue scroll progress hairline */}
-        <motion.div style={{ scaleX }} className="h-[2px] origin-left bg-[#0071e3]" />
+        {/* Subtle graphite / white scroll progress hairline */}
+        <motion.div
+          style={{ scaleX }}
+          className={`h-[1.5px] origin-left transition-colors duration-500 ${
+            darkMode ? 'bg-white' : 'bg-[#1d1d1f]'
+          }`}
+        />
       </header>
 
       {/* MONUMENTAL APPLE KEYNOTE HERO */}
@@ -246,13 +257,13 @@ export default function App() {
             : 'linear-gradient(180deg, #ffffff 0%, #ffffff 65%, #f5f5f7 100%)',
         }}
       >
-        {/* Ultra-subtle signature Apple Blue studio light halo */}
+        {/* Ultra-subtle neutral studio light halo */}
         <div
           className="pointer-events-none absolute top-0 left-1/2 h-[320px] w-[720px] -translate-x-1/2 rounded-full blur-[120px]"
           style={{
             background: darkMode
-              ? 'radial-gradient(circle, rgba(0,113,227,0.22) 0%, transparent 72%)'
-              : 'radial-gradient(circle, rgba(0,113,227,0.08) 0%, transparent 72%)',
+              ? 'radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 72%)'
+              : 'radial-gradient(circle, rgba(15,23,42,0.04) 0%, transparent 72%)',
           }}
         />
 
@@ -265,7 +276,7 @@ export default function App() {
                   : 'border-black/6 bg-[#f5f5f7] text-[#6e6e73]'
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0071e3]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#168356]" />
               <span>19 个实景开源组件 · 6 大厂规范 · 14 套磨砂色卡</span>
             </div>
 
@@ -292,7 +303,9 @@ export default function App() {
                 ref={copyBtnRef}
                 type="button"
                 onClick={handleCopyPrompt}
-                className="btn-apple-blue inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold"
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold transition ${
+                  darkMode ? 'btn-apple-dark' : 'btn-apple-primary'
+                }`}
               >
                 <Sparkles className="h-4 w-4" /> 一键复制 AI 规范
               </button>
@@ -319,7 +332,7 @@ export default function App() {
               className="pointer-events-none absolute -inset-12 rounded-[48px] opacity-75 blur-3xl"
               style={{
                 background: darkMode
-                  ? 'radial-gradient(circle at 50% 45%, rgba(0,113,227,0.18), transparent 70%)'
+                  ? 'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.09), transparent 70%)'
                   : 'radial-gradient(circle at 50% 45%, rgba(15,23,42,0.09), rgba(245,245,247,0) 70%)',
               }}
             />
@@ -433,11 +446,13 @@ export default function App() {
             href="https://github.com/YaooGo/frontend-ai-kit"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#0071e3] no-underline hover:underline"
+            className={`font-semibold no-underline hover:underline ${
+              darkMode ? 'text-slate-200' : 'text-[#1d1d1f]'
+            }`}
           >
             github.com/YaooGo/frontend-ai-kit
           </a>{' '}
-          · MIT License · Daylight Silver + 5% Apple Blue
+          · MIT License · Quiet Graphite &amp; Silver
         </div>
       </footer>
 

@@ -50,7 +50,7 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#86868b] uppercase">
             CHAPTER 05 · PRECISION SPECS &amp; AI WORKBENCH
           </div>
           <h2
@@ -91,7 +91,7 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
                     }}
                     className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition ${
                       R === pr.r && p === pr.p && !showBad
-                        ? 'border-[#0071e3] bg-[#0071e3] text-white'
+                        ? 'border-white bg-white text-[#1d1d1f]'
                         : 'border-white/12 bg-white/6 text-slate-300 hover:bg-white/14'
                     }`}
                   >
@@ -109,7 +109,7 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
                   step={2}
                   value={R}
                   onChange={(e) => setR(Number(e.target.value))}
-                  className="w-full cursor-pointer accent-[#0a84ff]"
+                  className="w-full cursor-pointer accent-white"
                 />
                 <span className="text-right font-mono font-semibold text-white">
                   <NumberFlow value={R} suffix="px" />
@@ -125,7 +125,7 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
                   step={2}
                   value={p}
                   onChange={(e) => setP(Number(e.target.value))}
-                  className="w-full cursor-pointer accent-[#0a84ff]"
+                  className="w-full cursor-pointer accent-white"
                 />
                 <span className="text-right font-mono font-semibold text-white">
                   <NumberFlow value={p} suffix="px" />
@@ -208,7 +208,7 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
             <div>
               <span
                 className={`mr-2 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
-                  darkMode ? 'bg-white/10 text-slate-300' : 'bg-[#0071e3]/10 text-[#0071e3]'
+                  darkMode ? 'bg-white/10 text-slate-300' : 'bg-[#f5f5f7] text-[#6e6e73]'
                 }`}
               >
                 02 · 6 DESIGN SYSTEMS
@@ -224,8 +224,8 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
                 <div
                   className={`w-full rounded-[6px] ${
                     darkMode
-                      ? 'border border-white/14 bg-gradient-to-b from-sky-400/35 to-white/8'
-                      : 'border border-black/6 bg-gradient-to-b from-[#0071e3]/28 to-[#0071e3]/8'
+                      ? 'border border-white/14 bg-gradient-to-b from-white/28 to-white/8'
+                      : 'border border-black/8 bg-gradient-to-b from-[#1d1d1f]/20 to-[#1d1d1f]/6'
                   }`}
                   style={{ height: r.h }}
                 />
@@ -273,10 +273,10 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
                     href={d.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold no-underline ${
+                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold no-underline transition ${
                       darkMode
                         ? 'bg-white/10 text-white hover:bg-white/18'
-                        : 'bg-white text-[#0071e3] shadow-xs hover:bg-[#0071e3] hover:text-white'
+                        : 'bg-white text-[#1d1d1f] shadow-xs hover:bg-[#1d1d1f] hover:text-white'
                     }`}
                   >
                     官方文档 <ExternalLink className="h-2.5 w-2.5" />
@@ -312,14 +312,14 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
             <div>
               <span
                 className={`mr-2 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
-                  darkMode ? 'bg-white/10 text-slate-300' : 'bg-[#0071e3]/10 text-[#0071e3]'
+                  darkMode ? 'bg-white/10 text-slate-300' : 'bg-[#f5f5f7] text-[#6e6e73]'
                 }`}
               >
                 03 · AI WORKBENCH
               </span>
               <strong className="text-[18px]">一键给 AI 套用的完整指令与 Tokens</strong>
               <div className="mt-1 text-[12.5px] text-[#86868b]">
-                当前已同步主题：<span className="font-semibold text-[#0071e3]">{activePalette.name}</span> · 直接粘贴给 Claude / Cursor / Codex / Antigravity
+                当前已同步主题：<span className={`font-semibold ${darkMode ? 'text-white' : 'text-[#1d1d1f]'}`}>{activePalette.name}</span> · 直接粘贴给 Claude / Cursor / Codex / Antigravity
               </div>
             </div>
 
@@ -359,7 +359,9 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
               <button
                 type="button"
                 onClick={copyWorkbench}
-                className="btn-apple-blue inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-[12.5px] font-semibold"
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-[12.5px] font-semibold ${
+                  darkMode ? 'btn-apple-dark' : 'btn-apple-primary'
+                }`}
               >
                 <Copy className="h-3.5 w-3.5" /> 复制
               </button>

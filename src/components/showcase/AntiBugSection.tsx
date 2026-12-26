@@ -203,7 +203,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
-          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#0071e3] uppercase">
+          <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#86868b] uppercase">
             CHAPTER 02 · ZERO-BUG FOUNDATION
           </div>
           <h2
