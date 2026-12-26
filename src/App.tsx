@@ -13,6 +13,7 @@ import { RepoDirectory } from './components/RepoDirectory';
 import { ConcentricLab } from './components/ConcentricLab';
 import { PaletteGallery } from './components/PaletteGallery';
 import { TwilightBridge, FloatingChapterDock } from './components/apple/ScrollEffects';
+import { FloatingMascot } from './components/apple/FloatingMascot';
 
 const DEFAULT_STACK = [
   'cmdk（⌘K 全局命令面板）',
@@ -126,7 +127,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#1d1d1f]">
-      <Toaster position="bottom-right" closeButton />
+      <Toaster position="top-center" offset={60} closeButton />
       <CommandPalette
         open={cmdOpen}
         onOpenChange={setCmdOpen}
@@ -394,6 +395,9 @@ export default function App() {
         isDarkZone={isDarkZone}
         onOpenCmdk={() => setCmdOpen(true)}
       />
+
+      {/* Floating Cartoon Companion — hover to inspect all curated platforms & repos */}
+      <FloatingMascot isDarkZone={isDarkZone} />
     </div>
   );
 }
