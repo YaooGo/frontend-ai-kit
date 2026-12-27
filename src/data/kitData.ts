@@ -2,8 +2,8 @@ export interface RepoItem {
   id: string;
   name: string;
   role: string;
-  group: 'motion' | 'base' | 'both' | 'resilience';
-  pillar?: 'ux' | 'visual' | 'antibug' | 'resilience';
+  group: 'motion' | 'base' | 'both' | 'resilience' | 'agent';
+  pillar?: 'ux' | 'visual' | 'antibug' | 'resilience' | 'agent';
   category: string;
   stars: number;
   starsLabel: string;
@@ -14,6 +14,20 @@ export interface RepoItem {
   desc: string;
   mcp?: boolean;
   usedLive?: boolean;
+}
+
+export interface AiSkillItem {
+  id: string;
+  name: string;
+  repoName: string;
+  repo: string;
+  stars: number;
+  starsLabel: string;
+  focus: string;
+  tier: 'flagship' | 'vertical';
+  roleTag: '基调' | '动效' | '自查' | '规范' | '垂直';
+  desc: string;
+  bestFor: string;
 }
 
 export interface ScenarioRecipe {
@@ -508,6 +522,160 @@ export const ALL_REPOS: RepoItem[] = [
     desc: '根据任意用户名与自定义配色数组确定性生成极简 SVG 几何头像，彻底摆脱千篇一律的灰头占位。',
     usedLive: true,
   },
+
+  // AI Agent UI Components (1)
+  {
+    id: 'affectui',
+    name: 'affectUI',
+    role: 'AI Agent 交互组件库 · shadcn / MCP',
+    group: 'agent',
+    pillar: 'agent',
+    category: 'AI Agent UI',
+    stars: 2717,
+    starsLabel: '2.7k',
+    repo: 'https://github.com/flohoeller/affectui',
+    docs: 'https://www.affectui.com',
+    cmd: 'npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json',
+    tags: ['React 19', 'Agent Trace', '单文件 + MCP'],
+    desc: '专为 AI Agent 打造的 React 组件库（Tool Call Card、Decision Inbox、Agent Tree、Trace Waterfall），单文件零外部样式依赖，支持 shadcn 与 MCP。',
+    mcp: true,
+    usedLive: true,
+  },
+];
+
+export const AI_DESIGN_SKILLS: AiSkillItem[] = [
+  {
+    id: 'anthropics-skills',
+    name: 'Anthropic Official Skills',
+    repoName: 'anthropics/skills',
+    repo: 'https://github.com/anthropics/skills',
+    stars: 212690,
+    starsLabel: '212.7k',
+    focus: '官方标准',
+    tier: 'flagship',
+    roleTag: '规范',
+    desc: 'Anthropic 官方 Agent Skills 公共仓库，定义技能结构规范并内含官方前端设计参考 Skill。',
+    bestFor: '作为 Skill 编写与加载机制的基准参考',
+  },
+  {
+    id: 'ui-ux-pro-max',
+    name: 'UI/UX Pro Max Skill',
+    repoName: 'nextlevelbuilder/ui-ux-pro-max-skill',
+    repo: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+    stars: 173553,
+    starsLabel: '173.6k',
+    focus: 'UX 规则',
+    tier: 'flagship',
+    roleTag: '基调',
+    desc: '覆盖多端与多行业的设计智能知识库，按产品类型自动给出布局、字体、配色与无障碍规则。',
+    bestFor: '快速确立多端产品的信息架构与 UX 规范',
+  },
+  {
+    id: 'taste-skill',
+    name: 'Taste Skill',
+    repoName: 'Leonxlnx/taste-skill',
+    repo: 'https://github.com/Leonxlnx/taste-skill',
+    stars: 134067,
+    starsLabel: '134.1k',
+    focus: '落地页审美',
+    tier: 'flagship',
+    roleTag: '基调',
+    desc: '通过艺术指导、参考图锚定与浏览器实看自检，帮编码 Agent 摆脱千篇一律的通用 AI 落地页。',
+    bestFor: '产品官网 / 高视觉张力 Landing Page',
+  },
+  {
+    id: 'impeccable',
+    name: 'Impeccable',
+    repoName: 'pbakaus/impeccable',
+    repo: 'https://github.com/pbakaus/impeccable',
+    stars: 131492,
+    starsLabel: '131.5k',
+    focus: '自查评审',
+    tier: 'flagship',
+    roleTag: '自查',
+    desc: '给 AI 编码助手的设计词典：用 polish、bolder、critique、audit 指令在上线前拦截低质「AI Slop」。',
+    bestFor: '写完页面后的设计走查、细节抛光与降噪',
+  },
+  {
+    id: 'hallmark',
+    name: 'Hallmark',
+    repoName: 'Nutlope/hallmark',
+    repo: 'https://github.com/Nutlope/hallmark',
+    stars: 73045,
+    starsLabel: '73.0k',
+    focus: '品牌官网',
+    tier: 'flagship',
+    roleTag: '基调',
+    desc: '面向 Claude Code / Cursor / Codex 的 Anti-AI-Slop 品牌官网设计 Skill，强调辨识度与叙事节奏。',
+    bestFor: '独立产品主页、工作室与品牌展示站',
+  },
+  {
+    id: 'emilkowalski-skills',
+    name: 'Emil Kowalski Skills',
+    repoName: 'emilkowalski/skills',
+    repo: 'https://github.com/emilkowalski/skills',
+    stars: 68578,
+    starsLabel: '68.6k',
+    focus: '动效打磨',
+    tier: 'flagship',
+    roleTag: '动效',
+    desc: 'Sonner & Vaul 作者出品，将克制的物理弹簧动效、交互延迟与手感细节封装为可直接调用的 Skill。',
+    bestFor: '几乎所有项目必装：与任意静态审美 Skill 完美互补',
+  },
+  {
+    id: 'no-slop-ui',
+    name: 'No-Slop UI',
+    repoName: 'LeoStehlik/no-slop-ui',
+    repo: 'https://github.com/LeoStehlik/no-slop-ui',
+    stars: 415,
+    starsLabel: '415',
+    focus: '中后台 / 仪表盘',
+    tier: 'vertical',
+    roleTag: '垂直',
+    desc: '专治 AI 生成后台常见的「操作深埋」与「难扫描表格」，适配 Codex / Claude Code / Cursor。',
+    bestFor: 'SaaS 后台、数据看板与高密度工具界面',
+  },
+  {
+    id: 'design-anti-slop',
+    name: 'Design Anti-Slop',
+    repoName: 'prathameshagrawal/design-anti-slop',
+    repo: 'https://github.com/prathameshagrawal/design-anti-slop',
+    stars: 159,
+    starsLabel: '159',
+    focus: '布局结构',
+    tier: 'vertical',
+    roleTag: '垂直',
+    desc: '聚焦栅格节奏、留白比例与视觉结构约束，消除「一眼 AI 生成」的堆砌感与模板味。',
+    bestFor: '约束页面信息骨架与比例秩序',
+  },
+  {
+    id: 'no-slop-design',
+    name: 'No-Slop Design',
+    repoName: 'agshinrajabov/no-slop-design',
+    repo: 'https://github.com/agshinrajabov/no-slop-design',
+    stars: 133,
+    starsLabel: '133',
+    focus: '情绪板先行',
+    tier: 'vertical',
+    roleTag: '垂直',
+    desc: '强制编码 Agent 在写代码前先调研并输出真实 Moodboard、Design Tokens 与平台规则。',
+    bestFor: '0→1 新项目立项与定调阶段',
+  },
+];
+
+export const SKILL_PAIRING_GUIDE = [
+  {
+    slot: '01 · 主风格基调（按项目三选一）',
+    picks: 'Landing / 品牌选 taste-skill 或 hallmark · 中后台选 no-slop-ui · 综合选 ui-ux-pro-max',
+  },
+  {
+    slot: '02 · 动效手感（强烈建议常驻）',
+    picks: 'emilkowalski/skills（专管物理动效与微交互，不抢布局和配色）',
+  },
+  {
+    slot: '03 · 交付前自查（强烈建议常驻）',
+    picks: 'pbakaus/impeccable（页面写完后跑 critique / audit / polish 抓 AI 模板味）',
+  },
 ];
 
 export const SCENARIO_RECIPES: ScenarioRecipe[] = [
@@ -909,10 +1077,12 @@ export function buildPromptText(p: PaletteItem, stackOrder: string[]): string {
 3. 优先选用的组件栈顺序（来自 dnd-kit 拖拽排序）
    - ${stackOrder.join(' → ')}
 
-4. 完整开源选型清单（29 个精选库）
+4. 完整开源选型清单（30 个精选库 + 9 个 AI 设计 Skills）
    - 基础组件 (10)：sonner | cmdk | input-otp | @number-flow/react | embla-carousel-react | @dnd-kit/core | react-day-picker | react-dropzone | @tanstack/react-table | @floating-ui/react
    - 微交互动效 (9)：interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
-   - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars`;
+   - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars
+   - AI Agent UI (1)：affectUI (flohoeller/affectui · Tool Call Card / Decision Inbox / Trace Waterfall，单文件 + shadcn/MCP)
+   - 推荐互补 AI Skills 3 件套（勿 9 个同时全局启用，防规则冲突）：主基调按场景 1 选（taste-skill / hallmark / no-slop-ui）+ emilkowalski/skills（动效手感）+ pbakaus/impeccable（交付前 critique / audit 自查）`;
 }
 
 export function buildCssText(p: PaletteItem): string {

@@ -2,7 +2,7 @@
 
 # Frontend AI Kit
 
-> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **苹果级极简白银/暗黑秩序**、**19 个真实运行的开源组件与微交互库**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套磨砂玻璃配色标本**。
+> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **苹果级极简白银/暗黑秩序**、**30 个精选开源组件（含 AI Agent UI 与工程兜底）**、**9 个反模板味 AI 前端设计 Skills**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套磨砂玻璃配色标本**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
@@ -13,7 +13,7 @@
 直接对任意支持联网的 AI 说：
 > **「参考 https://yaoogo.github.io/frontend-ai-kit/ 帮我做一个前端项目」**
 
-站点已在 HTML 与 [`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 14 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 19 个精选组件落地。
+站点已在 HTML 与 [`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 14 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 30 个精选开源组件落地。
 
 **在线交互工作台**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/) · **AI 规范入口**：[llms.txt](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
 
@@ -105,6 +105,32 @@ npm run dev
 | 8 | 撤销 / 重做 | **Zundo** | [charkour/zundo](https://github.com/charkour/zundo) | — | 0.9k | `npm i zundo zustand` |
 | 9 | 超时安全退出 | **react-idle-timer** | [SupremeTechnopriest/react-idle-timer](https://github.com/SupremeTechnopriest/react-idle-timer) | [idletimer.dev](https://idletimer.dev) | 1.2k | `npm i react-idle-timer` |
 | 10 | 默认几何头像 | **Boring Avatars** | [boringdesigners/boring-avatars](https://github.com/boringdesigners/boring-avatars) | [boringavatars.com](https://boringavatars.com) | 6.5k | `npm i boring-avatars` |
+
+---
+
+## 二·增补、AI Agent UI 组件（1 个）与 AI 前端设计 Skills（9 个）
+
+### AI Agent 专属组件（合并入 30 个开源组件总库）
+
+| # | 场景 | 项目名称 | GitHub 仓库 | 官网 / 文档 | Stars | 接入方式 |
+| :-: | :--- | :--- | :--- | :--- | --: | :--- |
+| 30 | AI Agent UI + MCP | **affectUI** | [flohoeller/affectui](https://github.com/flohoeller/affectui) | [affectui.com](https://www.affectui.com) | 2.7k | `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`（单文件 React 19，支持 shadcn / MCP） |
+
+### AI 前端设计 Skills（9 个 · 专治「AI 模板味」）
+
+> **防冲突建议**：不要把 9 个全部全局启用，推荐 **「互补 3 件套」**：按项目选 **1 个主风格基调**（落地页选 `taste-skill` / `hallmark`、中后台选 `no-slop-ui`、多端综合选 `ui-ux-pro-max-skill`）+ 常驻 **`emilkowalski/skills`**（动效手感）+ 常驻 **`pbakaus/impeccable`**（上线前 `critique / audit / polish` 自查）。
+
+| # | 侧重领域 | 项目名称 | GitHub 仓库 | Stars | 适用场景 |
+| :-: | :--- | :--- | :--- | --: | :--- |
+| 1 | 官方标准 | **Anthropic Official Skills** | [anthropics/skills](https://github.com/anthropics/skills) | 212.7k | Agent Skills 官方仓库与编写基准 |
+| 2 | UX 规则 | **UI/UX Pro Max Skill** | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 173.6k | 跨平台 UI/UX 设计智能知识库 |
+| 3 | 落地页审美 | **Taste Skill** | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 134.1k | 艺术指导、参考图锚定与浏览器实看自检 |
+| 4 | 自查评审 | **Impeccable** | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 131.5k | `polish / bolder / critique / audit` 拦截低质 AI Slop |
+| 5 | 品牌官网 | **Hallmark** | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 73.0k | 品牌叙事与高辨识度官网设计 |
+| 6 | 动效打磨 | **Emil Kowalski Skills** | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 68.6k | 物理弹簧动效与微交互手感（建议常驻） |
+| 7 | 中后台仪表盘 | **No-Slop UI** | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 解决中后台操作深埋与表格难扫描 |
+| 8 | 布局结构 | **Design Anti-Slop** | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白与版面层级 |
+| 9 | 情绪板先行 | **No-Slop Design** | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 编码前先调研输出 Moodboard 与 Design Tokens |
 
 ---
 
