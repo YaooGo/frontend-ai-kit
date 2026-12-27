@@ -54,14 +54,16 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 
 ---
 
-## Step 2: Mandatory Design & Engineering Rules (Apply Automatically After User Answers)
+## Step 2: The 4 Laws of Visual Taste & Engineering Rules (Apply Automatically After User Answers)
 
-### 1. Layout, Spacing & Geometry (Distilled from 6 Major Design Systems)
+### 1. Pure Aesthetic Constitution (Subtraction > Addition)
+- **Color Silence (90-8-2 Rule)**: 90% clean neutral canvas & breathing whitespace, 8% matte graphite structure (`#1D1D1F` / `#6E6E73`), ≤2% intentional accent (`#168356` for real status or one restrained brand accent). Never default to generic purple-blue AI gradients, floating neon blobs, or heavy `#0071e3` corporate blue smeared across chrome.
+- **No Mid-Page Black/White Slams**: Keep one unified page light/dark mood (with an optional global toggle); use dark charcoal only inside intentional blueprint/diagram focal cards.
+- **Typography & Density**: Display headings use tight tracking (`-0.035em` to `-0.045em`) and tight leading (`1.04–1.12`); body text uses `15–17px`, leading `1.6`, max `52–65ch`, WCAG AA (`>= 4.5:1`); all numeric metrics/tables MUST use `font-variant-numeric: tabular-nums`. Keep 1 clear focal anchor per card.
 - **4px / 8px Spacing Scale** (Fluent 2 / Carbon / Atlassian / Ant Design): No magic numbers (`13px`, `17px`). Inside components: `4 / 8 / 12 / 16px` (optical icon nudges: `2 / 6 / 10px`). Between sections: `24 / 32 / 48 / 64px`.
 - **Concentric Border Radius (`r = R - p`) — STRICT**: Every nested card, input well, pill, or CTA button MUST satisfy `inner-radius = max(0, outer-radius - padding)` (e.g., `R32 / p8 -> r24 -> p8 -> r16`, bottom CTA `r12`). Use `border-radius: calc(var(--r-outer) - var(--r-pad))`.
-- **Adaptive Page Skeletons** (Material Design 3): Choose `List-Detail`, `Supporting Pane`, or `Feed` based on content structure; for dense dashboards use Ant Design's 24-column grid with fixed responsive gutters (`8 / 16 / 24px`).
-- **Apple HIG Hierarchy & Safe Areas**: Group related controls with whitespace instead of heavy borders; respect `env(safe-area-inset-*)` on sticky bars.
-- **Color Discipline**: Avoid generic purple-blue AI slop or heavy corporate `#0071e3` blue smeared everywhere. Obey WCAG AA (`>= 4.5:1`) text contrast.
+- **Adaptive Page Skeletons** (Material Design 3): Choose `List-Detail`, `Supporting Pane`, or `Feed`; for dense dashboards use Ant Design's 24-column grid with fixed responsive gutters (`8 / 16 / 24px`); respect Apple HIG safe areas (`env(safe-area-inset-*)`).
+- **Mandatory Screenshot Self-Critique**: Before declaring done, render the page in a browser, inspect desktop (`1440px`) + mobile (`390px`) screenshots, and remove any noisy color, mismatched corner radius, cramped spacing, or AI-template clutter.
 
 ### 2. Curated Open-Source Component Stack (30 Repos — Use Instead of Hand-Rolling)
 
