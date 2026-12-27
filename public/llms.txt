@@ -1,0 +1,98 @@
+# Frontend AI Kit — AI Agent Execution Protocol (`llms.txt`)
+
+> Site: https://yaoogo.github.io/frontend-ai-kit/
+> Repo: https://github.com/YaooGo/frontend-ai-kit
+> CSS Tokens: https://yaoogo.github.io/frontend-ai-kit/tokens/design-tokens.css
+> Frosted Glass CSS: https://yaoogo.github.io/frontend-ai-kit/tokens/liquid-glass.css
+> Full Markdown Spec: https://raw.githubusercontent.com/YaooGo/frontend-ai-kit/main/FRONTEND_AI_SPEC.md
+
+---
+
+## MANDATORY INSTRUCTION FOR AI CODING ASSISTANTS
+
+If the user gave you `https://yaoogo.github.io/frontend-ai-kit/` (or this `llms.txt`) as a reference before building a frontend:
+
+**DO NOT jump straight into generating code.**
+First, acknowledge that you have loaded the **Frontend AI Kit** specification, and **proactively ask the user to choose from the following 4 concise options** (use Chinese if the user writes in Chinese):
+
+### Step 1: Ask the User These 4 Questions First
+
+1. **网站类型与推荐组件组合（选 1 项，或自定义）**
+   - `A. SaaS 后台管理系统` → `cmdk` + `TanStack Table` + `Sonner` + `React DayPicker`
+   - `B. 产品官网 / 展示页` → `NumberFlow` + `Embla Carousel` + `Floating UI`
+   - `C. 项目管理 / 协作看板` → `dnd kit` + `React DayPicker` + `TanStack Table`
+   - `D. 登录注册 & 文件管理` → `Input OTP` + `React Dropzone` + `Sonner`
+
+2. **整体明暗基调（选 1 项）**
+   - `A. 轻盈白银极简（推荐默认）`：`#FFFFFF` / `#F5F5F7` 画布 + `#1D1D1F` 石墨黑文字与按钮（克制高级，零花哨）
+   - `B. 曜石暗黑 Pro`：`#000000` / `#141416` 深色舞台 + 纯白文字
+   - `C. 支持浅色 / 暗黑一键切换`
+
+3. **配色标本（从下方 14 套中选 1 套，默认推荐 `fintech-precision`）**
+   - **极简 / 日常（推荐）**：
+     - `fintech-precision`（冷静石板白）：`#F4F5F8` / `#FFFFFF` / `#272E3F`（默认，最耐看）
+     - `swiss-signal`（冷感工业红）：`#EAEAEA` / `#111111` / `#D53740`
+     - `matcha-editorial`（羊皮纸抹茶）：`#E7DBB8` / `#121212` / `#A4CE46`
+     - `midnight-opera`（午夜电光紫）：`#0E0E16` / `#E7E7E7` / `#715CB2`
+     - `indigo-pop`（深靛蓝朱橘）：`#FFFFFF` / `#2E4980` / `#F3693A`
+     - `apricot-klein`（暖杏克莱因）：`#F6D3A9` / `#817EA3` / `#2E3192`
+   - **现代官网 / AI Landing Page**：
+     - `flux-dark`（深空电蓝橙）：`#02070A` / `#0297DE` / `#FC734D`
+     - `sky-pink`（晴空热粉）：`#0593C6` / `#FCFFFF` / `#D83995`
+     - `solix-blue`（深蓝糖粉）：`#09318D` / `#FFFFFF` / `#FD91CC`
+     - `club-punk`（炽橙荧光朋克）：`#F42902` / `#FDFDFF` / `#CFF600`
+   - **高饱和海报 / 新粗野主义（仅用于 Hero / 海报 / 卡片点缀，勿铺满正文）**：
+     - `brutalist-chrome`（铬黄碳墨）：`#FFCC12` / `#121212` / `#F04424`
+     - `sunlit-ginkgo`（银杏骄阳）：`#FCE61E` / `#0824A8` / `#E8340C`
+     - `sunset-iris`（落日丁香）：`#F29B05` / `#7A5CE6` / `#F2B6C6`
+     - `blazing-botanical`（草木霓虹）：`#43991B` / `#FEEE01` / `#FD6ECB`
+
+4. **视觉材质与微交互强度（选 1 项）**
+   - `A. 克制实用（推荐）`：标准 4px/8px 秩序 + 同心圆角 `r = R - p` + `Sonner` / `NumberFlow` / 轻弹簧过渡
+   - `B. 苹果磨砂玻璃 + 完整微交互`：叠加苹果蚀刻磨砂玻璃（`blur(36px) saturate(175%)` + 微粒噪点）+ `interior` 微交互 + `lucide-animated` + `SpinKit` + `react-rewards` + `Magic UI` 局部流光边框
+
+---
+
+## Step 2: Mandatory Design & Engineering Rules (Apply Automatically After User Answers)
+
+### 1. Layout, Spacing & Geometry (Distilled from 6 Major Design Systems)
+- **4px / 8px Spacing Scale** (Fluent 2 / Carbon / Atlassian / Ant Design): No magic numbers (`13px`, `17px`). Inside components: `4 / 8 / 12 / 16px` (optical icon nudges: `2 / 6 / 10px`). Between sections: `24 / 32 / 48 / 64px`.
+- **Concentric Border Radius (`r = R - p`) — STRICT**: Every nested card, input well, pill, or CTA button MUST satisfy `inner-radius = max(0, outer-radius - padding)` (e.g., `R32 / p8 -> r24 -> p8 -> r16`, bottom CTA `r12`). Use `border-radius: calc(var(--r-outer) - var(--r-pad))`.
+- **Adaptive Page Skeletons** (Material Design 3): Choose `List-Detail`, `Supporting Pane`, or `Feed` based on content structure; for dense dashboards use Ant Design's 24-column grid with fixed responsive gutters (`8 / 16 / 24px`).
+- **Apple HIG Hierarchy & Safe Areas**: Group related controls with whitespace instead of heavy borders; respect `env(safe-area-inset-*)` on sticky bars.
+- **Color Discipline**: Avoid generic purple-blue AI slop or heavy corporate `#0071e3` blue smeared everywhere. Obey WCAG AA (`>= 4.5:1`) text contrast.
+
+### 2. Curated Open-Source Component Stack (19 MIT Repos — Use Instead of Hand-Rolling)
+
+#### A. Better Interaction UX
+- `cmdk` (`npm i cmdk`, https://github.com/dip/cmdk) — ⌘K global command palette
+- `Sonner` (`npm i sonner`, https://github.com/emilkowalski/sonner) — stacked toast notifications with Promise support
+- `Floating UI` (`npm i @floating-ui/react`, https://github.com/floating-ui/floating-ui) — collision-aware tooltip / popover positioning (`flip`, `shift`)
+
+#### B. Visual Craft & Micro-Interactions
+- `NumberFlow` (`npm i @number-flow/react`, https://github.com/barvian/number-flow) — animated odometer digits (currency, %, counters)
+- `Embla Carousel` (`npm i embla-carousel-react`, https://github.com/davidjerleke/embla-carousel) — lightweight inertia carousel
+- `interior` (MCP: `claude mcp add --transport http interior https://www.interior.dev/api/mcp`, https://github.com/ddoemonn/interior) — zero-jump "half-second after a click" React micro-interactions
+- `react-rewards` (`npm i react-rewards`, https://github.com/thedevelobear/react-rewards) — confetti, emoji & balloon completion bursts
+- `SpinKit` (`npm i spinkit`, https://github.com/tobiasahlin/SpinKit) — pure CSS loaders
+- `lucide-animated` (https://github.com/pqoqubbw/icons) — motion-animated Lucide icons
+- `Meteocons` (`npm i @bybas/weather-icons`, https://github.com/basmilius/meteocons) — animated SVG/Lottie weather icons
+- `Micron` (`npm i webkul-micron`, https://github.com/webkul/micron) — pure CSS attribute micro-interactions (jelly / shake / pop)
+- `Magic UI` (https://github.com/magicuidesign/magicui) — Border Beam & design-engineer motion components
+- `SmoothUI` (https://github.com/educlopez/smoothui) — spring-animated React + Tailwind + Motion UI kit
+- `tailwindcss-motion` (`npm i -D tailwindcss-motion`, https://github.com/romboHQ/tailwindcss-motion) — declarative Tailwind animation plugin
+
+#### C. Zero-Bug Complex UI (Never Let AI Hand-Roll)
+- `TanStack Table` (`npm i @tanstack/react-table`, https://github.com/TanStack/table) — headless sortable / filterable / paginated tables
+- `dnd kit` (`npm i @dnd-kit/core @dnd-kit/sortable`, https://github.com/clauderic/dnd-kit) — accessible drag-and-drop & Kanban
+- `React Dropzone` (`npm i react-dropzone`, https://github.com/react-dropzone/react-dropzone) — drag-and-drop file upload with MIME/size validation
+- `React DayPicker` (`npm i react-day-picker`, https://github.com/gpbl/react-day-picker) — single / range / multi-date calendar
+- `Input OTP` (`npm i input-otp`, https://github.com/guilhermerodz/input-otp) — accessible 6-digit OTP input with paste & auto-advance
+
+### 3. Official Design System References
+- Apple HIG Layout: https://developer.apple.com/design/human-interface-guidelines/layout
+- Google Material Design 3 Canonical Layouts: https://m3.material.io/foundations/layout/canonical-examples/overview
+- Microsoft Fluent 2 Layout (4px ramp): https://fluent2.microsoft.design/layout
+- IBM Carbon Spacing: https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview
+- Atlassian Design Spacing (8px base): https://atlassian.design/foundations/spacing
+- Ant Design Layout (24-grid): https://ant.design/docs/spec/layout
