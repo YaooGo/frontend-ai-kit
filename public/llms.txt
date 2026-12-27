@@ -62,7 +62,7 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - **Apple HIG Hierarchy & Safe Areas**: Group related controls with whitespace instead of heavy borders; respect `env(safe-area-inset-*)` on sticky bars.
 - **Color Discipline**: Avoid generic purple-blue AI slop or heavy corporate `#0071e3` blue smeared everywhere. Obey WCAG AA (`>= 4.5:1`) text contrast.
 
-### 2. Curated Open-Source Component Stack (29 Repos — Use Instead of Hand-Rolling)
+### 2. Curated Open-Source Component Stack (30 Repos — Use Instead of Hand-Rolling)
 
 #### A. Better Interaction UX
 - `cmdk` (`npm i cmdk`, https://github.com/dip/cmdk) — ⌘K global command palette
@@ -101,7 +101,23 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - `react-idle-timer` (`npm i react-idle-timer`, https://github.com/SupremeTechnopriest/react-idle-timer) — inactivity timeout warning & auto-logout
 - `Boring Avatars` (`npm i boring-avatars`, https://github.com/boringdesigners/boring-avatars) — deterministic geometric SVG default avatars synced with palette
 
-### 3. Official Design System References
+#### E. AI Agent UI Components (1 Repo)
+- `affectUI` (`npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`, https://github.com/flohoeller/affectui, https://www.affectui.com) — single-file React 19 UI components for AI agents (Tool Call Card, Decision Inbox, Agent Tree, Trace Waterfall); zero external CSS setup, install via shadcn CLI or MCP.
+
+### 3. Curated AI Frontend Design Skills (9 Repos — Anti-AI-Slop Methodologies)
+> **Anti-Conflict Rule**: Do NOT enable all 9 design skills globally at once (competing layout/style directives degrade output). Pick **1 primary aesthetic skill** for the project type + pair with `emilkowalski/skills` (motion polish) + `pbakaus/impeccable` (pre-ship audit).
+
+- `anthropics/skills` (https://github.com/anthropics/skills) — Official Agent Skills repository & reference standard
+- `nextlevelbuilder/ui-ux-pro-max-skill` (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — Cross-platform UX rules & design intelligence
+- `Leonxlnx/taste-skill` (https://github.com/Leonxlnx/taste-skill) — Landing page art direction, reference anchoring & browser visual check
+- `pbakaus/impeccable` (https://github.com/pbakaus/impeccable) — Design vocabulary (`polish`, `bolder`, `critique`, `audit`) to catch AI slop before shipping
+- `Nutlope/hallmark` (https://github.com/Nutlope/hallmark) — Brand page anti-AI-slop skill for Claude Code, Cursor & Codex
+- `emilkowalski/skills` (https://github.com/emilkowalski/skills) — Motion & interaction polish by the creator of Sonner / Vaul
+- `LeoStehlik/no-slop-ui` (https://github.com/LeoStehlik/no-slop-ui) — Dashboards & admin tables (fixes buried actions & hard-to-scan tables)
+- `prathameshagrawal/design-anti-slop` (https://github.com/prathameshagrawal/design-anti-slop) — Layout structure, grid rhythm & anti-template discipline
+- `agshinrajabov/no-slop-design` (https://github.com/agshinrajabov/no-slop-design) — Moodboard-first research & token generation before coding
+
+### 4. Official Design System References
 - Apple HIG Layout: https://developer.apple.com/design/human-interface-guidelines/layout
 - Google Material Design 3 Canonical Layouts: https://m3.material.io/foundations/layout/canonical-examples/overview
 - Microsoft Fluent 2 Layout (4px ramp): https://fluent2.microsoft.design/layout

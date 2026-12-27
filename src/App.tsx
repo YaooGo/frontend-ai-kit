@@ -10,6 +10,7 @@ import { UxComfortSection } from './components/showcase/UxComfortSection';
 import { VisualMotionSection } from './components/showcase/VisualMotionSection';
 import { AntiBugSection } from './components/showcase/AntiBugSection';
 import { ResilienceSection } from './components/showcase/ResilienceSection';
+import { AiSkillsSection } from './components/showcase/AiSkillsSection';
 import { RepoDirectory } from './components/RepoDirectory';
 import { ConcentricLab } from './components/ConcentricLab';
 import { PaletteGallery } from './components/PaletteGallery';
@@ -33,7 +34,8 @@ const CHAPTERS = [
   { id: 'palettes', label: '03 磨砂色卡' },
   { id: 'visual-motion', label: '04 动效微交互' },
   { id: 'resilience', label: '05 生产兜底' },
-  { id: 'design-systems', label: '06 规格与 AI' },
+  { id: 'ai-skills', label: '06 AI Skills' },
+  { id: 'design-systems', label: '07 规格与 AI' },
 ];
 
 export default function App() {
@@ -279,7 +281,7 @@ export default function App() {
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#168356]" />
-              <span>29 个实景开源组件 · 6 大厂规范 · 14 套磨砂色卡</span>
+              <span>30 个实景开源组件 · 9 个 AI 设计 Skills · 6 大厂规范 · 14 套磨砂色卡</span>
             </div>
 
             <h1
@@ -395,7 +397,7 @@ export default function App() {
           >
             <div>
               <div className="text-[14.5px] font-bold">
-                {showFullIndex ? '收起' : '展开'} 29 个开源库全量索引表（含 Stars 排序与分类筛选）
+                {showFullIndex ? '收起' : '展开'} 30 个开源库全量索引表（含 Stars 排序与分类筛选）
               </div>
               <div className="text-[12px] text-[#86868b]">
                 快速对比全部 GitHub 仓库、Stars 与一键安装命令
@@ -429,7 +431,10 @@ export default function App() {
       {/* CHAPTER 05: Production Resilience & Polish (10 gap-filling libraries) */}
       <ResilienceSection darkMode={darkMode} activePalette={activePalette} />
 
-      {/* CHAPTER 06: Precision Specs, 6 Design Systems & AI Workbench */}
+      {/* CHAPTER 06: AI Agent UI (affectUI) & 9 Frontend Design Skills */}
+      <AiSkillsSection darkMode={darkMode} />
+
+      {/* CHAPTER 07: Precision Specs, 6 Design Systems & AI Workbench */}
       <ConcentricLab
         activePalette={activePalette}
         promptText={promptText}

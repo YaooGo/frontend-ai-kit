@@ -1,6 +1,6 @@
 # AI 前端开发与审美沉淀规范（Direct Apply Spec）
 
-> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、13 套实测精选配色方案以及 10 个现代无样式开源组件库选型。
+> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、14 套实测精选配色方案、30 个现代开源组件库选型与 9 个反模板味 AI 前端设计 Skills。
 
 ---
 
@@ -108,6 +108,28 @@
 | 撤销 / 重做 | **Zundo** | `npm i zundo zustand` | <700B 的 Zustand Undo/Redo 时间旅行中间件 |
 | 无操作超时退出 | **react-idle-timer** | `npm i react-idle-timer` | 敏感后台无操作倒计时提醒与自动安全登出 |
 | 默认头像生成 | **Boring Avatars** | `npm i boring-avatars` | 根据用户名与配色自动生成极简几何 SVG 头像 |
+
+### AI Agent 专属交互组件（1 项）
+
+| 场景 | 首选库 | 接入方式 | 说明 |
+| :--- | :--- | :--- | :--- |
+| AI Agent 交互组件 + MCP | **affectUI** | `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json` | 专为 Agent 打造的 React 19 单文件组件（Tool Call Card / Decision Inbox / Agent Tree / Trace Waterfall），零外部样式配置，支持 shadcn 与 MCP |
+
+### AI 前端设计 Skills（9 个 · 防「AI Slop」方法论）
+
+> **防冲突建议**：不要把 9 个全部全局启用（容易导致排版/色彩规则打架）。推荐 **「互补 3 件套」**：按项目选 **1 个主风格基调**（落地页选 `taste-skill` 或 `hallmark`，中后台选 `no-slop-ui`，多端综合选 `ui-ux-pro-max-skill`）+ 常驻 **`emilkowalski/skills`**（动效手感）+ 常驻 **`pbakaus/impeccable`**（上线前 `critique / audit / polish` 自查）。
+
+| 定位 | 仓库 | Stars | 擅长场景 |
+| :--- | :--- | --: | :--- |
+| 官方标准 | [anthropics/skills](https://github.com/anthropics/skills) | 212.7k | 官方 Agent Skills 规范与参考范式 |
+| UX 规则 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 173.6k | 多端/多行业 UI/UX 设计智能知识库 |
+| 落地页审美 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 134.1k | 艺术指导 + 参考图锚定 + 浏览器视觉自检 |
+| 自查评审 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 131.5k | `polish / bolder / critique / audit` 拦截低质模板味 |
+| 品牌官网 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 73.0k | 品牌叙事与高辨识度官网设计 |
+| 动效打磨 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 68.6k | Sonner 作者沉淀的物理动效与微交互手感 |
+| 中后台 / 仪表盘 | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 消除中后台「深埋操作」与「难扫描表格」 |
+| 布局结构 | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白比例与视觉结构 |
+| 情绪板先行 | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 写代码前先调研输出 Moodboard 与 Design Tokens |
 
 ---
 

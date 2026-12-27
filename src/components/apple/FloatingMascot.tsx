@@ -61,6 +61,24 @@ const INVENTORY_GROUPS = [
     ],
   },
   {
+    id: 'ai-skills',
+    title: 'AI Agent UI & 设计 Skills',
+    count: '1+9',
+    target: '#ai-skills',
+    items: [
+      'affectUI (MCP)',
+      'anthropics/skills',
+      'ui-ux-pro-max',
+      'taste-skill',
+      'impeccable',
+      'hallmark',
+      'emilkowalski/skills',
+      'no-slop-ui',
+      'design-anti-slop',
+      'no-slop-design',
+    ],
+  },
+  {
     id: 'platforms',
     title: '大厂设计规范平台',
     count: '6',
@@ -171,22 +189,22 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                   嗨！这是你目前整理的清单
                 </div>
                 <div className={`text-[11px] ${isDarkZone ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-                  29 个开源组件 · 6 大厂平台 · 14 套磨砂色卡（点分类直达）
+                  30 开源组件 · 9 AI Skills · 6 大厂平台 · 14 色卡
                 </div>
               </div>
               <span
                 className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-bold ${
                   isDarkZone
-                    ? 'bg-sky-400/15 text-sky-300'
+                    ? 'bg-emerald-500/15 text-emerald-400'
                     : 'bg-[#168356]/10 text-[#168356]'
                 }`}
               >
-                49 项
+                59 项
               </span>
             </div>
 
-            {/* 4 Clean Scannable Groups */}
-            <div className="flex flex-col gap-2">
+            {/* Clean Scannable Groups */}
+            <div className="flex max-h-[62vh] flex-col gap-2 overflow-y-auto pr-0.5">
               {INVENTORY_GROUPS.map((g) => (
                 <button
                   key={g.id}
@@ -271,7 +289,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                 : 'bg-[#1d1d1f] text-white ring-white'
             }`}
           >
-            49
+            59
           </motion.span>
         )}
 

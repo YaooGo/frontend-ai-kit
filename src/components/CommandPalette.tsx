@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Command } from 'cmdk';
-import { Search, Copy, ExternalLink, Palette, Layers, Sparkles } from 'lucide-react';
+import { Search, Copy, ExternalLink, Palette, Layers, Sparkles, Bot } from 'lucide-react';
 import { toast } from 'sonner';
-import { ALL_REPOS, DESIGN_SYSTEMS, PALETTES } from '../data/kitData';
+import { AI_DESIGN_SKILLS, ALL_REPOS, DESIGN_SYSTEMS, PALETTES } from '../data/kitData';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -43,7 +43,7 @@ export function CommandPalette({ open, onOpenChange, onSelectPalette }: CommandP
             <Search className="h-4 w-4 text-[#7c8698]" />
             <Command.Input
               autoFocus
-              placeholder="搜索 29 个开源组件、6 大设计系统、14 套配色…"
+              placeholder="搜索 30 个开源组件、9 个 AI 设计 Skills、6 大设计系统、14 套配色…"
               className="w-full bg-transparent text-[13.5px] text-[#171c28] outline-none placeholder:text-[#8c95a6]"
             />
             <kbd className="rounded-md bg-[#f3f5f9] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#7c8698]">
@@ -73,6 +73,32 @@ export function CommandPalette({ open, onOpenChange, onSelectPalette }: CommandP
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#f3f5f9] px-2 py-0.5 font-mono text-[10.5px] text-[#4b5568]">
                     <Copy className="h-3 w-3" /> 复制命令
                   </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+
+            <Command.Group heading="AI 前端设计 Skills（9 个 · 回车打开 GitHub）">
+              {AI_DESIGN_SKILLS.map((skill) => (
+                <Command.Item
+                  key={skill.id}
+                  value={`${skill.name} ${skill.repoName} ${skill.focus} ${skill.roleTag} ${skill.bestFor}`}
+                  onSelect={() => {
+                    window.open(skill.repo, '_blank', 'noopener');
+                    onOpenChange(false);
+                  }}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <Bot className="h-3.5 w-3.5 shrink-0 text-[#5e677a]" />
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold">
+                        {skill.name} · <span className="text-[#7c8698]">{skill.focus}</span>
+                      </div>
+                      <div className="truncate font-mono text-[10.5px] text-[#7c8698]">
+                        {skill.repoName} · ★ {skill.starsLabel}
+                      </div>
+                    </div>
+                  </div>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#7c8698]" />
                 </Command.Item>
               ))}
             </Command.Group>
