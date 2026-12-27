@@ -60,7 +60,7 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
           <div className="mb-2 text-[12px] font-semibold tracking-[0.08em] text-[#86868b] uppercase">
-            CHAPTER 05 · PRECISION SPECS &amp; AI WORKBENCH
+            CHAPTER 06 · PRECISION SPECS &amp; AI WORKBENCH
           </div>
           <h2
             className={`m-0 text-[34px] leading-[1.08] font-bold tracking-[-0.038em] sm:text-[52px] ${

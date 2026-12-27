@@ -94,6 +94,21 @@
 | 丝滑动效 UI 套件 | **SmoothUI** | `smoothui.dev`（复制即用） | React + Tailwind + Motion 动效按钮/卡片/弹窗 |
 | Tailwind 声明式动画 | **tailwindcss-motion** | `npm i -D tailwindcss-motion` | 无需手写 `@keyframes`，直接用 class 组合动画 |
 
+### 生产级韧性与体验兜底（查漏补缺 · 10 项工程保障）
+
+| 场景 | 首选库 | 安装命令 | 说明 |
+| :--- | :--- | :--- | :--- |
+| 图片加载占位 | **ThumbHash** | `npm i thumbhash` | ~25B 模糊占位图，彻底消除图片白块闪烁 |
+| 极轻量保存提示 | **react-hot-toast** | `npm i react-hot-toast` | <5KB 极简保存/Promise 状态提示 |
+| 断网重试与缓存 | **TanStack Query** | `npm i @tanstack/react-query` | 断网自动退避重试、后台静默刷新与乐观更新 |
+| 大文件断点续传 | **Uppy** | `npm i @uppy/core @uppy/tus` | Tus 协议分片上传与断网续传 |
+| 组件报错兜底 | **react-error-boundary** | `npm i react-error-boundary` | 局部异常隔离与一键恢复，杜绝整页白屏 |
+| 纯前端模糊搜索 | **Fuse.js** | `npm i fuse.js` | 零依赖拼写容错搜索（Apache-2.0） |
+| 表单与接口校验 | **Zod** | `npm i zod` | TypeScript 优先 Schema 校验与类型推导 |
+| 撤销 / 重做 | **Zundo** | `npm i zundo zustand` | <700B 的 Zustand Undo/Redo 时间旅行中间件 |
+| 无操作超时退出 | **react-idle-timer** | `npm i react-idle-timer` | 敏感后台无操作倒计时提醒与自动安全登出 |
+| 默认头像生成 | **Boring Avatars** | `npm i boring-avatars` | 根据用户名与配色自动生成极简几何 SVG 头像 |
+
 ---
 
 ## 4. AI 交付前自检清单
