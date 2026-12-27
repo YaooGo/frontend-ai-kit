@@ -62,7 +62,7 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - **Apple HIG Hierarchy & Safe Areas**: Group related controls with whitespace instead of heavy borders; respect `env(safe-area-inset-*)` on sticky bars.
 - **Color Discipline**: Avoid generic purple-blue AI slop or heavy corporate `#0071e3` blue smeared everywhere. Obey WCAG AA (`>= 4.5:1`) text contrast.
 
-### 2. Curated Open-Source Component Stack (19 MIT Repos — Use Instead of Hand-Rolling)
+### 2. Curated Open-Source Component Stack (29 Repos — Use Instead of Hand-Rolling)
 
 #### A. Better Interaction UX
 - `cmdk` (`npm i cmdk`, https://github.com/dip/cmdk) — ⌘K global command palette
@@ -88,6 +88,18 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - `React Dropzone` (`npm i react-dropzone`, https://github.com/react-dropzone/react-dropzone) — drag-and-drop file upload with MIME/size validation
 - `React DayPicker` (`npm i react-day-picker`, https://github.com/gpbl/react-day-picker) — single / range / multi-date calendar
 - `Input OTP` (`npm i input-otp`, https://github.com/guilhermerodz/input-otp) — accessible 6-digit OTP input with paste & auto-advance
+
+#### D. Production Resilience & Polish (查漏补缺 · 10 项工程兜底)
+- `ThumbHash` (`npm i thumbhash`, https://github.com/evanw/thumbhash) — ~25-byte blurred image placeholder (zero CLS flash)
+- `react-hot-toast` (`npm i react-hot-toast`, https://github.com/timolins/react-hot-toast) — ultra-light (<5KB) save/promise notifications
+- `TanStack Query` (`npm i @tanstack/react-query`, https://github.com/TanStack/query) — server-state cache, offline retry & background refetch
+- `Uppy` (`npm i @uppy/core @uppy/tus`, https://github.com/transloadit/uppy) — Tus protocol chunked & resumable large file uploads
+- `react-error-boundary` (`npm i react-error-boundary`, https://github.com/bvaughn/react-error-boundary) — localized crash fallback & recovery (no blank screen)
+- `Fuse.js` (`npm i fuse.js`, https://github.com/krisk/Fuse) — zero-dependency typo-tolerant client fuzzy search
+- `Zod` (`npm i zod`, https://github.com/colinhacks/zod) — TypeScript-first schema & form validation
+- `Zundo` (`npm i zundo zustand`, https://github.com/charkour/zundo) — <700B Undo / Redo time-travel middleware for Zustand
+- `react-idle-timer` (`npm i react-idle-timer`, https://github.com/SupremeTechnopriest/react-idle-timer) — inactivity timeout warning & auto-logout
+- `Boring Avatars` (`npm i boring-avatars`, https://github.com/boringdesigners/boring-avatars) — deterministic geometric SVG default avatars synced with palette
 
 ### 3. Official Design System References
 - Apple HIG Layout: https://developer.apple.com/design/human-interface-guidelines/layout

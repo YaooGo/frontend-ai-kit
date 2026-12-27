@@ -89,6 +89,25 @@ npm run dev
 
 ---
 
+## 二·续、生产级韧性与体验兜底（10 个 · 查漏补缺）
+
+覆盖图片占位、保存提示、断网重试、断点续传、防白屏、模糊搜、表单校验、撤销重做、超时退出与默认头像：
+
+| # | 场景 | 项目名称 | GitHub 仓库 | 官网 / 文档 | Stars | 安装命令 |
+| :-: | :--- | :--- | :--- | :--- | --: | :--- |
+| 1 | 图片加载占位 | **ThumbHash** | [evanw/thumbhash](https://github.com/evanw/thumbhash) | [evanw.github.io/thumbhash](https://evanw.github.io/thumbhash/) | 4.3k | `npm i thumbhash` |
+| 2 | 轻量保存提示 | **react-hot-toast** | [timolins/react-hot-toast](https://github.com/timolins/react-hot-toast) | [react-hot-toast.com](https://react-hot-toast.com) | 11.0k | `npm i react-hot-toast` |
+| 3 | 断网重试缓存 | **TanStack Query** | [TanStack/query](https://github.com/TanStack/query) | [tanstack.com/query](https://tanstack.com/query) | 50.9k | `npm i @tanstack/react-query` |
+| 4 | 大文件断点续传 | **Uppy** | [transloadit/uppy](https://github.com/transloadit/uppy) | [uppy.io](https://uppy.io) | 31.1k | `npm i @uppy/core @uppy/tus` |
+| 5 | 组件报错兜底 | **react-error-boundary** | [bvaughn/react-error-boundary](https://github.com/bvaughn/react-error-boundary) | [Demo](https://react-error-boundary-lib.vercel.app) | 8.0k | `npm i react-error-boundary` |
+| 6 | 纯前端模糊搜索 | **Fuse.js** | [krisk/Fuse](https://github.com/krisk/Fuse) | [fusejs.io](https://fusejs.io/) | 20.6k | `npm i fuse.js` |
+| 7 | 表单数据校验 | **Zod** | [colinhacks/zod](https://github.com/colinhacks/zod) | [zod.dev](https://zod.dev) | 44.7k | `npm i zod` |
+| 8 | 撤销 / 重做 | **Zundo** | [charkour/zundo](https://github.com/charkour/zundo) | — | 0.9k | `npm i zundo zustand` |
+| 9 | 超时安全退出 | **react-idle-timer** | [SupremeTechnopriest/react-idle-timer](https://github.com/SupremeTechnopriest/react-idle-timer) | [idletimer.dev](https://idletimer.dev) | 1.2k | `npm i react-idle-timer` |
+| 10 | 默认几何头像 | **Boring Avatars** | [boringdesigners/boring-avatars](https://github.com/boringdesigners/boring-avatars) | [boringavatars.com](https://boringavatars.com) | 6.5k | `npm i boring-avatars` |
+
+---
+
 ## 三、6 大设计系统：布局、间距与同心圆角规范
 
 详见 [DESIGN_SYSTEMS.md](./DESIGN_SYSTEMS.md)：

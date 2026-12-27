@@ -15,7 +15,7 @@ import { ALL_REPOS, type RepoItem } from '../data/kitData';
 const columnHelper = createColumnHelper<RepoItem>();
 
 export function RepoDirectory() {
-  const [groupFilter, setGroupFilter] = useState<'all' | 'ux' | 'visual' | 'antibug' | 'motion' | 'live'>('all');
+  const [groupFilter, setGroupFilter] = useState<'all' | 'ux' | 'visual' | 'antibug' | 'motion' | 'resilience' | 'live'>('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [globalFilter, setGlobalFilter] = useState('');
   const [sorting, setSorting] = useState<SortingState>([{ id: 'stars', desc: true }]);
@@ -25,6 +25,7 @@ export function RepoDirectory() {
       if (groupFilter === 'ux') return item.pillar === 'ux';
       if (groupFilter === 'visual') return item.pillar === 'visual';
       if (groupFilter === 'antibug') return item.pillar === 'antibug';
+      if (groupFilter === 'resilience') return item.group === 'resilience';
       if (groupFilter === 'motion') return item.group === 'motion' || item.group === 'both';
       if (groupFilter === 'live') return Boolean(item.usedLive);
       return true;
@@ -146,7 +147,7 @@ export function RepoDirectory() {
             02 · CURATED OPEN-SOURCE STACK (TANSTACK TABLE POWERED)
           </div>
           <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#171c28]">
-            19 个开源组件与微交互库（全部 MIT）
+            29 个开源组件与工程兜底库
           </h2>
           <p className="mt-0.5 text-[13px] text-[#4b5568]">
             支持卡片网格与 <strong>TanStack Table</strong> 排序表格双视图，标注「本站已用」的库均已在本页面真实运行。
@@ -166,11 +167,12 @@ export function RepoDirectory() {
 
           <div className="inline-flex flex-wrap gap-1 rounded-[12px] bg-[#eaedf4] p-1">
             {[
-              ['all', '全部 19'],
+              ['all', '全部 29'],
               ['ux', '交互体验 (3)'],
               ['visual', '视觉质感 (2)'],
               ['antibug', '防 AI 写 Bug (5)'],
               ['motion', '微交互动效 (10)'],
+              ['resilience', '生产兜底 (10)'],
               ['live', '本站已用'],
             ].map(([k, label]) => (
               <button

@@ -2,8 +2,8 @@ export interface RepoItem {
   id: string;
   name: string;
   role: string;
-  group: 'motion' | 'base' | 'both';
-  pillar?: 'ux' | 'visual' | 'antibug';
+  group: 'motion' | 'base' | 'both' | 'resilience';
+  pillar?: 'ux' | 'visual' | 'antibug' | 'resilience';
   category: string;
   stars: number;
   starsLabel: string;
@@ -345,6 +345,167 @@ export const ALL_REPOS: RepoItem[] = [
     cmd: 'npm i @floating-ui/react',
     tags: ['多框架', '交互体验', '防遮挡翻转'],
     desc: '解决下拉菜单、气泡提示和悬浮面板超出屏幕或遮挡内容的问题，按可用空间自动翻转定位。',
+    usedLive: true,
+  },
+
+  // Production Resilience & Polish (10 gap-filling libraries)
+  {
+    id: 'thumbhash',
+    name: 'ThumbHash',
+    role: '极简图片模糊占位',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '加载与占位',
+    stars: 4260,
+    starsLabel: '4.3k',
+    repo: 'https://github.com/evanw/thumbhash',
+    docs: 'https://evanw.github.io/thumbhash/',
+    cmd: 'npm i thumbhash',
+    tags: ['图片加载', '25B 占位', '零闪烁 CLS'],
+    desc: '由 esbuild 作者打造，把图片压缩成 ~25 字节哈希并在解码瞬间渲染柔和模糊占位，彻底消除白块闪烁。',
+    usedLive: true,
+  },
+  {
+    id: 'react-hot-toast',
+    name: 'react-hot-toast',
+    role: '极轻量保存提示',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '保存与反馈',
+    stars: 11009,
+    starsLabel: '11.0k',
+    repo: 'https://github.com/timolins/react-hot-toast',
+    docs: 'https://react-hot-toast.com',
+    cmd: 'npm i react-hot-toast',
+    tags: ['React', 'Promise 提示', '<5KB'],
+    desc: '极轻量保存状态提示库，自动处理保存中 / 成功 / 失败切换，开箱即用。',
+    usedLive: true,
+  },
+  {
+    id: 'tanstack-query',
+    name: 'TanStack Query',
+    role: '断网重试与缓存管理',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '网络韧性',
+    stars: 50886,
+    starsLabel: '50.9k',
+    repo: 'https://github.com/TanStack/query',
+    docs: 'https://tanstack.com/query',
+    cmd: 'npm i @tanstack/react-query',
+    tags: ['多框架', '断网自动重试', '缓存刷新'],
+    desc: '前端异步状态标准库：自动处理断网重连、指数退避重试、缓存失效刷新与乐观更新。',
+    usedLive: true,
+  },
+  {
+    id: 'uppy',
+    name: 'Uppy',
+    role: '大文件断点续传上传器',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '上传韧性',
+    stars: 31135,
+    starsLabel: '31.1k',
+    repo: 'https://github.com/transloadit/uppy',
+    docs: 'https://uppy.io',
+    cmd: 'npm i @uppy/core @uppy/tus',
+    tags: ['Tus 断点续传', '大文件分片', '多源导入'],
+    desc: '生产级大文件上传引擎，原生支持 Tus 协议分片上传与断网断点续传，完美补齐 Dropzone。',
+    usedLive: true,
+  },
+  {
+    id: 'react-error-boundary',
+    name: 'react-error-boundary',
+    role: '组件报错局部兜底',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '容错兜底',
+    stars: 7999,
+    starsLabel: '8.0k',
+    repo: 'https://github.com/bvaughn/react-error-boundary',
+    docs: 'https://react-error-boundary-lib.vercel.app',
+    cmd: 'npm i react-error-boundary',
+    tags: ['React', '防白屏', '一键重置'],
+    desc: '把子组件运行时异常隔离在局部卡片内并展示优雅恢复界面，避免单点报错导致整个页面白屏。',
+    usedLive: true,
+  },
+  {
+    id: 'fuse-js',
+    name: 'Fuse.js',
+    role: '纯前端容错模糊搜索',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '搜索增强',
+    stars: 20568,
+    starsLabel: '20.6k',
+    repo: 'https://github.com/krisk/Fuse',
+    docs: 'https://fusejs.io/',
+    cmd: 'npm i fuse.js',
+    tags: ['零依赖', '拼写容错', 'Apache-2.0'],
+    desc: '轻量纯 JS 模糊搜索引擎，支持拼写容错、多字段加权与高亮定位，无需后端即可秒搜。',
+    usedLive: true,
+  },
+  {
+    id: 'zod',
+    name: 'Zod',
+    role: 'TS 优先表单与数据校验',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '校验安全',
+    stars: 44717,
+    starsLabel: '44.7k',
+    repo: 'https://github.com/colinhacks/zod',
+    docs: 'https://zod.dev',
+    cmd: 'npm i zod',
+    tags: ['TypeScript', '表单校验', '类型推导'],
+    desc: '声明一次 Schema 同时获得运行时表单/接口校验与 TypeScript 静态类型推导，告别手写正则校验。',
+    usedLive: true,
+  },
+  {
+    id: 'zundo',
+    name: 'Zundo',
+    role: '撤销 / 重做时间旅行',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '状态回退',
+    stars: 909,
+    starsLabel: '0.9k',
+    repo: 'https://github.com/charkour/zundo',
+    cmd: 'npm i zundo zustand',
+    tags: ['Zustand', '<700B', 'Undo / Redo'],
+    desc: '不足 700 字节的 Zustand 撤销/重做中间件，几行代码让表单、画布与编辑器拥有专业历史回退。',
+    usedLive: true,
+  },
+  {
+    id: 'react-idle-timer',
+    name: 'react-idle-timer',
+    role: '无操作超时锁屏 / 退出',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '安全会话',
+    stars: 1213,
+    starsLabel: '1.2k',
+    repo: 'https://github.com/SupremeTechnopriest/react-idle-timer',
+    docs: 'https://idletimer.dev',
+    cmd: 'npm i react-idle-timer',
+    tags: ['React', '跨标签页同步', '安全超时'],
+    desc: '精准检测用户无操作时长，支持多标签页状态同步、到期前续期倒计时与自动安全登出。',
+    usedLive: true,
+  },
+  {
+    id: 'boring-avatars',
+    name: 'Boring Avatars',
+    role: '几何 SVG 默认头像生成',
+    group: 'resilience',
+    pillar: 'resilience',
+    category: '默认占位',
+    stars: 6538,
+    starsLabel: '6.5k',
+    repo: 'https://github.com/boringdesigners/boring-avatars',
+    docs: 'https://boringavatars.com',
+    cmd: 'npm i boring-avatars',
+    tags: ['React', 'SVG', '联动主题色'],
+    desc: '根据任意用户名与自定义配色数组确定性生成极简 SVG 几何头像，彻底摆脱千篇一律的灰头占位。',
     usedLive: true,
   },
 ];
@@ -748,9 +909,10 @@ export function buildPromptText(p: PaletteItem, stackOrder: string[]): string {
 3. 优先选用的组件栈顺序（来自 dnd-kit 拖拽排序）
    - ${stackOrder.join(' → ')}
 
-4. 完整开源选型清单（19 个 MIT 库）
-   - 基础组件：sonner | cmdk | input-otp | @number-flow/react | embla-carousel-react | @dnd-kit/core | react-day-picker | react-dropzone | @tanstack/react-table | @floating-ui/react
-   - 微交互动效：interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion`;
+4. 完整开源选型清单（29 个精选库）
+   - 基础组件 (10)：sonner | cmdk | input-otp | @number-flow/react | embla-carousel-react | @dnd-kit/core | react-day-picker | react-dropzone | @tanstack/react-table | @floating-ui/react
+   - 微交互动效 (9)：interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
+   - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars`;
 }
 
 export function buildCssText(p: PaletteItem): string {

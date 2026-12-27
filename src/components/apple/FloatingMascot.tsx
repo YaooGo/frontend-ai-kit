@@ -43,6 +43,24 @@ const INVENTORY_GROUPS = [
     ],
   },
   {
+    id: 'resilience',
+    title: '生产韧性与体验兜底',
+    count: '10',
+    target: '#resilience',
+    items: [
+      'ThumbHash',
+      'react-hot-toast',
+      'TanStack Query',
+      'Uppy',
+      'ErrorBoundary',
+      'Fuse.js',
+      'Zod',
+      'Zundo',
+      'IdleTimer',
+      'Boring Avatars',
+    ],
+  },
+  {
     id: 'platforms',
     title: '大厂设计规范平台',
     count: '6',
@@ -153,7 +171,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                   嗨！这是你目前整理的清单
                 </div>
                 <div className={`text-[11px] ${isDarkZone ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-                  19 个开源组件 · 6 大厂平台 · 14 套磨砂色卡（点分类直达）
+                  29 个开源组件 · 6 大厂平台 · 14 套磨砂色卡（点分类直达）
                 </div>
               </div>
               <span
@@ -163,7 +181,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                     : 'bg-[#168356]/10 text-[#168356]'
                 }`}
               >
-                39 项
+                49 项
               </span>
             </div>
 
@@ -253,7 +271,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                 : 'bg-[#1d1d1f] text-white ring-white'
             }`}
           >
-            39
+            49
           </motion.span>
         )}
 
