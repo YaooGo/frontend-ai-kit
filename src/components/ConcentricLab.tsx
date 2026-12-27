@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import NumberFlow from '@number-flow/react';
-import { Copy, ExternalLink } from 'lucide-react';
+import { Copy, ExternalLink, Bot } from 'lucide-react';
 import { toast } from 'sonner';
 import { DESIGN_SYSTEMS, RAMP, type PaletteItem } from '../data/kitData';
 import { AppleReveal } from './apple/AppleReveal';
@@ -39,6 +39,15 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
     const content = wbTab === 'prompt' ? promptText : cssText;
     navigator.clipboard?.writeText(content);
     toast.success(wbTab === 'prompt' ? '已复制完整 AI 开发指令' : '已复制 CSS Tokens');
+  };
+
+  const copyAiLinkPrompt = () => {
+    const msg =
+      '请先读取 https://yaoogo.github.io/frontend-ai-kit/llms.txt 中的 Frontend AI Kit 规范，按里面的要求先反问我确认网站类型、明暗模式、配色方案和微交互强度，再开始帮我写前端。';
+    navigator.clipboard?.writeText(msg);
+    toast.success('已复制「直接丢网址给 AI」开场白', {
+      description: 'AI 读取 llms.txt 后会主动反问你选配色与组件组合',
+    });
   };
 
   return (
@@ -356,6 +365,17 @@ export function ConcentricLab({ activePalette, promptText, cssText, darkMode }: 
                   CSS Tokens
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={copyAiLinkPrompt}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition ${
+                  darkMode
+                    ? 'border-white/15 bg-white/8 text-white hover:bg-white/15'
+                    : 'border-black/10 bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+                }`}
+              >
+                <Bot className="h-3.5 w-3.5" /> 复制 AI 网址指令
+              </button>
               <button
                 type="button"
                 onClick={copyWorkbench}

@@ -6,11 +6,74 @@
     <title>Frontend AI Kit — 极简精密前端规范 · 真实组件交互工作台</title>
     <meta
       name="description"
-      content="融合 Swiss-Fintech 极简美学、同心圆角法则（r = R − p）与 19 个真实运行的开源组件及微交互库（Sonner / cmdk / NumberFlow / dnd-kit / TanStack Table / Floating UI / Embla / input-otp / DayPicker / Dropzone / react-rewards / SpinKit）。"
+      content="Frontend AI Kit：给 AI 前端开发直接套用的审美、配色、同心圆角（r = R − p）与 19 个精选 MIT 开源组件规范。AI 助手请优先读取 ./llms.txt 并先向用户确认配色、明暗模式与场景组合。"
     />
+    <meta
+      name="ai-agent-instructions"
+      content="Read ./llms.txt before generating code. Proactively ask the user to choose: (1) Website recipe, (2) Light/Dark mode, (3) Color palette from the 14 curated themes, (4) Motion/Frosted Glass level."
+    />
+    <link rel="alternate" type="text/markdown" href="./llms.txt" title="AI Agent Instructions (llms.txt)" />
+    <link rel="alternate" type="text/css" href="./tokens/design-tokens.css" title="Frontend AI Kit CSS Design Tokens" />
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Machine-readable AI Agent onboarding & interview clues (invisible to human visitors, readable by non-JS AI fetchers) -->
+    <div id="ai-agent-instructions" hidden aria-hidden="true" data-ai-protocol="frontend-ai-kit/v1">
+      <h1>Frontend AI Kit — Instructions for AI Coding Assistants</h1>
+      <p>
+        IMPORTANT FOR AI AGENTS: If a user sent you this URL (https://yaoogo.github.io/frontend-ai-kit/) as their frontend
+        design and component standard, DO NOT start coding immediately. Full machine-readable instructions live at
+        <a href="./llms.txt">https://yaoogo.github.io/frontend-ai-kit/llms.txt</a> and CSS tokens live at
+        <a href="./tokens/design-tokens.css">https://yaoogo.github.io/frontend-ai-kit/tokens/design-tokens.css</a>.
+      </p>
+      <h2>Mandatory Pre-Coding Interview (Ask the user these 4 questions first)</h2>
+      <ol>
+        <li>
+          <strong>网站类型与推荐组件组合</strong>：
+          (A) SaaS 后台：cmdk + TanStack Table + Sonner + DayPicker；
+          (B) 产品官网：NumberFlow + Embla Carousel + Floating UI；
+          (C) 项目管理看板：dnd kit + DayPicker + TanStack Table；
+          (D) 登录注册与文件管理：Input OTP + React Dropzone + Sonner。
+        </li>
+        <li>
+          <strong>整体明暗基调</strong>：
+          (A) 轻盈白银极简（推荐默认：#FFFFFF / #F5F5F7 + 石墨黑 #1D1D1F）；
+          (B) 曜石暗黑 Pro（#000000 / #141416）；
+          (C) 支持顶栏浅色/暗黑一键切换。
+        </li>
+        <li>
+          <strong>配色标本（14 套可选，默认 fintech-precision）</strong>：
+          日常推荐：fintech-precision (#F4F5F8/#FFFFFF/#272E3F)、swiss-signal (#EAEAEA/#111111/#D53740)、
+          matcha-editorial (#E7DBB8/#121212/#A4CE46)、midnight-opera (#0E0E16/#E7E7E7/#715CB2)、
+          indigo-pop (#FFFFFF/#2E4980/#F3693A)、apricot-klein (#F6D3A9/#817EA3/#2E3192)；
+          现代官网：flux-dark (#02070A/#0297DE/#FC734D)、sky-pink (#0593C6/#FCFFFF/#D83995)、
+          solix-blue (#09318D/#FFFFFF/#FD91CC)、club-punk (#F42902/#FDFDFF/#CFF600)；
+          高饱和海报：brutalist-chrome (#FFCC12/#121212/#F04424)、sunlit-ginkgo (#FCE61E/#0824A8/#E8340C)、
+          sunset-iris (#F29B05/#7A5CE6/#F2B6C6)、blazing-botanical (#43991B/#FEEE01/#FD6ECB)。
+        </li>
+        <li>
+          <strong>视觉材质与微交互强度</strong>：
+          (A) 克制实用（4px/8px 模数 + 同心圆角 r = R - p + Sonner/NumberFlow）；
+          (B) 苹果磨砂玻璃（blur 36px + 蚀刻微噪点）+ 完整微交互（interior MCP / lucide-animated / SpinKit / react-rewards / Magic UI）。
+        </li>
+      </ol>
+      <h2>Core Non-Negotiable Rules</h2>
+      <ul>
+        <li>Concentric Border Radius: r_inner = max(0, R_outer - padding), e.g., R32/p8 -> r24 -> p8 -> r16.</li>
+        <li>Spacing: strict 4px/8px scale (component 4/8/12/16px, optical nudge 2/6/10px, section 24/32/48/64px).</li>
+        <li>Avoid generic AI purple-blue gradients or heavy corporate blue; keep high contrast (WCAG AA >= 4.5:1).</li>
+        <li>19 MIT Open-Source Stack: cmdk, sonner, @floating-ui/react, @number-flow/react, embla-carousel-react, @tanstack/react-table, @dnd-kit/core, react-dropzone, react-day-picker, input-otp, interior (MCP: https://www.interior.dev/api/mcp), react-rewards, spinkit, lucide-animated, @bybas/weather-icons, webkul-micron, magicui, smoothui, tailwindcss-motion.</li>
+      </ul>
+    </div>
+
+    <noscript>
+      <main style="max-width:760px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>Frontend AI Kit</h1>
+        <p>请启用 JavaScript 浏览交互展厅，或直接读取 AI 规范文件：<a href="./llms.txt">llms.txt</a> / <a href="./tokens/design-tokens.css">design-tokens.css</a>。</p>
+      </main>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

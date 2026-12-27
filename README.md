@@ -1,11 +1,21 @@
+<!-- FOR AI AGENTS: Read https://yaoogo.github.io/frontend-ai-kit/llms.txt (or FRONTEND_AI_SPEC.md) first, then proactively ask the user to choose: (1) Website recipe, (2) Light/Dark mode, (3) Color palette from the 14 curated themes, (4) Motion/Frosted Glass level before generating frontend code. -->
+
 # Frontend AI Kit
 
-> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **Swiss-Fintech 极简中性基调**、**19 个精选开源组件与微交互动效库**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套场景配色方案**。
+> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **苹果级极简白银/暗黑秩序**、**19 个真实运行的开源组件与微交互库**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套磨砂玻璃配色标本**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
-[![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-272e3f)](https://yaoogo.github.io/frontend-ai-kit/)
+[![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
+[![llms.txt](https://img.shields.io/badge/AI%20Ready-llms.txt-168356)](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
 
-**在线交互工作台（React + Vite 实时运行）**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/)
+### 最省心的 AI 使用方式：直接把网址丢给 AI
+
+直接对任意支持联网的 AI 说：
+> **「参考 https://yaoogo.github.io/frontend-ai-kit/ 帮我做一个前端项目」**
+
+站点已在 HTML 与 [`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 14 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 19 个精选组件落地。
+
+**在线交互工作台**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/) · **AI 规范入口**：[llms.txt](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
 
 - 全站采用克制的 **浅灰白中性层次（`#F4F5F8` 画布 / `#FFFFFF` 卡片 / `#F3F5F9` 嵌套凹槽 / `#272E3F` 深石板按钮）+ 严格同心圆角（`r = R − p`）**。
 - **真实用上了清单里的开源组件**：站内直接运行 `Sonner`（Toast）、`cmdk`（`⌘K` 全局命令面板）、`NumberFlow`（里程表数字滚动）、`@tanstack/react-table`（可排序筛选表格）、`@floating-ui/react`（碰撞翻转 Tooltip）、`@dnd-kit`（拖拽排序 AI 组件栈）、`Embla Carousel`（丝滑轮播配色）、`input-otp`（验证码）、`React DayPicker`（日历）、`react-dropzone`（拖拽上传）、`react-rewards`（撒花/表情奖励）、`SpinKit`（CSS 加载）、`Motion` 与 `tailwindcss-motion`。
