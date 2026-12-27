@@ -5,6 +5,7 @@
 > CSS Tokens: https://yaoogo.github.io/frontend-ai-kit/tokens/design-tokens.css
 > Frosted Glass CSS: https://yaoogo.github.io/frontend-ai-kit/tokens/liquid-glass.css
 > Full Markdown Spec: https://raw.githubusercontent.com/YaooGo/frontend-ai-kit/main/FRONTEND_AI_SPEC.md
+> Installable Agent Skill: https://raw.githubusercontent.com/YaooGo/frontend-ai-kit/main/SKILL.md
 
 ---
 
