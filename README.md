@@ -8,12 +8,20 @@
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
 [![llms.txt](https://img.shields.io/badge/AI%20Ready-llms.txt-168356)](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
 
-### 最省心的 AI 使用方式：直接把网址丢给 AI
+### 3 种给 AI 用的方式（从最省事到项目级最稳）
 
-直接对任意支持联网的 AI 说：
-> **「参考 https://yaoogo.github.io/frontend-ai-kit/ 帮我做一个前端项目」**
+1. **方式 A（最省事 · 丢网址给任意联网 AI）**
+   直接对 AI 说：
+   > **「请先读取 https://yaoogo.github.io/frontend-ai-kit/llms.txt ，按要求先反问我确认网站类型、明暗基调、配色方案和微交互强度，再帮我选组件写前端。」**
+2. **方式 B（项目级最稳 · 一键复制规范到项目）**
+   打开在线站 [yaoogo.github.io/frontend-ai-kit](https://yaoogo.github.io/frontend-ai-kit/) → 挑好配色卡与场景组合 → 在底部 **AI Workbench** 一键复制 `AI 指令` 到项目的 `CLAUDE.md` / `AGENTS.md` / `.cursorrules`，再复制 `CSS Tokens`。
+3. **方式 C（装成专属 Agent Skill · 兼容 Claude Code / Cursor / Codex / Antigravity）**
+   本仓库根目录已提供标准 [`SKILL.md`](./SKILL.md)，克隆或软链到你的 Skills 目录（如 `~/.claude/skills/frontend-ai-kit` 或项目的 `.agents/skills/frontend-ai-kit`）即可长期自动生效：
+   ```bash
+   git clone https://github.com/YaooGo/frontend-ai-kit.git ~/.claude/skills/frontend-ai-kit
+   ```
 
-站点已在 HTML 与 [`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 14 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 30 个精选开源组件落地。
+站点已在 HTML、[`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 与 [`SKILL.md`](./SKILL.md) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 14 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 30 个精选开源组件落地。
 
 **在线交互工作台**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/) · **AI 规范入口**：[llms.txt](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
 
@@ -32,6 +40,7 @@ npm run dev
 
 | 文件 | 说明 |
 | :--- | :--- |
+| [SKILL.md](./SKILL.md) | **标准 AI Agent Skill**（可直接安装到 Claude Code / Cursor / Codex / Antigravity 的 Skills 目录） |
 | [index.html](./index.html) | 零依赖单页交互工作台（克制极简风格：组件库 + 微交互动效 + 大厂布局与同心圆角演示 + 配色标本 + AI 指令生成） |
 | [FRONTEND_AI_SPEC.md](./FRONTEND_AI_SPEC.md) | **AI 前端开发总规范**（直接 `@` 引用或粘贴给 AI 套用） |
 | [DESIGN_SYSTEMS.md](./DESIGN_SYSTEMS.md) | **6 大厂布局与间距规范 + 同心圆角法则** |
