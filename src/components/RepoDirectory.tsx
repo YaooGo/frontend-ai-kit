@@ -148,7 +148,7 @@ export function RepoDirectory() {
             02 · CURATED OPEN-SOURCE STACK (TANSTACK TABLE POWERED)
           </div>
           <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#171c28]">
-            30 个开源组件与工程兜底库
+            33 个开源组件与工程兜底库
           </h2>
           <p className="mt-0.5 text-[13px] text-[#4b5568]">
             支持卡片网格与 <strong>TanStack Table</strong> 排序表格双视图，标注「本站已用」的库均已在本页面真实运行。
@@ -168,11 +168,11 @@ export function RepoDirectory() {
 
           <div className="inline-flex flex-wrap gap-1 rounded-[12px] bg-[#eaedf4] p-1">
             {[
-              ['all', '全部 30'],
+              ['all', '全部 33'],
               ['ux', '交互体验 (3)'],
-              ['visual', '视觉质感 (2)'],
+              ['visual', '视觉质感 (5)'],
               ['antibug', '防 AI 写 Bug (5)'],
-              ['motion', '微交互动效 (10)'],
+              ['motion', '微交互动效 (13)'],
               ['resilience', '生产兜底 (10)'],
               ['agent', 'Agent UI (1)'],
               ['live', '本站已用'],

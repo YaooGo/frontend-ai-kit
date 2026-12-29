@@ -43,7 +43,7 @@ export function CommandPalette({ open, onOpenChange, onSelectPalette }: CommandP
             <Search className="h-4 w-4 text-[#7c8698]" />
             <Command.Input
               autoFocus
-              placeholder="搜索 30 个开源组件、9 个 AI 设计 Skills、6 大设计系统、14 套配色…"
+              placeholder="搜索 33 个开源组件、9 个 AI 设计 Skills、6 大设计系统、14 套配色…"
               className="w-full bg-transparent text-[13.5px] text-[#171c28] outline-none placeholder:text-[#8c95a6]"
             />
             <kbd className="rounded-md bg-[#f3f5f9] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#7c8698]">

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import NumberFlow from '@number-flow/react';
 import useEmblaCarousel from 'embla-carousel-react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useReward, confetti, emoji, balloon } from 'react-rewards';
 import { toast } from 'sonner';
 import {
@@ -15,6 +15,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Wand2,
+  Loader2,
+  PanelLeftOpen,
+  PanelLeftClose,
 } from 'lucide-react';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
 import { ParallaxSlot } from '../apple/ScrollEffects';
@@ -79,6 +82,20 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
   const [smoothTab, setSmoothTab] = useState(SMOOTH_TABS[0]);
   const [micronCls, setMicronCls] = useState('');
   const [motionKey, setMotionKey] = useState(0);
+  const [panelWide, setPanelWide] = useState(false);
+  const [animateSwitch, setAnimateSwitch] = useState(true);
+  const [animateBtnState, setAnimateBtnState] = useState<'idle' | 'loading' | 'done'>('idle');
+  const [splitKey, setSplitKey] = useState(0);
+
+  const handleAnimateBtn = () => {
+    if (animateBtnState === 'loading') return;
+    setAnimateBtnState('loading');
+    window.setTimeout(() => {
+      setAnimateBtnState('done');
+      toast.success('Animate UI 状态流转完成');
+      window.setTimeout(() => setAnimateBtnState('idle'), 1500);
+    }, 650);
+  };
 
   const activeWeather = WEATHERS.find((w) => w.id === weather)!;
   const tileTheme = darkMode ? 'dark' : 'light';
@@ -654,6 +671,215 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
                 }`}
               >
                 <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </BentoTile>
+
+          {/* 9) Motion — Layout Smooth Reflow (4 cols) */}
+          <BentoTile
+            theme={tileTheme}
+            eyebrow="Motion · 37.6k"
+            title="面板改宽，邻居平滑让位。"
+            subtitle="一行 layout 属性，告别生硬跳变。"
+            repoUrl="https://github.com/motiondivision/motion"
+            docsUrl="https://motion.dev"
+            installCmd="npm i motion"
+            badge="本站引擎"
+            className="lg:col-span-4"
+          >
+            <div className="flex flex-col gap-2.5">
+              <div className={`flex h-[112px] items-stretch gap-2 rounded-[16px] p-2.5 ${wellCls}`}>
+                <motion.div
+                  layout
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className={`flex flex-col justify-between overflow-hidden rounded-[12px] p-3 ${
+                    panelWide ? 'w-[66%]' : 'w-[38%]'
+                  } ${darkMode ? 'bg-white text-[#1d1d1f]' : 'bg-[#1d1d1f] text-white'}`}
+                >
+                  <span className="font-mono text-[10px] opacity-70">PANEL</span>
+                  <span className="truncate text-[12px] font-bold">
+                    {panelWide ? '已展开 · 66% 宽度' : '紧凑态'}
+                  </span>
+                </motion.div>
+                <motion.div
+                  layout
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className={`flex flex-1 flex-col justify-between rounded-[12px] p-3 ${
+                    darkMode ? 'border border-white/10 bg-black/40' : 'border border-black/6 bg-white'
+                  }`}
+                >
+                  <span className="font-mono text-[10px] text-[#86868b]">SIBLING</span>
+                  <span className="truncate text-[11.5px] font-semibold">自动平滑让位</span>
+                </motion.div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPanelWide((v) => !v)}
+                className={`inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 text-[12px] font-semibold transition ${
+                  darkMode
+                    ? 'bg-white/10 text-white hover:bg-white/18'
+                    : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+                }`}
+              >
+                {panelWide ? (
+                  <>
+                    <PanelLeftClose className="h-3.5 w-3.5" /> 收起左侧面板
+                  </>
+                ) : (
+                  <>
+                    <PanelLeftOpen className="h-3.5 w-3.5" /> 展开左侧面板看让位
+                  </>
+                )}
+              </button>
+            </div>
+          </BentoTile>
+
+          {/* 10) Animate UI — Spring Switch & Tri-State Button (4 cols) */}
+          <BentoTile
+            theme={tileTheme}
+            eyebrow="Animate UI · 5.6k"
+            title="开关回弹与居中状态按钮。"
+            subtitle="无缝升级 shadcn/ui 原语，克制耐看。"
+            repoUrl="https://github.com/imskyleen/animate-ui"
+            docsUrl="https://animate-ui.com"
+            installCmd="npx @animate-ui/cli@latest animate all"
+            className="lg:col-span-4"
+          >
+            <div className={`flex flex-col gap-3 rounded-[16px] p-3.5 ${wellCls}`}>
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-[12.5px] font-semibold">阻尼回弹开关</div>
+                  <div className="text-[10.5px] text-[#86868b]">
+                    {animateSwitch ? '已启用物理弹簧' : '已关闭'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAnimateSwitch((v) => !v)}
+                  aria-label="切换阻尼回弹开关"
+                  className={`flex h-7 w-13 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
+                    animateSwitch
+                      ? 'justify-end bg-[#168356]'
+                      : darkMode
+                        ? 'justify-start bg-white/16'
+                        : 'justify-start bg-black/15'
+                  }`}
+                >
+                  <motion.span
+                    layout
+                    transition={{ type: 'spring', stiffness: 560, damping: 28 }}
+                    className="h-6 w-6 rounded-full bg-white shadow-sm"
+                  />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleAnimateBtn}
+                className={`relative flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-full text-[12.5px] font-semibold transition ${
+                  animateBtnState === 'done'
+                    ? 'bg-[#168356] text-white'
+                    : darkMode
+                      ? 'btn-apple-dark'
+                      : 'btn-apple-primary'
+                }`}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {animateBtnState === 'idle' && (
+                    <motion.span
+                      key="idle"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.18 }}
+                    >
+                      点击体验等待 → 完成态
+                    </motion.span>
+                  )}
+                  {animateBtnState === 'loading' && (
+                    <motion.span
+                      key="loading"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.18 }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" /> 同步状态中…
+                    </motion.span>
+                  )}
+                  {animateBtnState === 'done' && (
+                    <motion.span
+                      key="done"
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: 0.2 }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Check className="h-3.5 w-3.5 stroke-[2.6]" /> 图标居中完成
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
+            </div>
+          </BentoTile>
+
+          {/* 11) React Bits — Restrained Split Text & Subtle Grid Backdrop (4 cols) */}
+          <BentoTile
+            theme={tileTheme}
+            eyebrow="React Bits · 55.3k"
+            title="克制逐字入场，不抢戏。"
+            subtitle="220+ 动效组件，建议只取文字与极低速底图。"
+            repoUrl="https://github.com/DavidHDev/react-bits"
+            docsUrl="https://reactbits.dev"
+            installCmd="npx shadcn@latest add @react-bits/SplitText-TS-TW"
+            badge="MCP"
+            className="lg:col-span-4"
+          >
+            <div className="flex flex-col gap-2.5">
+              <div
+                className={`relative flex h-[112px] flex-col items-center justify-center overflow-hidden rounded-[16px] p-4 ${wellCls}`}
+                style={{
+                  backgroundImage: darkMode
+                    ? 'radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)'
+                    : 'radial-gradient(rgba(15,23,42,0.1) 1px, transparent 1px)',
+                  backgroundSize: '14px 14px',
+                }}
+              >
+                <div
+                  key={splitKey}
+                  className="flex flex-wrap justify-center text-[20px] font-bold tracking-[-0.03em]"
+                >
+                  {'克制，才更高级。'.split('').map((ch, idx) => (
+                    <motion.span
+                      key={`${splitKey}-${idx}`}
+                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      transition={{
+                        duration: 0.42,
+                        delay: idx * 0.045,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      {ch}
+                    </motion.span>
+                  ))}
+                </div>
+                <span className="mt-1.5 font-mono text-[10px] text-[#86868b]">
+                  SplitText · 0.045s stagger
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSplitKey((k) => k + 1)}
+                className={`inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 text-[12px] font-semibold transition ${
+                  darkMode
+                    ? 'bg-white/10 text-white hover:bg-white/18'
+                    : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+                }`}
+              >
+                重播逐字入场 ↻
               </button>
             </div>
           </BentoTile>

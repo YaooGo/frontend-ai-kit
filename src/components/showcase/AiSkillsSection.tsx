@@ -183,14 +183,14 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
             Agent 交互组件，与 9 个反模板味 Skills。
           </h2>
           <p className={`mt-3 text-[15px] ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-            收录专为 AI Agent 打造的 <strong>affectUI</strong>（总组件库补齐至 30 个），并单独沉淀 9 个高星前端设计 Skills，让编码 Agent 先有审美、再写代码。
+            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），并单独沉淀 9 个高星前端设计 Skills，让编码 Agent 先有审美、再写代码。
           </p>
         </AppleReveal>
 
         {/* Spotlight Bento Tile: affectUI Live Agent Trace & Decision Inbox */}
         <div className="mb-10">
           <BentoTile
-            eyebrow="affectUI · #30"
+            eyebrow="affectUI · Agent UI"
             title="AI Agent 交互实景：Tool Call 追踪 + 人类审批收件箱"
             subtitle="flohoeller/affectui（2.7k ★）· 专为 Agent 打造的 React 19 单文件组件，支持 shadcn CLI 与 MCP，零外部样式配置。"
             repoUrl="https://github.com/flohoeller/affectui"

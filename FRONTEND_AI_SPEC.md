@@ -1,6 +1,6 @@
 # AI 前端开发与审美沉淀规范（Direct Apply Spec）
 
-> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、14 套实测精选配色方案、30 个现代开源组件库选型与 9 个反模板味 AI 前端设计 Skills。
+> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、14 套实测精选配色方案、33 个现代开源组件库选型与 9 个反模板味 AI 前端设计 Skills。
 
 ---
 
@@ -93,6 +93,9 @@
 | 流光边框 / 高级动效组件 | **Magic UI** | `magicui.design`（shadcn 复制） | 流光边框、光晕按钮、Marquee 等动效组件 |
 | 丝滑动效 UI 套件 | **SmoothUI** | `smoothui.dev`（复制即用） | React + Tailwind + Motion 动效按钮/卡片/弹窗 |
 | Tailwind 声明式动画 | **tailwindcss-motion** | `npm i -D tailwindcss-motion` | 无需手写 `@keyframes`，直接用 class 组合动画 |
+| 弹簧与布局让位引擎 | **Motion** | `npm i motion` | 一行 `layout` 实现面板伸缩与相邻元素平滑让位，现代 React 动画基石 |
+| 克制文字入场 + MCP | **React Bits** | `npx shadcn@latest add @react-bits/SplitText-TS-TW` | 220+ 开源 React 动效组件与背景库（支持 MCP）；**须克制选用文字入场与极低速底图** |
+| shadcn 原语无缝动效 | **Animate UI** | `npx @animate-ui/cli@latest animate all` | 基于 Motion 为 Radix / Base UI / shadcn/ui 注入开关回弹与按钮等待完成态 |
 
 ### 生产级韧性与体验兜底（查漏补缺 · 10 项工程保障）
 
