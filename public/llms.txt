@@ -65,7 +65,7 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - **Adaptive Page Skeletons** (Material Design 3): Choose `List-Detail`, `Supporting Pane`, or `Feed`; for dense dashboards use Ant Design's 24-column grid with fixed responsive gutters (`8 / 16 / 24px`); respect Apple HIG safe areas (`env(safe-area-inset-*)`).
 - **Mandatory Screenshot Self-Critique**: Before declaring done, render the page in a browser, inspect desktop (`1440px`) + mobile (`390px`) screenshots, and remove any noisy color, mismatched corner radius, cramped spacing, or AI-template clutter.
 
-### 2. Curated Open-Source Component Stack (30 Repos — Use Instead of Hand-Rolling)
+### 2. Curated Open-Source Component Stack (33 Repos — Use Instead of Hand-Rolling)
 
 #### A. Better Interaction UX
 - `cmdk` (`npm i cmdk`, https://github.com/dip/cmdk) — ⌘K global command palette
@@ -73,6 +73,9 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - `Floating UI` (`npm i @floating-ui/react`, https://github.com/floating-ui/floating-ui) — collision-aware tooltip / popover positioning (`flip`, `shift`)
 
 #### B. Visual Craft & Micro-Interactions
+- `Motion` (`npm i motion`, https://github.com/motiondivision/motion) — spring physics & `layout` smooth reflow engine
+- `React Bits` (`npx shadcn@latest add @react-bits/SplitText-TS-TW`, https://github.com/DavidHDev/react-bits, MCP-ready) — 220+ animated React components & text reveals (apply with strict restraint: crisp text entrance & low-speed backdrops only, never flashy clutter)
+- `Animate UI` (`npx @animate-ui/cli@latest animate all`, https://github.com/imskyleen/animate-ui) — animated drop-in primitives for Radix UI / Base UI / shadcn/ui (spring switches, tri-state buttons, smooth tabs)
 - `NumberFlow` (`npm i @number-flow/react`, https://github.com/barvian/number-flow) — animated odometer digits (currency, %, counters)
 - `Embla Carousel` (`npm i embla-carousel-react`, https://github.com/davidjerleke/embla-carousel) — lightweight inertia carousel
 - `interior` (MCP: `claude mcp add --transport http interior https://www.interior.dev/api/mcp`, https://github.com/ddoemonn/interior) — zero-jump "half-second after a click" React micro-interactions

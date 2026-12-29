@@ -28,9 +28,12 @@ const INVENTORY_GROUPS = [
   {
     id: 'motion',
     title: '微交互与动效库',
-    count: '9',
+    count: '12',
     target: '#visual-motion',
     items: [
+      'Motion',
+      'React Bits (MCP)',
+      'Animate UI',
       'interior (MCP)',
       'react-rewards',
       'SpinKit',
@@ -189,7 +192,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                   嗨！这是你目前整理的清单
                 </div>
                 <div className={`text-[11px] ${isDarkZone ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-                  30 开源组件 · 9 AI Skills · 6 大厂平台 · 14 色卡
+                  33 开源组件 · 9 AI Skills · 6 大厂平台 · 14 色卡
                 </div>
               </div>
               <span
@@ -199,7 +202,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                     : 'bg-[#168356]/10 text-[#168356]'
                 }`}
               >
-                59 项
+                62 项
               </span>
             </div>
 
@@ -289,7 +292,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
                 : 'bg-[#1d1d1f] text-white ring-white'
             }`}
           >
-            59
+            62
           </motion.span>
         )}
 

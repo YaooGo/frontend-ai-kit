@@ -216,6 +216,55 @@ export const ALL_REPOS: RepoItem[] = [
     desc: '无需手写 CSS @keyframes，直接用语义化 Tailwind class 组合出进出场与微动效。',
     usedLive: true,
   },
+  {
+    id: 'motion',
+    name: 'Motion',
+    role: '弹簧物理与 layout 平滑让位引擎',
+    group: 'motion',
+    pillar: 'visual',
+    category: '动效引擎',
+    stars: 37607,
+    starsLabel: '37.6k',
+    repo: 'https://github.com/motiondivision/motion',
+    docs: 'https://motion.dev',
+    cmd: 'npm i motion',
+    tags: ['React / JS', 'Layout 让位', '物理弹簧'],
+    desc: '现代 Web 动画基石引擎（原 Framer Motion）：一行 layout 属性实现面板伸缩与相邻元素平滑让位，告别生硬跳变。',
+    usedLive: true,
+  },
+  {
+    id: 'react-bits',
+    name: 'React Bits',
+    role: '220+ 动效组件与克制文字入场 · 支持 MCP',
+    group: 'motion',
+    pillar: 'visual',
+    category: '动效组件',
+    stars: 55306,
+    starsLabel: '55.3k',
+    repo: 'https://github.com/DavidHDev/react-bits',
+    docs: 'https://reactbits.dev',
+    cmd: 'npx shadcn@latest add @react-bits/SplitText-TS-TW',
+    tags: ['220+ 组件', '文字入场', '支持 MCP'],
+    desc: '超大规模开源 React 动效组件与背景库，面向人与 AI Agent；建议克制选用文字入场与极低速底图，避免喧宾夺主。',
+    mcp: true,
+    usedLive: true,
+  },
+  {
+    id: 'animate-ui',
+    name: 'Animate UI',
+    role: 'shadcn/ui 原语无缝动效升级',
+    group: 'motion',
+    pillar: 'visual',
+    category: '动效组件',
+    stars: 5589,
+    starsLabel: '5.6k',
+    repo: 'https://github.com/imskyleen/animate-ui',
+    docs: 'https://animate-ui.com',
+    cmd: 'npx @animate-ui/cli@latest animate all',
+    tags: ['Radix / Base UI', '开关回弹', 'shadcn CLI'],
+    desc: '基于 Motion 为 Radix UI / Base UI / React Aria 打造的无缝动效原语：开关回弹、按钮加载完成态与丝滑 Tabs，克制耐看。',
+    usedLive: true,
+  },
 
   // Base Headless Components (9 additional, + NumberFlow = 10)
   {
@@ -1077,9 +1126,9 @@ export function buildPromptText(p: PaletteItem, stackOrder: string[]): string {
 3. 优先选用的组件栈顺序（来自 dnd-kit 拖拽排序）
    - ${stackOrder.join(' → ')}
 
-4. 完整开源选型清单（30 个精选库 + 9 个 AI 设计 Skills）
+4. 完整开源选型清单（33 个精选库 + 9 个 AI 设计 Skills）
    - 基础组件 (10)：sonner | cmdk | input-otp | @number-flow/react | embla-carousel-react | @dnd-kit/core | react-day-picker | react-dropzone | @tanstack/react-table | @floating-ui/react
-   - 微交互动效 (9)：interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
+   - 微交互动效 (12)：motion | react-bits (含 MCP，克制选用文字与低速底图) | animate-ui (shadcn 原语动效) | interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
    - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars
    - AI Agent UI (1)：affectUI (flohoeller/affectui · Tool Call Card / Decision Inbox / Trace Waterfall，单文件 + shadcn/MCP)
    - 推荐互补 AI Skills 3 件套（勿 9 个同时全局启用，防规则冲突）：主基调按场景 1 选（taste-skill / hallmark / no-slop-ui）+ emilkowalski/skills（动效手感）+ pbakaus/impeccable（交付前 critique / audit 自查）`;

@@ -5,7 +5,7 @@ description: >-
   SaaS dashboards, landing pages, and AI agent interfaces. Use whenever creating or polishing
   frontend UI to eliminate generic AI slop, enforce restrained Apple/Linear-grade visual taste
   (color silence, typography hierarchy, whitespace rhythm, concentric border radius r = R - p,
-  4px/8px spacing), run a 4-question aesthetic intake, choose from 30 curated open-source
+  4px/8px spacing), run a 4-question aesthetic intake, choose from 33 curated open-source
   components instead of hand-rolling fragile UI, and perform a mandatory screenshot self-critique
   before shipping.
 ---
@@ -82,12 +82,12 @@ Never ship any of these hallmarks of low-taste AI output:
 
 ---
 
-## Step 3: Engineering Craft That Protects Your Aesthetics (30 Curated Libraries)
+## Step 3: Engineering Craft That Protects Your Aesthetics (33 Curated Libraries)
 
 Good taste collapses the moment an interaction feels janky or breaks. Always use these proven open-source libraries instead of hand-rolling fragile UI:
 
 - **Interaction UX (3)**: `cmdk` (`⌘K` palette), `Sonner` (stacked toasts), `Floating UI` (collision-aware popovers/tooltips)
-- **Visual Craft & Micro-Interactions (11)**: `NumberFlow` (odometer digits), `Embla Carousel` (inertia slider), `interior` (post-click micro-interactions + free MCP), `react-rewards` (confetti/emoji bursts), `SpinKit` (CSS loaders), `lucide-animated` (hover-animated icons), `Meteocons` (animated weather SVG), `Micron` (CSS attribute micro-interactions), `Magic UI` (Border Beam), `SmoothUI` (spring UI), `tailwindcss-motion` (declarative Tailwind motion)
+- **Visual Craft & Micro-Interactions (14)**: `Motion` (`npm i motion`, spring physics & `layout` smooth reflow), `React Bits` (`reactbits.dev` + MCP — **use with strict restraint**: crisp text entrance / ultra-subtle low-speed backdrop only, never noisy particles over body copy), `Animate UI` (`npx @animate-ui/cli@latest animate all`, animated Radix/Base UI/shadcn drop-in primitives), `NumberFlow` (odometer digits), `Embla Carousel` (inertia slider), `interior` (post-click micro-interactions + free MCP), `react-rewards` (confetti/emoji bursts), `SpinKit` (CSS loaders), `lucide-animated` (hover-animated icons), `Meteocons` (animated weather SVG), `Micron` (CSS attribute micro-interactions), `Magic UI` (Border Beam), `SmoothUI` (spring UI), `tailwindcss-motion` (declarative Tailwind motion)
 - **Zero-Bug Complex UI (5 — NEVER Hand-Roll)**: `TanStack Table`, `dnd kit`, `react-dropzone`, `React DayPicker`, `input-otp`
 - **Production Resilience & Polish (10)**: `ThumbHash` (~25B zero-CLS blur placeholder), `react-hot-toast`, `TanStack Query` (offline retry & cache), `Uppy` (Tus resumable uploads), `react-error-boundary` (localized crash recovery), `Fuse.js` (fuzzy search), `Zod` (TS schema validation), `Zundo` (<700B Undo/Redo), `react-idle-timer` (inactivity lock), `Boring Avatars` (palette-synced SVG avatars)
 - **AI Agent UI (1)**: `affectUI` (`flohoeller/affectui` · single-file React 19 Tool Call Card / Decision Inbox / Trace Waterfall via shadcn or MCP)
