@@ -103,15 +103,15 @@ body {
     0 18px 42px -22px rgba(15, 23, 42, 0.12);
 }
 
-/* Apple Pro Night Frosted Glass Bento Tile */
+/* Apple Pro Night Frosted Glass Bento Tile (pure smoky obsidian, matches all neutral cards) */
 .pro-tile {
-  background: linear-gradient(180deg, rgba(20, 32, 58, 0.56) 0%, rgba(13, 22, 42, 0.66) 100%);
-  backdrop-filter: blur(32px) saturate(165%);
-  -webkit-backdrop-filter: blur(32px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, rgba(24, 26, 32, 0.64) 0%, rgba(15, 16, 21, 0.74) 100%);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 24px 48px -24px rgba(2, 6, 18, 0.72);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 48px -24px rgba(0, 0, 0, 0.76);
 }
 
 /* Subtle twilight & midnight starlight shimmer */

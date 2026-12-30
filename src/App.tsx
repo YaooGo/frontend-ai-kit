@@ -164,7 +164,7 @@ export default function App() {
       <header
         className={`sticky top-0 z-40 w-full border-b backdrop-blur-2xl transition-colors duration-700 ${
           darkMode
-            ? 'border-white/12 bg-[#0d1830]/55 text-white'
+            ? 'border-white/10 bg-[#0d0e13]/62 text-white'
             : 'border-white/65 bg-white/55 text-[#1d1d1f]'
         }`}
       >
@@ -427,7 +427,7 @@ export default function App() {
       <footer
         className={`w-full border-t pt-10 pb-24 text-center text-[12px] backdrop-blur-xl transition-colors duration-700 ${
           darkMode
-            ? 'border-white/12 bg-[#0a1326]/45 text-slate-300/80'
+            ? 'border-white/10 bg-[#0c0d11]/55 text-slate-300/80'
             : 'border-white/60 bg-white/40 text-[#52525b]'
         }`}
       >

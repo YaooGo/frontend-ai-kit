@@ -306,7 +306,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
               transition={{ type: 'spring', stiffness: 460, damping: 28 }}
               className={`pointer-events-none mb-2 rounded-full px-3 py-1 text-[11.5px] font-semibold whitespace-nowrap backdrop-blur-xl ${
                 isDarkZone
-                  ? 'border border-white/18 bg-[#14203b]/85 text-white shadow-lg'
+                  ? 'border border-white/16 bg-[#17181f]/88 text-white shadow-lg'
                   : 'border border-white/85 bg-white/88 text-[#1d1d1f] shadow-md'
               }`}
             >
@@ -359,7 +359,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
           <span
             className={`pointer-events-none absolute inset-[3px] rounded-full backdrop-blur-2xl transition-colors ${
               isDarkZone
-                ? 'border border-white/25 bg-[#152445]/65 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.28),0_12px_28px_-8px_rgba(0,0,0,0.65)]'
+                ? 'border border-white/22 bg-[#1a1c24]/72 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.24),0_12px_28px_-8px_rgba(0,0,0,0.7)]'
                 : 'border border-white/90 bg-white/72 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98),0_12px_28px_-10px_rgba(15,23,42,0.22)]'
             }`}
           />
@@ -371,7 +371,7 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
               animate={{ opacity: 1, scale: 1 }}
               className={`pointer-events-none absolute -top-0.5 -right-0.5 z-20 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-bold shadow-sm ring-2 ${
                 isDarkZone
-                  ? 'bg-white text-[#1d1d1f] ring-[#0e1932]'
+                  ? 'bg-white text-[#1d1d1f] ring-[#14161c]'
                   : 'bg-[#1d1d1f] text-white ring-white'
               }`}
             >
