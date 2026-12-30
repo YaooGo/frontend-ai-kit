@@ -315,14 +315,35 @@ body {
   animation: shiny-text-pan 3.2s linear infinite;
 }
 
-/* React DayPicker refined monochrome styling */
+/* React DayPicker refined monochrome styling (explicit ink so night-mode parents never wash it out) */
 .rdp-root {
+  color: #1d1d1f;
   --rdp-accent-color: #1d1d1f;
   --rdp-accent-background-color: #efeff2;
+  --rdp-range_middle-color: #1d1d1f;
+  --rdp-range_start-color: #ffffff;
+  --rdp-range_end-color: #ffffff;
   --rdp-day-height: 34px;
   --rdp-day-width: 34px;
   --rdp-day_button-border-radius: 10px;
   font-size: 12.5px;
+}
+.rdp-root .rdp-weekday {
+  color: #6e6e73;
+  opacity: 1;
+}
+.rdp-root .rdp-caption_label {
+  color: #1d1d1f;
+}
+.rdp-root .rdp-day_button {
+  color: #1d1d1f;
+}
+.rdp-root .rdp-range_start .rdp-day_button,
+.rdp-root .rdp-range_end .rdp-day_button {
+  color: #ffffff;
+}
+.rdp-root .rdp-range_middle .rdp-day_button {
+  color: #1d1d1f;
 }
 
 .no-scrollbar {

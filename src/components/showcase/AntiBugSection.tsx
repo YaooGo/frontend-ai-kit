@@ -243,7 +243,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
             installCmd="npm i @tanstack/react-table"
             className="lg:col-span-12"
           >
-            <div className="rounded-[20px] border border-black/6 bg-white p-4 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.08)]">
+            <div className="rounded-[20px] border border-black/6 bg-white p-4 text-[#1d1d1f] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.08)]">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -424,7 +424,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
               installCmd="npm i input-otp"
               className="h-full"
             >
-            <div className="flex flex-1 flex-col items-center justify-center gap-5 rounded-[20px] border border-black/6 bg-white px-4 py-7">
+            <div className="flex flex-1 flex-col items-center justify-center gap-5 rounded-[20px] border border-black/6 bg-white px-4 py-7 text-[#1d1d1f]">
               <div className="text-center">
                 <div className="text-[14px] font-bold text-[#1d1d1f]">双重认证验证码</div>
                 <div className="mt-0.5 text-[11.5px] text-[#86868b]">输入或直接粘贴 6 位数字</div>
@@ -482,7 +482,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
               installCmd="npm i react-day-picker"
               className="h-full"
             >
-            <div className="flex justify-center overflow-x-auto rounded-[20px] border border-black/6 bg-white p-2.5">
+            <div className="flex justify-center overflow-x-auto rounded-[20px] border border-black/6 bg-white p-2.5 text-[#1d1d1f]">
               <DayPicker
                 mode="range"
                 selected={range}
