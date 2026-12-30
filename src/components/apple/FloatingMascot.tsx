@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useReward, emoji } from 'react-rewards';
 import { ArrowUpRight } from 'lucide-react';
+import { toast } from 'sonner';
+
+const CAT_LINES = [
+  '喵~ 审美满分！',
+  '呼噜呼噜… 很舒服',
+  '记得 r = R − p 哦',
+  '拒绝紫蓝模板味！',
+  '再摸一下给你撒花 🐾',
+  '今天也是克制美学~',
+];
 
 interface FloatingMascotProps {
   isDarkZone: boolean;
@@ -112,39 +123,64 @@ const INVENTORY_GROUPS = [
 
 export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
   const [open, setOpen] = useState(false);
-  const [blinking, setBlinking] = useState(false);
-  const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
+  const [headTilt, setHeadTilt] = useState(0);
+  const [petCount, setPetCount] = useState(0);
+  const [squishKey, setSquishKey] = useState(0);
+  const [meowText, setMeowText] = useState<string | null>(null);
+  const [floatHearts, setFloatHearts] = useState<{ id: number; x: number; symbol: string }[]>([]);
   const closeTimerRef = useRef<number | null>(null);
+  const meowTimerRef = useRef<number | null>(null);
   const avatarRef = useRef<HTMLButtonElement>(null);
 
-  // Occasional natural eye blink
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setBlinking(true);
-      window.setTimeout(() => setBlinking(false), 140);
-    }, 3800);
-    return () => window.clearInterval(id);
-  }, []);
+  const { reward: fireCatReward } = useReward(avatarRef, emoji, {
+    emojis: ['🐾', '✨', '💛', '🐱'],
+    count: 16,
+    spread: 62,
+  });
 
-  // Gentle cursor-following pupils
+  // Subtle playful cat head tilt toward the cursor
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       if (!avatarRef.current) return;
       const r = avatarRef.current.getBoundingClientRect();
       const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
       const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const dist = Math.hypot(dx, dy) || 1;
-      const maxShift = 2.4;
-      setEyeOffset({
-        x: (dx / dist) * Math.min(maxShift, dist / 90),
-        y: (dy / dist) * Math.min(maxShift, dist / 90),
-      });
+      const tilt = Math.max(-7, Math.min(7, dx / 140));
+      setHeadTilt(tilt);
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
+
+  const handlePetCat = () => {
+    const next = petCount + 1;
+    setPetCount(next);
+    setSquishKey((k) => k + 1);
+
+    // Floating heart / paw micro-particle
+    const id = Date.now() + Math.random();
+    const symbols = ['🐾', '♡', '✨', '♪'];
+    const symbol = symbols[next % symbols.length];
+    const x = (Math.random() - 0.5) * 34;
+    setFloatHearts((prev) => [...prev.slice(-4), { id, x, symbol }]);
+    window.setTimeout(() => {
+      setFloatHearts((prev) => prev.filter((item) => item.id !== id));
+    }, 950);
+
+    // Speech chirp
+    const line = CAT_LINES[(next - 1) % CAT_LINES.length];
+    setMeowText(line);
+    if (meowTimerRef.current) window.clearTimeout(meowTimerRef.current);
+    meowTimerRef.current = window.setTimeout(() => setMeowText(null), 1800);
+
+    // Every 5 pets triggers a joyful paw-confetti burst!
+    if (next % 5 === 0) {
+      fireCatReward();
+      toast.success(`呼噜呼噜~ 小猫已被摸了 ${next} 次！`, {
+        description: '审美灵感 +100%，继续开心写页面吧 🐾',
+      });
+    }
+  };
 
   const handleEnter = () => {
     if (closeTimerRef.current) {
@@ -189,10 +225,10 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
                 <div className="text-[13.5px] font-bold tracking-[-0.015em]">
-                  嗨！这是你目前整理的清单
+                  喵！这是你整理的 62 项清单
                 </div>
                 <div className={`text-[11px] ${isDarkZone ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-                  33 开源组件 · 9 AI Skills · 6 大厂平台 · 14 色卡
+                  点下面猫头可以撸猫{petCount > 0 ? `（已撸 ${petCount} 次）` : '，连摸 5 次有彩蛋'}
                 </div>
               </div>
               <span
@@ -258,206 +294,119 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
         )}
       </AnimatePresence>
 
-      {/* Floating Cartoon Companion Button */}
-      <motion.button
-        ref={avatarRef}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        animate={{ y: open ? -4 : [0, -6, 0] }}
-        transition={
-          open
-            ? { type: 'spring', stiffness: 360, damping: 24 }
-            : { repeat: Infinity, duration: 3.4, ease: 'easeInOut' }
-        }
-        whileHover={{ scale: 1.07 }}
-        whileTap={{ scale: 0.94 }}
-        aria-label="悬停或点击查看已整理的平台与开源组件清单"
-        className="group relative flex h-[62px] w-[62px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 focus:outline-none"
-      >
-        {/* Soft floating shadow */}
-        <span
-          className={`pointer-events-none absolute -bottom-1.5 h-3 w-11 rounded-full blur-md transition-opacity ${
-            isDarkZone ? 'bg-sky-400/35' : 'bg-slate-900/20'
-          }`}
-        />
+      {/* Floating Frosted Porthole Cat Companion Button */}
+      <div className="relative flex flex-col items-end">
+        {/* Cute ephemeral meow bubble when petted */}
+        <AnimatePresence>
+          {meowText && !open && (
+            <motion.div
+              initial={{ opacity: 0, y: 8, scale: 0.88 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.92 }}
+              transition={{ type: 'spring', stiffness: 460, damping: 28 }}
+              className={`pointer-events-none mb-2 rounded-full px-3 py-1 text-[11.5px] font-semibold whitespace-nowrap backdrop-blur-xl ${
+                isDarkZone
+                  ? 'border border-white/18 bg-[#14203b]/85 text-white shadow-lg'
+                  : 'border border-white/85 bg-white/88 text-[#1d1d1f] shadow-md'
+              }`}
+            >
+              {meowText}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        {/* Mini tooltip hint badge when idle */}
-        {!open && (
-          <motion.span
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className={`pointer-events-none absolute -top-1.5 -right-1 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-bold shadow-sm ring-2 ${
-              isDarkZone
-                ? 'bg-white text-[#1d1d1f] ring-black'
-                : 'bg-[#1d1d1f] text-white ring-white'
-            }`}
-          >
-            62
-          </motion.span>
-        )}
+        {/* Rising heart / paw particles on pet */}
+        <div className="pointer-events-none absolute -top-2 right-7 z-20">
+          <AnimatePresence>
+            {floatHearts.map((h) => (
+              <motion.span
+                key={h.id}
+                initial={{ opacity: 1, y: 0, x: h.x, scale: 0.7 }}
+                animate={{ opacity: 0, y: -44, x: h.x * 1.4, scale: 1.15 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.85, ease: 'easeOut' }}
+                className="absolute text-[14px] select-none"
+              >
+                {h.symbol}
+              </motion.span>
+            ))}
+          </AnimatePresence>
+        </div>
 
-        {/* Cute Expressive Minimalist SVG Mascot */}
-        <svg
-          viewBox="0 0 72 72"
-          className="h-[62px] w-[62px] drop-shadow-[0_10px_18px_rgba(15,23,42,0.18)]"
-          fill="none"
+        <motion.button
+          ref={avatarRef}
+          type="button"
+          onClick={handlePetCat}
+          animate={{ y: open ? -4 : [0, -5, 0] }}
+          transition={
+            open
+              ? { type: 'spring', stiffness: 360, damping: 22 }
+              : { repeat: Infinity, duration: 3.4, ease: 'easeInOut' }
+          }
+          whileHover={{ scale: 1.07 }}
+          whileTap={{ scale: 0.92 }}
+          aria-label="悬停查看 62 项清单，点击摸摸小猫"
+          className="group relative flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 focus:outline-none"
         >
-          {/* Antenna */}
-          <line
-            x1="36"
-            y1="14"
-            x2="36"
-            y2="7"
-            stroke={isDarkZone ? '#94a3b8' : '#374151'}
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-          <circle
-            cx="36"
-            cy="6"
-            r="3.4"
-            fill={isDarkZone ? '#60a5fa' : '#168356'}
+          {/* Soft floating ambient shadow */}
+          <span
+            className={`pointer-events-none absolute -bottom-1.5 h-3.5 w-14 rounded-full blur-md transition-opacity ${
+              isDarkZone ? 'bg-black/70' : 'bg-slate-900/22'
+            }`}
           />
 
-          {/* Little side ears / headphones */}
-          <rect
-            x="6"
-            y="30"
-            width="6"
-            height="14"
-            rx="3"
-            fill={isDarkZone ? '#334155' : '#272e3f'}
-          />
-          <rect
-            x="60"
-            y="30"
-            width="6"
-            height="14"
-            rx="3"
-            fill={isDarkZone ? '#334155' : '#272e3f'}
+          {/* Frosted Glass Porthole Ring (gives the cat a cozy frame instead of a disembodied head!) */}
+          <span
+            className={`pointer-events-none absolute inset-[3px] rounded-full backdrop-blur-2xl transition-colors ${
+              isDarkZone
+                ? 'border border-white/25 bg-[#152445]/65 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.28),0_12px_28px_-8px_rgba(0,0,0,0.65)]'
+                : 'border border-white/90 bg-white/72 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.98),0_12px_28px_-10px_rgba(15,23,42,0.22)]'
+            }`}
           />
 
-          {/* Rounded squircle body */}
-          <rect
-            x="11"
-            y="14"
-            width="50"
-            height="48"
-            rx="21"
-            fill={isDarkZone ? '#1f2330' : '#ffffff'}
-            stroke={isDarkZone ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.12)'}
-            strokeWidth="2"
-          />
-
-          {/* Subtle top glossy brow reflection */}
-          <path
-            d="M22 20.5C26 18.2 46 18.2 50 20.5"
-            stroke={isDarkZone ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.9)'}
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-
-          {/* Face visor screen */}
-          <rect
-            x="18"
-            y="24"
-            width="36"
-            height="27"
-            rx="12"
-            fill={isDarkZone ? '#0b0d14' : '#f3f5f9'}
-          />
-
-          {/* Rosy cheeks */}
-          <ellipse
-            cx="24.5"
-            cy="42"
-            rx="3.2"
-            ry="1.8"
-            fill={isDarkZone ? 'rgba(244,114,182,0.42)' : 'rgba(244,114,182,0.38)'}
-          />
-          <ellipse
-            cx="47.5"
-            cy="42"
-            rx="3.2"
-            ry="1.8"
-            fill={isDarkZone ? 'rgba(244,114,182,0.42)' : 'rgba(244,114,182,0.38)'}
-          />
-
-          {/* Expressive Eyes: happy ^ ^ when hovered, blinking line, or cursor-tracking pupils */}
-          {open ? (
-            <>
-              <path
-                d="M25.5 36.5C27 33.8 29.8 33.8 31.3 36.5"
-                stroke={isDarkZone ? '#ffffff' : '#171c28'}
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-              <path
-                d="M40.7 36.5C42.2 33.8 45 33.8 46.5 36.5"
-                stroke={isDarkZone ? '#ffffff' : '#171c28'}
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-            </>
-          ) : blinking ? (
-            <>
-              <line
-                x1="25.5"
-                y1="36"
-                x2="31"
-                y2="36"
-                stroke={isDarkZone ? '#ffffff' : '#171c28'}
-                strokeWidth="2.3"
-                strokeLinecap="round"
-              />
-              <line
-                x1="41"
-                y1="36"
-                x2="46.5"
-                y2="36"
-                stroke={isDarkZone ? '#ffffff' : '#171c28'}
-                strokeWidth="2.3"
-                strokeLinecap="round"
-              />
-            </>
-          ) : (
-            <>
-              <circle
-                cx={28.5 + eyeOffset.x}
-                cy={35.8 + eyeOffset.y}
-                r="3.2"
-                fill={isDarkZone ? '#ffffff' : '#171c28'}
-              />
-              <circle
-                cx={27.5 + eyeOffset.x * 0.8}
-                cy={34.6 + eyeOffset.y * 0.8}
-                r="1"
-                fill={isDarkZone ? '#60a5fa' : '#ffffff'}
-              />
-              <circle
-                cx={43.5 + eyeOffset.x}
-                cy={35.8 + eyeOffset.y}
-                r="3.2"
-                fill={isDarkZone ? '#ffffff' : '#171c28'}
-              />
-              <circle
-                cx={42.5 + eyeOffset.x * 0.8}
-                cy={34.6 + eyeOffset.y * 0.8}
-                r="1"
-                fill={isDarkZone ? '#60a5fa' : '#ffffff'}
-              />
-            </>
+          {/* Mini count pill badge when idle */}
+          {!open && (
+            <motion.span
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className={`pointer-events-none absolute -top-0.5 -right-0.5 z-20 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-bold shadow-sm ring-2 ${
+                isDarkZone
+                  ? 'bg-white text-[#1d1d1f] ring-[#0e1932]'
+                  : 'bg-[#1d1d1f] text-white ring-white'
+              }`}
+            >
+              62
+            </motion.span>
           )}
 
-          {/* Cute Smile */}
-          <path
-            d={open ? 'M32.5 41.5C34.2 44.5 37.8 44.5 39.5 41.5' : 'M33.2 42.2C34.8 43.8 37.2 43.8 38.8 42.2'}
-            stroke={isDarkZone ? '#ffffff' : '#171c28'}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-          />
-        </svg>
-      </motion.button>
+          {/* Squishable Cat Peeking Out of the Frosted Porthole (ears slightly above rim!) */}
+          <motion.div
+            key={squishKey}
+            animate={
+              squishKey > 0
+                ? { scaleX: [1, 1.14, 0.94, 1], scaleY: [1, 0.84, 1.06, 1], rotate: headTilt }
+                : { rotate: headTilt }
+            }
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 -mt-1.5 flex h-[64px] w-[64px] items-center justify-center"
+          >
+            <img
+              src="./mascot-cat.png"
+              alt="摸摸小猫"
+              draggable={false}
+              className="h-[62px] w-[62px] select-none object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.2)]"
+            />
+          </motion.div>
+
+          {/* Two cute little paws gripping the bottom edge of the frosted ring */}
+          <span className="pointer-events-none absolute right-[15px] bottom-[2px] z-20 flex h-[9px] w-[13px] items-center justify-center rounded-full border border-black/10 bg-[#e6dccb] shadow-xs">
+            <span className="h-[3px] w-[5px] rounded-full bg-[#e4a6a1]/80" />
+          </span>
+          <span className="pointer-events-none absolute bottom-[2px] left-[15px] z-20 flex h-[9px] w-[13px] items-center justify-center rounded-full border border-black/10 bg-[#e6dccb] shadow-xs">
+            <span className="h-[3px] w-[5px] rounded-full bg-[#e4a6a1]/80" />
+          </span>
+        </motion.button>
+      </div>
     </div>
   );
 }
