@@ -454,7 +454,7 @@ export default function App() {
         onOpenCmdk={() => setCmdOpen(true)}
       />
 
-      <FloatingMascot isDarkZone={darkMode} />
+      <FloatingMascot isDarkZone={darkMode} localHour={localHour} />
       </div>
     </div>
   );
