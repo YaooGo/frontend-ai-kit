@@ -78,8 +78,8 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
   return (
     <section
       id="ux-comfort"
-      className={`w-full py-24 transition-colors duration-500 sm:py-28 ${
-        darkMode ? 'bg-[#08080a] text-[#f5f5f7]' : 'bg-[#f5f5f7] text-[#1d1d1f]'
+      className={`w-full py-24 transition-colors duration-700 sm:py-28 ${
+        darkMode ? 'text-[#f5f7fc]' : 'text-[#1d1d1f]'
       }`}
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
@@ -163,7 +163,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
             <BentoTile
               theme={darkMode ? 'dark' : 'light'}
               eyebrow="Sonner"
-              title="消息通知，优雅堆叠。"
+              title="消息通知优雅堆叠。"
               subtitle="替换 AI 默认生硬弹窗，支持 Promise 流转与手势滑动关闭。"
               repoUrl="https://github.com/emilkowalski/sonner"
               docsUrl="https://sonner.emilkowal.ski"

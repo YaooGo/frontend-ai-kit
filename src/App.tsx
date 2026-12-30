@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'motion/react';
 import { Toaster, toast } from 'sonner';
-import { Search, Sparkles, Command as CommandIcon, ChevronDown, Sun, Moon } from 'lucide-react';
+import { Search, Sparkles, Command as CommandIcon, ChevronDown } from 'lucide-react';
 import { useReward, confetti } from 'react-rewards';
 import { PALETTES, buildCssText, buildPromptText, type ScenarioRecipe } from './data/kitData';
+import { computeSolarAtmosphere, getInitialLocalHour } from './lib/solarAtmosphere';
 import { CommandPalette } from './components/CommandPalette';
 import { SendMoneyDemo } from './components/SendMoneyDemo';
 import { UxComfortSection } from './components/showcase/UxComfortSection';
@@ -16,6 +17,7 @@ import { ConcentricLab } from './components/ConcentricLab';
 import { PaletteGallery } from './components/PaletteGallery';
 import { FloatingChapterDock } from './components/apple/ScrollEffects';
 import { FloatingMascot } from './components/apple/FloatingMascot';
+import { SolarBackdrop } from './components/apple/SolarBackdrop';
 
 const DEFAULT_STACK = [
   'cmdk（⌘K 全局命令面板）',
@@ -39,8 +41,21 @@ const CHAPTERS = [
 ];
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [localHour, setLocalHour] = useState<number>(() => getInitialLocalHour());
+  const solar = useMemo(() => computeSolarAtmosphere(localHour), [localHour]);
+  const darkMode = solar.isDark;
   const [cmdOpen, setCmdOpen] = useState(false);
+
+  // Silently sync with visitor's local time every minute (unless ?hour= test param is used)
+  useEffect(() => {
+    const hasOverride = new URLSearchParams(window.location.search).has('hour');
+    if (hasOverride) return;
+    const id = window.setInterval(() => {
+      const now = new Date();
+      setLocalHour(now.getHours() + now.getMinutes() / 60);
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
   const [activePaletteId, setActivePaletteId] = useState(PALETTES[0].id);
   const [activeRecipeId, setActiveRecipeId] = useState<string | null>(null);
   const [stackOrder, setStackOrder] = useState<string[]>(DEFAULT_STACK);
@@ -128,20 +143,16 @@ export default function App() {
     });
   };
 
-  const toggleDarkMode = () => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      toast(next ? '已切换至曜石暗黑模式' : '已切换至轻盈白银模式');
-      return next;
-    });
-  };
-
   return (
     <div
-      className={`min-h-screen transition-colors duration-500 ${
-        darkMode ? 'bg-black text-[#f5f5f7]' : 'bg-white text-[#1d1d1f]'
+      className={`relative min-h-screen transition-colors duration-700 ${
+        darkMode ? 'text-[#f5f7fc]' : 'text-[#1d1d1f]'
       }`}
     >
+      {/* Automatic visitor-local-time Solar Frosted Glass Atmosphere */}
+      <SolarBackdrop solar={solar} />
+
+      <div className="relative z-10">
       <Toaster position="top-center" offset={60} closeButton />
       <CommandPalette
         open={cmdOpen}
@@ -149,12 +160,12 @@ export default function App() {
         onSelectPalette={(id) => setActivePaletteId(id)}
       />
 
-      {/* Apple 48px Global Nav Bar with 1-Click Light/Dark Theme Switch */}
+      {/* Apple 48px Global Frosted Glass Nav Bar */}
       <header
-        className={`sticky top-0 z-40 w-full border-b backdrop-blur-2xl transition-colors duration-500 ${
+        className={`sticky top-0 z-40 w-full border-b backdrop-blur-2xl transition-colors duration-700 ${
           darkMode
-            ? 'border-white/10 bg-black/75 text-white'
-            : 'border-black/[0.06] bg-white/78 text-[#1d1d1f]'
+            ? 'border-white/12 bg-[#0d1830]/55 text-white'
+            : 'border-white/65 bg-white/55 text-[#1d1d1f]'
         }`}
       >
         <div className="mx-auto flex h-12 max-w-[1160px] items-center justify-between gap-4 px-5 sm:px-6">
@@ -198,26 +209,11 @@ export default function App() {
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={toggleDarkMode}
-              title={darkMode ? '切换为轻盈浅色模式' : '切换为曜石暗黑模式'}
-              aria-label="切换浅色或暗黑模式"
-              className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[11.5px] font-semibold transition ${
-                darkMode
-                  ? 'bg-white/12 text-white hover:bg-white/20'
-                  : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
-              }`}
-            >
-              {darkMode ? <Sun className="h-3.5 w-3.5 text-amber-300" /> : <Moon className="h-3.5 w-3.5 text-[#4b5568]" />}
-              <span className="hidden sm:inline">{darkMode ? '浅色' : '暗黑'}</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => setCmdOpen(true)}
               className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[11.5px] font-semibold transition ${
                 darkMode
                   ? 'bg-white/12 text-white hover:bg-white/20'
-                  : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]'
+                  : 'bg-black/[0.05] text-[#1d1d1f] hover:bg-black/[0.09]'
               }`}
             >
               <Search className="h-3 w-3 opacity-70" />
@@ -253,31 +249,16 @@ export default function App() {
       <section
         id="top"
         ref={heroRef}
-        className="relative overflow-hidden pt-16 pb-24 transition-colors duration-500 sm:pt-24 sm:pb-32"
-        style={{
-          perspective: '1200px',
-          background: darkMode
-            ? 'linear-gradient(180deg, #000000 0%, #000000 65%, #08080a 100%)'
-            : 'linear-gradient(180deg, #ffffff 0%, #ffffff 65%, #f5f5f7 100%)',
-        }}
+        className="relative overflow-hidden pt-16 pb-24 transition-colors duration-700 sm:pt-24 sm:pb-32"
+        style={{ perspective: '1200px' }}
       >
-        {/* Ultra-subtle neutral studio light halo */}
-        <div
-          className="pointer-events-none absolute top-0 left-1/2 h-[320px] w-[720px] -translate-x-1/2 rounded-full blur-[120px]"
-          style={{
-            background: darkMode
-              ? 'radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 72%)'
-              : 'radial-gradient(circle, rgba(15,23,42,0.04) 0%, transparent 72%)',
-          }}
-        />
-
         <div className="relative z-10 mx-auto max-w-[1160px] px-5 text-center sm:px-6">
           <motion.div style={{ y: titleY, scale: titleScale, opacity: titleOpacity }}>
             <div
-              className={`mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[12px] font-semibold ${
+              className={`mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[12px] font-semibold backdrop-blur-xl ${
                 darkMode
-                  ? 'border-white/10 bg-white/6 text-slate-300'
-                  : 'border-black/6 bg-[#f5f5f7] text-[#6e6e73]'
+                  ? 'border-white/15 bg-white/10 text-slate-200'
+                  : 'border-white/80 bg-white/60 text-[#4b5568]'
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#168356]" />
@@ -296,10 +277,10 @@ export default function App() {
 
             <p
               className={`mx-auto mt-5 mb-8 max-w-[560px] text-[16px] leading-relaxed sm:text-[18px] ${
-                darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'
+                darkMode ? 'text-slate-300/85' : 'text-[#4b5568]'
               }`}
             >
-              全站统一轻盈白银秩序（顶栏支持一键切换曜石暗黑），每个模块都是真实运行的开源组件，看中直接复制给 AI 落地。
+              随当地日照自动流转的轻透磨砂氛围，每个模块都是真实运行的开源组件，看中直接复制给 AI 落地。
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -383,8 +364,8 @@ export default function App() {
         darkMode={darkMode}
       />
 
-      {/* Compact Collapsible 19-Repo Index */}
-      <div className={`w-full pb-8 transition-colors duration-500 ${darkMode ? 'bg-[#08080a]' : 'bg-[#f5f5f7]'}`}>
+      {/* Compact Collapsible 33-Repo Index */}
+      <div className="w-full pb-8 transition-colors duration-700">
         <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
           <button
             type="button"
@@ -444,10 +425,10 @@ export default function App() {
 
       {/* Clean Footer */}
       <footer
-        className={`w-full border-t pt-10 pb-24 text-center text-[12px] transition-colors duration-500 ${
+        className={`w-full border-t pt-10 pb-24 text-center text-[12px] backdrop-blur-xl transition-colors duration-700 ${
           darkMode
-            ? 'border-white/10 bg-black text-[#86868b]'
-            : 'border-black/6 bg-white text-[#6e6e73]'
+            ? 'border-white/12 bg-[#0a1326]/45 text-slate-300/80'
+            : 'border-white/60 bg-white/40 text-[#52525b]'
         }`}
       >
         <div className="mx-auto max-w-[1160px] px-5">
@@ -457,12 +438,12 @@ export default function App() {
             target="_blank"
             rel="noopener noreferrer"
             className={`font-semibold no-underline hover:underline ${
-              darkMode ? 'text-slate-200' : 'text-[#1d1d1f]'
+              darkMode ? 'text-white' : 'text-[#1d1d1f]'
             }`}
           >
             github.com/YaooGo/frontend-ai-kit
           </a>{' '}
-          · MIT License · Quiet Graphite &amp; Silver
+          · MIT License · Solar Frosted Glass ({solar.label})
         </div>
       </footer>
 
@@ -474,6 +455,7 @@ export default function App() {
       />
 
       <FloatingMascot isDarkZone={darkMode} />
+      </div>
     </div>
   );
 }
