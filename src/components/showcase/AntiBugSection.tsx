@@ -210,12 +210,9 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
   return (
     <section
       id="anti-bug"
-      className="w-full py-24 transition-colors duration-500 sm:py-28"
-      style={{
-        background: darkMode
-          ? 'linear-gradient(180deg, #08080a 0%, #000000 14%, #000000 86%, #08080a 100%)'
-          : 'linear-gradient(180deg, #f5f5f7 0%, #ffffff 12%, #ffffff 88%, #f5f5f7 100%)',
-      }}
+      className={`w-full py-24 transition-colors duration-700 sm:py-28 ${
+        darkMode ? 'text-[#f5f7fc]' : 'text-[#1d1d1f]'
+      }`}
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[700px]">
@@ -244,7 +241,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
             repoUrl="https://github.com/TanStack/table"
             docsUrl="https://tanstack.com/table"
             installCmd="npm i @tanstack/react-table"
-            className={`${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'} lg:col-span-12`}
+            className="lg:col-span-12"
           >
             <div className="rounded-[20px] border border-black/6 bg-white p-4 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.08)]">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
@@ -328,7 +325,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
               docsUrl="http://dndkit.com"
               installCmd="npm i @dnd-kit/core @dnd-kit/sortable"
               badge="2 例可试"
-              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
+              className="h-full"
             >
             <div className="flex flex-col gap-3">
               <div className={`inline-flex w-fit gap-1 rounded-full p-1 ${darkMode ? 'bg-white/10' : 'bg-white shadow-xs'}`}>
@@ -425,7 +422,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
               repoUrl="https://github.com/guilhermerodz/input-otp"
               docsUrl="https://input-otp.rodz.dev"
               installCmd="npm i input-otp"
-              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
+              className="h-full"
             >
             <div className="flex flex-1 flex-col items-center justify-center gap-5 rounded-[20px] border border-black/6 bg-white px-4 py-7">
               <div className="text-center">
@@ -483,7 +480,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
               repoUrl="https://github.com/gpbl/react-day-picker"
               docsUrl="https://daypicker.dev"
               installCmd="npm i react-day-picker"
-              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
+              className="h-full"
             >
             <div className="flex justify-center overflow-x-auto rounded-[20px] border border-black/6 bg-white p-2.5">
               <DayPicker
@@ -511,7 +508,7 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
               repoUrl="https://github.com/react-dropzone/react-dropzone"
               docsUrl="https://react-dropzone.js.org/"
               installCmd="npm i react-dropzone"
-              className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
+              className="h-full"
             >
             <div className="flex flex-1 flex-col justify-between gap-3">
               <div

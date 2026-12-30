@@ -193,8 +193,8 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
   return (
     <section
       id="ai-skills"
-      className={`w-full py-24 transition-colors duration-500 sm:py-28 ${
-        darkMode ? 'bg-black text-[#f5f5f7]' : 'bg-white text-[#1d1d1f]'
+      className={`w-full py-24 transition-colors duration-700 sm:py-28 ${
+        darkMode ? 'text-[#f5f7fc]' : 'text-[#1d1d1f]'
       }`}
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6">

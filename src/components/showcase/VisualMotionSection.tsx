@@ -262,12 +262,9 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
   return (
     <section
       id="visual-motion"
-      className="relative w-full overflow-hidden py-24 transition-colors duration-500 sm:py-28"
-      style={{
-        background: darkMode
-          ? 'linear-gradient(180deg, #08080a 0%, #000000 14%, #000000 86%, #08080a 100%)'
-          : 'linear-gradient(180deg, #f5f5f7 0%, #ffffff 12%, #ffffff 88%, #f5f5f7 100%)',
-      }}
+      className={`relative w-full overflow-hidden py-24 transition-colors duration-700 sm:py-28 ${
+        darkMode ? 'text-[#f5f7fc]' : 'text-[#1d1d1f]'
+      }`}
     >
       <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-6">
         <AppleReveal className="mb-12 max-w-[740px]">
