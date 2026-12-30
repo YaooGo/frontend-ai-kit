@@ -10,6 +10,8 @@ import {
   Sparkles,
   Terminal,
   X,
+  GitBranch,
+  Activity,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AI_DESIGN_SKILLS, SKILL_PAIRING_GUIDE } from '../../data/kitData';
@@ -84,7 +86,32 @@ const INITIAL_DECISIONS: DecisionItem[] = [
   },
 ];
 
+const WATERFALL_SPANS = [
+  { id: 'w1', label: 'orchestrator.plan', kind: 'LLM', startPct: 0, widthPct: 24, ms: '180ms', cost: '$0.0021', slow: false },
+  { id: 'w2', label: 'read_file(llms.txt)', kind: 'Tool', startPct: 22, widthPct: 12, ms: '42ms', cost: '$0.0000', slow: false },
+  { id: 'w3', label: 'subagent.design_audit', kind: 'Agent', startPct: 32, widthPct: 48, ms: '410ms', cost: '$0.0048', slow: true },
+  { id: 'w4', label: 'write_file(Hero.tsx)', kind: 'Tool', startPct: 78, widthPct: 22, ms: '148ms', cost: '$0.0015', slow: false },
+];
+
+const AGENT_TREE = [
+  {
+    id: 'root',
+    name: 'Frontend Orchestrator',
+    role: '主控调度 · claude-sonnet',
+    status: 'done',
+    cost: '$0.0084',
+    time: '780ms',
+    children: [
+      { id: 'c1', name: 'Palette Researcher', role: '匹配冷静石板白 Tokens', status: 'done', cost: '$0.0018', time: '190ms' },
+      { id: 'c2', name: 'Motion Engineer', role: '注入 Motion layout + NumberFlow', status: 'done', cost: '$0.0034', time: '310ms' },
+      { id: 'c3', name: 'Visual Auditor', role: 'impeccable 截屏自检（零模板味）', status: 'done', cost: '$0.0032', time: '280ms' },
+    ],
+  },
+];
+
 export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
+  const [agentView, setAgentView] = useState<'trace' | 'waterfall' | 'tree'>('trace');
+  const [treeCollapsed, setTreeCollapsed] = useState(false);
   const [expandedStep, setExpandedStep] = useState<string>('step-1');
   const [replaying, setReplaying] = useState(false);
   const [visibleSteps, setVisibleSteps] = useState<number>(TOOL_STEPS.length);
@@ -187,19 +214,40 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
           </p>
         </AppleReveal>
 
-        {/* Spotlight Bento Tile: affectUI Live Agent Trace & Decision Inbox */}
+        {/* Spotlight Bento Tile: affectUI Live Agent Showcase (3 Flagship Views!) */}
         <div className="mb-10">
           <BentoTile
             eyebrow="affectUI · Agent UI"
-            title="AI Agent 交互实景：Tool Call 追踪 + 人类审批收件箱"
-            subtitle="flohoeller/affectui（2.7k ★）· 专为 Agent 打造的 React 19 单文件组件，支持 shadcn CLI 与 MCP，零外部样式配置。"
+            title="AI Agent 3 大招牌组件：Tool Call / 瀑布追踪 / 协作树"
+            subtitle="flohoeller/affectui（2.7k ★）· React 19 单文件组件，支持 shadcn CLI 与 MCP，切换标签直看 3 种核心界面。"
             repoUrl="https://github.com/flohoeller/affectui"
             docsUrl="https://www.affectui.com"
             installCmd="npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json"
-            badge="MCP · 实景体验"
+            badge="MCP · 3 例可试"
             theme={darkMode ? 'dark' : 'light'}
           >
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <div className="flex flex-col gap-4">
+              <div className={`inline-flex w-fit flex-wrap gap-1 rounded-full p-1 ${darkMode ? 'bg-white/8' : 'bg-[#ececf0]'}`}>
+                {[
+                  ['trace', 'Tool Call & 审批箱'],
+                  ['waterfall', 'Trace Waterfall 瀑布图'],
+                  ['tree', 'Agent Tree 协作树'],
+                ].map(([k, label]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setAgentView(k as typeof agentView)}
+                    className={`cursor-pointer rounded-full px-3.5 py-1 text-[11.5px] font-semibold transition ${
+                      agentView === k ? pillActiveCls : pillIdleCls
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {agentView === 'trace' && (
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
               {/* Left: Expandable Tool Call Cards */}
               <div className={`rounded-[22px] p-4 lg:col-span-7 ${wellCls}`}>
                 <div className="mb-3 flex items-center justify-between gap-2">
@@ -409,6 +457,131 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
                     : '提示：affectUI 适合搭建 Claude Code / Codex / 多 Agent 协作控制台。'}
                 </div>
               </div>
+            </div>
+              )}
+
+              {agentView === 'waterfall' && (
+                <div className={`rounded-[22px] p-4 sm:p-5 ${wellCls}`}>
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Activity className="h-4 w-4 text-[#86868b]" />
+                      <span className="font-mono text-[12px] font-bold">Trace Waterfall · 780ms Total</span>
+                    </div>
+                    <div className="flex items-center gap-2 font-mono text-[11px]">
+                      <span className={`rounded-full px-2.5 py-0.5 font-semibold ${darkMode ? 'bg-white/10 text-slate-200' : 'bg-white text-[#1d1d1f]'}`}>
+                        4 Spans
+                      </span>
+                      <span className={`rounded-full px-2.5 py-0.5 font-semibold ${darkMode ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#168356]/10 text-[#168356]'}`}>
+                        Total $0.0084
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-2.5">
+                    {WATERFALL_SPANS.map((sp) => (
+                      <div
+                        key={sp.id}
+                        className={`grid grid-cols-1 items-center gap-2 rounded-[14px] px-3.5 py-2.5 sm:grid-cols-[200px_1fr_110px] ${cardInnerCls}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className={`rounded px-1.5 py-0.5 font-mono text-[9.5px] font-bold ${darkMode ? 'bg-white/10 text-slate-300' : 'bg-[#f5f5f7] text-[#6e6e73]'}`}>
+                            {sp.kind}
+                          </span>
+                          <span className="truncate font-mono text-[11.5px] font-semibold">{sp.label}</span>
+                        </div>
+
+                        <div className={`relative h-5 w-full overflow-hidden rounded-full ${darkMode ? 'bg-white/6' : 'bg-[#f5f5f7]'}`}>
+                          <motion.div
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                            style={{
+                              left: `${sp.startPct}%`,
+                              width: `${sp.widthPct}%`,
+                              transformOrigin: 'left',
+                            }}
+                            className={`absolute inset-y-1 rounded-full ${
+                              sp.slow
+                                ? 'bg-amber-500'
+                                : darkMode
+                                  ? 'bg-white/75'
+                                  : 'bg-[#1d1d1f]'
+                            }`}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-end gap-2 font-mono text-[11px] tabular-nums">
+                          <span className={sp.slow ? 'font-bold text-amber-600' : 'text-[#86868b]'}>
+                            {sp.ms}
+                          </span>
+                          <span className="text-[#86868b]">{sp.cost}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 text-[11px] text-[#86868b]">
+                    黄色进度条自动标出最慢环节（<code className="font-mono font-semibold">subagent.design_audit · 410ms</code>），一目了然看到时间与 Token 花在哪。
+                  </div>
+                </div>
+              )}
+
+              {agentView === 'tree' && (
+                <div className={`rounded-[22px] p-4 sm:p-5 ${wellCls}`}>
+                  {AGENT_TREE.map((root) => (
+                    <div key={root.id} className="flex flex-col gap-3">
+                      <div className={`flex flex-wrap items-center justify-between gap-2 rounded-[16px] p-3.5 ${cardInnerCls}`}>
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#168356]/12 text-[#168356]">
+                            <GitBranch className="h-3.5 w-3.5" />
+                          </span>
+                          <div>
+                            <div className="text-[13px] font-bold">{root.name}</div>
+                            <div className="text-[11px] text-[#86868b]">{root.role}</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 font-mono text-[11px]">
+                          <span className="text-[#86868b]">{root.time}</span>
+                          <span className={`rounded-full px-2 py-0.5 font-bold ${darkMode ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#168356]/10 text-[#168356]'}`}>
+                            {root.cost}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setTreeCollapsed((c) => !c)}
+                            className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${darkMode ? 'bg-white/10 text-white' : 'bg-[#f5f5f7] text-[#1d1d1f]'}`}
+                          >
+                            {treeCollapsed ? '展开 3 子代理' : '折叠分支'}
+                          </button>
+                        </div>
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {!treeCollapsed && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="grid grid-cols-1 gap-2.5 overflow-hidden pl-4 sm:grid-cols-3 sm:pl-6"
+                          >
+                            {root.children.map((child) => (
+                              <div key={child.id} className={`flex flex-col justify-between gap-2 rounded-[14px] p-3 ${cardInnerCls}`}>
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[12.5px] font-bold">{child.name}</span>
+                                  <span className="h-2 w-2 rounded-full bg-[#168356]" />
+                                </div>
+                                <div className="text-[11.5px] text-[#86868b]">{child.role}</div>
+                                <div className="flex items-center justify-between border-t border-black/5 pt-2 font-mono text-[10.5px] text-[#86868b]">
+                                  <span>{child.time}</span>
+                                  <span className="font-semibold text-current">{child.cost}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </BentoTile>
         </div>

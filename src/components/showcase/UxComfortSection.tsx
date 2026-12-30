@@ -20,6 +20,8 @@ import {
   FileCode2,
   Palette,
   Sparkles,
+  Plus,
+  Minus,
 } from 'lucide-react';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
 import { ParallaxSlot } from '../apple/ScrollEffects';
@@ -49,6 +51,9 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
   const [yearly, setYearly] = useState(true);
   const [revenue, setRevenue] = useState(48290);
   const [growth, setGrowth] = useState(14.8);
+  const [nfTab, setNfTab] = useState<'pricing' | 'ring' | 'stepper'>('pricing');
+  const [ringPct, setRingPct] = useState(74);
+  const [seats, setSeats] = useState(8);
 
   const { refs, floatingStyles, placement: computedPlacement } = useFloating({
     open: popoverOpen,
@@ -295,74 +300,190 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
           </BentoTile>
           </ParallaxSlot>
 
-          {/* Tile 4 (Wide 7 cols): Monumental NumberFlow Display Odometer */}
+          {/* Tile 4 (Wide 7 cols): Monumental NumberFlow Display Odometer (3 Live Demos!) */}
           <ParallaxSlot offset={18} className="lg:col-span-7">
             <BentoTile
               theme={darkMode ? 'dark' : 'light'}
               eyebrow="NumberFlow"
               title="数字流动，如机械表盘般丝滑。"
-              subtitle="告别硬跳的数字变化，原生支持货币、百分比与千分位。"
+              subtitle="支持定价切换、进度环百分比与交易步进器 3 种常见场景。"
               repoUrl="https://github.com/barvian/number-flow"
               docsUrl="https://number-flow.barvian.me"
               installCmd="npm i @number-flow/react"
+              badge="3 例可试"
               className="h-full"
             >
-            <div className="flex flex-col justify-between gap-6 rounded-[20px] bg-[#f5f5f7] p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="text-[11px] font-semibold tracking-[0.06em] text-[#86868b] uppercase">
-                    ANNUALIZED REVENUE · LIVE ODOMETER
-                  </div>
-                  <div className="mt-1 text-[44px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f] tabular-nums sm:text-[58px]">
-                    <NumberFlow
-                      value={yearly ? revenue : Math.round(revenue * 1.24)}
-                      format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
-                    />
-                  </div>
-                </div>
-                <span className="rounded-full bg-[#168356]/10 px-3.5 py-1.5 font-mono text-[14px] font-bold text-[#168356]">
-                  +
-                  <NumberFlow
-                    value={growth}
-                    format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
-                  />
-                  %
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-full bg-white p-1 shadow-xs">
+            <div className="flex flex-col gap-3">
+              <div className="inline-flex w-fit gap-1 rounded-full bg-[#e9e9ee] p-1">
+                {[
+                  ['pricing', '定价切换'],
+                  ['ring', '进度环'],
+                  ['stepper', '交易步进'],
+                ].map(([k, label]) => (
                   <button
+                    key={k}
                     type="button"
-                    onClick={() => setYearly(true)}
-                    className={`cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
-                      yearly ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                    onClick={() => setNfTab(k as typeof nfTab)}
+                    className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                      nfTab === k ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-[#1d1d1f]'
                     }`}
                   >
-                    年付方案
+                    {label}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setYearly(false)}
-                    className={`cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
-                      !yearly ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
-                    }`}
-                  >
-                    月付方案
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setRevenue(Math.floor(18000 + Math.random() * 82000));
-                    setGrowth(+(4.2 + Math.random() * 24).toFixed(1));
-                  }}
-                  className="btn-apple-primary cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-semibold"
-                >
-                  随机滚动数字 ↻
-                </button>
+                ))}
               </div>
+
+              {nfTab === 'pricing' && (
+                <div className="flex flex-col justify-between gap-5 rounded-[20px] bg-[#f5f5f7] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div className="text-[11px] font-semibold tracking-[0.06em] text-[#86868b] uppercase">
+                        ANNUALIZED REVENUE · LIVE ODOMETER
+                      </div>
+                      <div className="mt-1 text-[42px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f] tabular-nums sm:text-[54px]">
+                        <NumberFlow
+                          value={yearly ? revenue : Math.round(revenue * 1.24)}
+                          format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
+                        />
+                      </div>
+                    </div>
+                    <span className="rounded-full bg-[#168356]/10 px-3.5 py-1.5 font-mono text-[14px] font-bold text-[#168356]">
+                      +
+                      <NumberFlow
+                        value={growth}
+                        format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
+                      />
+                      %
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="inline-flex rounded-full bg-white p-1 shadow-xs">
+                      <button
+                        type="button"
+                        onClick={() => setYearly(true)}
+                        className={`cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
+                          yearly ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                        }`}
+                      >
+                        年付方案
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setYearly(false)}
+                        className={`cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
+                          !yearly ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73]'
+                        }`}
+                      >
+                        月付方案
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRevenue(Math.floor(18000 + Math.random() * 82000));
+                        setGrowth(+(4.2 + Math.random() * 24).toFixed(1));
+                      }}
+                      className="btn-apple-primary cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-semibold"
+                    >
+                      随机滚动数字 ↻
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {nfTab === 'ring' && (
+                <div className="flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-[#f5f5f7] p-5">
+                  <div className="flex items-center gap-5">
+                    <div className="relative flex h-24 w-24 items-center justify-center">
+                      <svg className="h-24 w-24 -rotate-90" viewBox="0 0 96 96">
+                        <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth="7" />
+                        <circle
+                          cx="48"
+                          cy="48"
+                          r="40"
+                          fill="none"
+                          stroke={ringPct === 100 ? '#168356' : '#1d1d1f'}
+                          strokeWidth="7"
+                          strokeLinecap="round"
+                          strokeDasharray={251.2}
+                          strokeDashoffset={251.2 * (1 - ringPct / 100)}
+                          style={{ transition: 'stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease' }}
+                        />
+                      </svg>
+                      <span className="absolute font-mono text-[20px] font-bold text-[#1d1d1f] tabular-nums">
+                        <NumberFlow value={ringPct} suffix="%" />
+                      </span>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-semibold tracking-[0.06em] text-[#86868b] uppercase">
+                        BUILD PIPELINE PROGRESS
+                      </div>
+                      <div className="mt-1 text-[16px] font-bold text-[#1d1d1f]">
+                        {ringPct === 100 ? '全部校验通过 · 已上线' : '正在逐位滚动更新进度'}
+                      </div>
+                      <div className="mt-0.5 text-[12px] text-[#6e6e73]">
+                        百分号稳稳对齐，位数变化绝不抖动
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {[18, 56, 74, 100].map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        onClick={() => setRingPct(v)}
+                        className={`cursor-pointer rounded-full px-3 py-1.5 font-mono text-[12px] font-semibold transition ${
+                          ringPct === v
+                            ? 'bg-[#1d1d1f] text-white'
+                            : 'bg-white text-[#1d1d1f] shadow-xs hover:bg-[#e8e8ed]'
+                        }`}
+                      >
+                        {v}%
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {nfTab === 'stepper' && (
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-[#f5f5f7] p-5">
+                  <div>
+                    <div className="text-[11px] font-semibold tracking-[0.06em] text-[#86868b] uppercase">
+                      TEAM SEATS · $29 / SEAT
+                    </div>
+                    <div className="mt-1 text-[40px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f] tabular-nums">
+                      <NumberFlow
+                        value={seats * 29}
+                        format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
+                      />
+                      <span className="ml-1.5 text-[14px] font-medium text-[#86868b]">/ 月</span>
+                    </div>
+                  </div>
+
+                  <div className="inline-flex items-center gap-3 rounded-full bg-white p-1.5 shadow-xs">
+                    <button
+                      type="button"
+                      onClick={() => setSeats((s) => Math.max(1, s - 1))}
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]"
+                    >
+                      <Minus className="h-4 w-4" />
+                    </button>
+                    <span className="min-w-[46px] text-center font-mono text-[18px] font-bold text-[#1d1d1f] tabular-nums">
+                      <NumberFlow value={seats} suffix=" 人" />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSeats((s) => Math.min(99, s + 1))}
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#1d1d1f] text-white hover:bg-[#323236]"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </BentoTile>
           </ParallaxSlot>

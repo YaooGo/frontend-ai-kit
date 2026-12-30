@@ -227,6 +227,73 @@ body {
 .animate-micron-shake { animation: micron-shake 0.42s ease; }
 .animate-micron-pop { animation: micron-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
 
+/* Magic UI Marquee (smooth infinite dual-row with hover pause) */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 18s linear infinite;
+}
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 20s linear infinite;
+}
+.marquee-group:hover .marquee-track,
+.marquee-group:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Magic UI Shimmer Button light sweep */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+.shimmer-sweep-bar {
+  animation: shimmer-sweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Magic UI Orbiting Circles */
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.orbit-cw { animation: orbit-cw 14s linear infinite; }
+.orbit-ccw { animation: orbit-ccw 18s linear infinite; }
+
+/* React Bits ShinyText metallic sheen */
+@keyframes shiny-text-pan {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+.shiny-text-light {
+  background: linear-gradient(110deg, #52525b 32%, #111113 48%, #d4d4d8 52%, #52525b 68%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-text-pan 3.2s linear infinite;
+}
+.shiny-text-dark {
+  background: linear-gradient(110deg, #71717a 32%, #ffffff 50%, #71717a 68%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-text-pan 3.2s linear infinite;
+}
+
 /* React DayPicker refined monochrome styling */
 .rdp-root {
   --rdp-accent-color: #1d1d1f;
