@@ -111,7 +111,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
               installCmd="npm i cmdk"
               className="h-full"
             >
-            <div className="rounded-[20px] bg-[#f5f5f7] p-3">
+            <div className="rounded-[20px] bg-[#f5f5f7] p-3 text-[#1d1d1f]">
               <div className="overflow-hidden rounded-[14px] border border-black/6 bg-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)]">
                 <Command label="内联 cmdk 演示" className="!rounded-[14px] !border-0 !shadow-none">
                   <div className="flex items-center gap-2.5 border-b border-black/6 px-3.5 py-2.5">
@@ -253,7 +253,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
               installCmd="npm i @floating-ui/react"
               className="h-full"
             >
-            <div className="rounded-[20px] bg-[#f5f5f7] p-3">
+            <div className="rounded-[20px] bg-[#f5f5f7] p-3 text-[#1d1d1f]">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <div className="inline-flex gap-1 rounded-full bg-white p-1 shadow-xs">
                   {PLACEMENTS.map((pl) => (
@@ -334,7 +334,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
               </div>
 
               {nfTab === 'pricing' && (
-                <div className="flex flex-col justify-between gap-5 rounded-[20px] bg-[#f5f5f7] p-5">
+                <div className="flex flex-col justify-between gap-5 rounded-[20px] bg-[#f5f5f7] p-5 text-[#1d1d1f]">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="text-[11px] font-semibold tracking-[0.06em] text-[#86868b] uppercase">
@@ -394,7 +394,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
               )}
 
               {nfTab === 'ring' && (
-                <div className="flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-[#f5f5f7] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-[#f5f5f7] p-5 text-[#1d1d1f]">
                   <div className="flex items-center gap-5">
                     <div className="relative flex h-24 w-24 items-center justify-center">
                       <svg className="h-24 w-24 -rotate-90" viewBox="0 0 96 96">
@@ -449,7 +449,7 @@ export function UxComfortSection({ onOpenGlobalCmdk, darkMode }: UxComfortSectio
               )}
 
               {nfTab === 'stepper' && (
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-[#f5f5f7] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-[#f5f5f7] p-5 text-[#1d1d1f]">
                   <div>
                     <div className="text-[11px] font-semibold tracking-[0.06em] text-[#86868b] uppercase">
                       TEAM SEATS · $29 / SEAT
