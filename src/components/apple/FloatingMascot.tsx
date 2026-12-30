@@ -398,13 +398,43 @@ export function FloatingMascot({ isDarkZone }: FloatingMascotProps) {
             />
           </motion.div>
 
-          {/* Two cute little paws gripping the bottom edge of the frosted ring */}
-          <span className="pointer-events-none absolute right-[15px] bottom-[2px] z-20 flex h-[9px] w-[13px] items-center justify-center rounded-full border border-black/10 bg-[#e6dccb] shadow-xs">
-            <span className="h-[3px] w-[5px] rounded-full bg-[#e4a6a1]/80" />
-          </span>
-          <span className="pointer-events-none absolute bottom-[2px] left-[15px] z-20 flex h-[9px] w-[13px] items-center justify-center rounded-full border border-black/10 bg-[#e6dccb] shadow-xs">
-            <span className="h-[3px] w-[5px] rounded-full bg-[#e4a6a1]/80" />
-          </span>
+          {/* Two cute little paws holding up a mini "LIKE" sign at the bottom edge */}
+          <motion.div
+            key={`sign-${squishKey}`}
+            animate={
+              squishKey > 0
+                ? { scale: [1, 1.14, 0.95, 1], rotate: [-2, 3, -2] }
+                : { rotate: -2 }
+            }
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute -bottom-[6px] left-1/2 z-20 flex -translate-x-1/2 items-center"
+          >
+            {/* Left little paw gripping the left edge of the sign */}
+            <span className="relative z-10 -mr-[5px] flex h-[10px] w-[12px] items-center justify-center rounded-full border border-black/12 bg-[#e8dece] shadow-xs">
+              <span className="h-[3px] w-[4.5px] rounded-full bg-[#e4a6a1]/85" />
+            </span>
+
+            {/* Crisp miniature placard held by both paws */}
+            <span
+              className={`relative z-0 inline-flex items-center gap-0.5 rounded-[7px] px-2.5 py-[2.5px] font-mono text-[9.5px] leading-none font-extrabold tracking-[0.12em] shadow-md transition-colors ${
+                petCount > 0 && squishKey > 0
+                  ? 'border border-rose-300/60 bg-white text-[#1d1d1f]'
+                  : isDarkZone
+                    ? 'border border-white/80 bg-white text-[#1d1d1f]'
+                    : 'border border-black/10 bg-white text-[#1d1d1f]'
+              }`}
+            >
+              <span className={`text-[8.5px] ${petCount > 0 ? 'text-rose-500' : 'text-[#1d1d1f]/65'}`}>
+                ♥
+              </span>
+              <span>LIKE</span>
+            </span>
+
+            {/* Right little paw gripping the right edge of the sign */}
+            <span className="relative z-10 -ml-[5px] flex h-[10px] w-[12px] items-center justify-center rounded-full border border-black/12 bg-[#e8dece] shadow-xs">
+              <span className="h-[3px] w-[4.5px] rounded-full bg-[#e4a6a1]/85" />
+            </span>
+          </motion.div>
         </motion.button>
       </div>
     </div>
