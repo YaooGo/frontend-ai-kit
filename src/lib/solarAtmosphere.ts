@@ -27,18 +27,30 @@ export interface SolarAtmosphere {
 }
 
 // Carefully tuned, gallery-grade Apple Weather / VisionOS restrained solar keyframes.
-// Zero garish neon, zero muddy corporate blue, airy frosted-glass readability at every hour.
+// Daytime: warm peach dawn -> sunlit silver noon -> golden apricot sunset.
+// Evening: smoky desaturated slate-blue twilight (19:30–22:00) -> pure obsidian silver-moonlight midnight (22:30–05:15).
 const SOLAR_KEYFRAMES: SolarKeyframe[] = [
   {
     hour: 0,
-    label: '星夜深蓝',
-    skyTop: [9, 17, 36],
-    skyMid: [15, 29, 58],
-    skyBot: [23, 46, 89],
-    sunOuter: [63, 115, 196],
-    sunCore: [166, 200, 255],
-    horizon: [36, 74, 138],
-    stars: 0.48,
+    label: '曜石月夜',
+    skyTop: [9, 10, 13],
+    skyMid: [15, 17, 22],
+    skyBot: [22, 25, 32],
+    sunOuter: [176, 188, 208],
+    sunCore: [232, 238, 248],
+    horizon: [58, 64, 78],
+    stars: 0.42,
+  },
+  {
+    hour: 4.5,
+    label: '黎明前夜',
+    skyTop: [10, 12, 17],
+    skyMid: [18, 21, 29],
+    skyBot: [28, 32, 43],
+    sunOuter: [168, 180, 202],
+    sunCore: [224, 232, 245],
+    horizon: [74, 80, 98],
+    stars: 0.34,
   },
   {
     hour: 6.25,
@@ -75,25 +87,36 @@ const SOLAR_KEYFRAMES: SolarKeyframe[] = [
   },
   {
     hour: 20.25,
-    label: '暮光冰蓝',
-    skyTop: [17, 30, 61],
-    skyMid: [29, 53, 100],
-    skyBot: [54, 88, 145],
-    sunOuter: [93, 150, 232],
-    sunCore: [184, 214, 255],
-    horizon: [214, 141, 115],
-    stars: 0.34,
+    label: '暮光烟蓝',
+    skyTop: [18, 23, 34],
+    skyMid: [28, 37, 54],
+    skyBot: [42, 54, 76],
+    sunOuter: [108, 136, 178],
+    sunCore: [196, 214, 238],
+    horizon: [198, 142, 118],
+    stars: 0.28,
+  },
+  {
+    hour: 22.5,
+    label: '曜石月夜',
+    skyTop: [10, 11, 15],
+    skyMid: [16, 18, 24],
+    skyBot: [23, 26, 34],
+    sunOuter: [176, 188, 208],
+    sunCore: [232, 238, 248],
+    horizon: [62, 68, 84],
+    stars: 0.42,
   },
   {
     hour: 24,
-    label: '星夜深蓝',
-    skyTop: [9, 17, 36],
-    skyMid: [15, 29, 58],
-    skyBot: [23, 46, 89],
-    sunOuter: [63, 115, 196],
-    sunCore: [166, 200, 255],
-    horizon: [36, 74, 138],
-    stars: 0.48,
+    label: '曜石月夜',
+    skyTop: [9, 10, 13],
+    skyMid: [15, 17, 22],
+    skyBot: [22, 25, 32],
+    sunOuter: [176, 188, 208],
+    sunCore: [232, 238, 248],
+    horizon: [58, 64, 78],
+    stars: 0.42,
   },
 ];
 
@@ -160,9 +183,10 @@ export function computeSolarAtmosphere(hourInput: number): SolarAtmosphere {
   }
 
   // Restrained, airy alpha levels (克制轻透) so foreground typography always stays razor-sharp
-  const outerAlpha = isDark ? 0.32 : 0.42;
-  const coreAlpha = isDark ? 0.22 : 0.50;
-  const horAlpha = isDark ? 0.24 : 0.32;
+  const isDeepMidnight = hour >= 22 || hour < 5.2;
+  const outerAlpha = isDark ? (isDeepMidnight ? 0.16 : 0.26) : 0.42;
+  const coreAlpha = isDark ? (isDeepMidnight ? 0.14 : 0.20) : 0.50;
+  const horAlpha = isDark ? (isDeepMidnight ? 0.20 : 0.22) : 0.32;
 
   return {
     hour,
@@ -172,7 +196,7 @@ export function computeSolarAtmosphere(hourInput: number): SolarAtmosphere {
     sunOuterGradient: `radial-gradient(circle, ${rgba(sunOuter, outerAlpha)} 0%, ${rgba(sunOuter, 0)} 70%)`,
     sunCoreGradient: `radial-gradient(circle, ${rgba(sunCore, coreAlpha)} 0%, ${rgba(sunCore, 0)} 72%)`,
     horizonGradient: `radial-gradient(ellipse at 50% 62%, ${rgba(horizon, horAlpha)} 0%, transparent 72%)`,
-    veilBg: isDark ? 'rgba(9, 16, 32, 0.30)' : 'rgba(255, 255, 255, 0.48)',
+    veilBg: isDark ? 'rgba(10, 11, 15, 0.34)' : 'rgba(255, 255, 255, 0.48)',
     sunX,
     sunY,
     starsOpacity,
