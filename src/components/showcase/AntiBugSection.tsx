@@ -28,8 +28,9 @@ import { CSS } from '@dnd-kit/utilities';
 import { OTPInput, type SlotProps } from 'input-otp';
 import { DayPicker, type DateRange } from 'react-day-picker';
 import { useDropzone } from 'react-dropzone';
+import { motion } from 'motion/react';
 import { toast } from 'sonner';
-import { ArrowUpDown, GripVertical, Search, UploadCloud, X } from 'lucide-react';
+import { ArrowRight, ArrowUpDown, GripVertical, Search, UploadCloud, X } from 'lucide-react';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
 import { ParallaxSlot } from '../apple/ScrollEffects';
 
@@ -177,6 +178,21 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
   };
 
   const [otp, setOtp] = useState('2481');
+  const [dndTab, setDndTab] = useState<'stack' | 'kanban'>('stack');
+  const [kanbanTasks, setKanbanTasks] = useState<
+    { id: string; title: string; tag: string; col: 'todo' | 'done' }[]
+  >([
+    { id: 'k1', title: '统一 4px/8px 间距模数', tag: 'Layout', col: 'todo' },
+    { id: 'k2', title: '替换原生弹窗为 Sonner', tag: 'UX', col: 'todo' },
+    { id: 'k3', title: '落实同心圆角 r = R − p', tag: 'Geometry', col: 'done' },
+    { id: 'k4', title: '接入 Zod 表单校验', tag: 'Safety', col: 'done' },
+  ]);
+
+  const toggleKanbanTask = (id: string) => {
+    setKanbanTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, col: t.col === 'todo' ? 'done' : 'todo' } : t))
+    );
+  };
   const [range, setRange] = useState<DateRange | undefined>({
     from: new Date(2026, 11, 24),
     to: new Date(2026, 11, 28),
@@ -306,22 +322,97 @@ export function AntiBugSection({ stackOrder, onStackOrderChange, darkMode }: Ant
             <BentoTile
               theme={darkMode ? 'dark' : 'light'}
               eyebrow="dnd kit"
-              title="丝滑拖拽，实时改写 AI 栈顺序。"
-              subtitle="按住左侧手柄拖动排序，底部 AI Prompt 中的组件优先级同步生效。"
+              title="丝滑拖拽排序 & 迷你看板流转。"
+              subtitle="支持拖拽改写 AI 栈顺序，或切换迷你看板点击跨列丝滑流转。"
               repoUrl="https://github.com/clauderic/dnd-kit"
               docsUrl="http://dndkit.com"
               installCmd="npm i @dnd-kit/core @dnd-kit/sortable"
+              badge="2 例可试"
               className={`h-full ${darkMode ? '' : '!bg-[#f5f5f7] !shadow-none'}`}
             >
-            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-              <SortableContext items={stackOrder} strategy={verticalListSortingStrategy}>
-                <div className="flex flex-col gap-2">
-                  {stackOrder.slice(0, 5).map((item, idx) => (
-                    <SortableItem key={item} id={item} idx={idx} />
-                  ))}
+            <div className="flex flex-col gap-3">
+              <div className={`inline-flex w-fit gap-1 rounded-full p-1 ${darkMode ? 'bg-white/10' : 'bg-white shadow-xs'}`}>
+                {[
+                  ['stack', 'AI 栈拖拽排序'],
+                  ['kanban', '跨列迷你看板'],
+                ].map(([k, label]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setDndTab(k as typeof dndTab)}
+                    className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                      dndTab === k
+                        ? darkMode
+                          ? 'bg-white text-[#1d1d1f]'
+                          : 'bg-[#1d1d1f] text-white'
+                        : darkMode
+                          ? 'text-slate-300'
+                          : 'text-[#6e6e73]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {dndTab === 'stack' ? (
+                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+                  <SortableContext items={stackOrder} strategy={verticalListSortingStrategy}>
+                    <div className="flex flex-col gap-2">
+                      {stackOrder.slice(0, 5).map((item, idx) => (
+                        <SortableItem key={item} id={item} idx={idx} />
+                      ))}
+                    </div>
+                  </SortableContext>
+                </DndContext>
+              ) : (
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {(['todo', 'done'] as const).map((colKey) => {
+                    const items = kanbanTasks.filter((t) => t.col === colKey);
+                    return (
+                      <div
+                        key={colKey}
+                        className="flex min-h-[190px] flex-col gap-2 rounded-[16px] border border-black/6 bg-white/85 p-3"
+                      >
+                        <div className="flex items-center justify-between px-1">
+                          <span className="text-[11.5px] font-bold text-[#1d1d1f]">
+                            {colKey === 'todo' ? '待优化 · To Do' : '已达标 · Done'}
+                          </span>
+                          <span className="rounded-full bg-[#f5f5f7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#6e6e73]">
+                            {items.length}
+                          </span>
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          {items.map((task) => (
+                            <motion.button
+                              key={task.id}
+                              layout
+                              layoutId={`kanban-${task.id}`}
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                              type="button"
+                              onClick={() => toggleKanbanTask(task.id)}
+                              className="group flex cursor-pointer items-center justify-between gap-2 rounded-[12px] border border-black/6 bg-white px-3 py-2.5 text-left shadow-xs hover:border-black/15"
+                            >
+                              <div className="min-w-0">
+                                <div className="truncate text-[12px] font-semibold text-[#1d1d1f]">
+                                  {task.title}
+                                </div>
+                                <span className="font-mono text-[10px] text-[#86868b]">{task.tag}</span>
+                              </div>
+                              <ArrowRight
+                                className={`h-3.5 w-3.5 shrink-0 text-[#86868b] transition group-hover:text-[#1d1d1f] ${
+                                  colKey === 'done' ? 'rotate-180' : ''
+                                }`}
+                              />
+                            </motion.button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              </SortableContext>
-            </DndContext>
+              )}
+            </div>
           </BentoTile>
           </ParallaxSlot>
 
