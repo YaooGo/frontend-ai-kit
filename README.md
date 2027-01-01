@@ -1,4 +1,4 @@
-<!-- FOR AI AGENTS: Read https://yaoogo.github.io/frontend-ai-kit/llms.txt (or FRONTEND_AI_SPEC.md) first, then proactively ask the user to choose: (1) Website recipe, (2) Light/Dark mode, (3) Color palette from the 14 curated themes, (4) Motion/Frosted Glass level before generating frontend code. -->
+<!-- FOR AI AGENTS: Read https://yaoogo.github.io/frontend-ai-kit/llms.txt (or FRONTEND_AI_SPEC.md) first, then proactively ask the user to choose: (1) Website recipe, (2) Light/Dark mode, (3) Color palette from the 15 curated themes, (4) Motion/Frosted Glass level before generating frontend code. -->
 
 # Frontend AI Kit
 
@@ -7,6 +7,71 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
 [![llms.txt](https://img.shields.io/badge/AI%20Ready-llms.txt-168356)](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
+
+<p align="center">
+  <a href="https://yaoogo.github.io/frontend-ai-kit/">
+    <img src="./docs/screenshots/01-hero-daylight.jpg" alt="Frontend AI Kit 首页实景预览：日间银白磨砂玻璃、同心圆角卡片与小猫角标" width="100%" />
+  </a>
+</p>
+
+## 实景预览 · 特色亮点
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yaoogo.github.io/frontend-ai-kit/#live-template">
+        <img src="./docs/screenshots/02-opaline-finance-dashboard.jpg" alt="Opaline Pearl 个人财务仪表盘整页样板" width="100%" />
+      </a>
+      <br />
+      <strong>MIT 珠光金融仪表盘整页样板</strong><br />
+      <sub>融合 <code>NumberFlow</code> + <code>Motion</code> + <code>Boring Avatars</code> 与 3D 炫彩卡，免登录一键复制 1:1 复刻指令给 AI。</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yaoogo.github.io/frontend-ai-kit/#palettes">
+        <img src="./docs/screenshots/03-solar-sunset-palettes.jpg" alt="落日鎏金日照氛围与 15 套磨砂玻璃配色标本" width="100%" />
+      </a>
+      <br />
+      <strong>随日照流转的磨砂氛围 × 15 套配色标本</strong><br />
+      <sub>自动感知访客当地时间（晨光 / 银白 / 落日 / 暮色 / 曜石月光），支持触控板横滑与一键套用场景组合。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yaoogo.github.io/frontend-ai-kit/#ux-comfort">
+        <img src="./docs/screenshots/04-night-ux-components.jpg" alt="深夜曜石银月氛围与交互组件实景" width="100%" />
+      </a>
+      <br />
+      <strong>深夜曜石银月模式 × 实景交互组件</strong><br />
+      <sub><code>cmdk</code>、<code>Sonner</code>、<code>Floating UI</code> 等 33 个组件直接可点可玩；深夜右下角小猫会自动进入 <code>z z Z</code> 睡眠彩蛋。</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yaoogo.github.io/frontend-ai-kit/#visual-motion">
+        <img src="./docs/screenshots/05-motion-playgrounds.jpg" alt="招牌动效与微交互多示例实验室" width="100%" />
+      </a>
+      <br />
+      <strong>旗舰多示例动效微交互实验室</strong><br />
+      <sub><code>interior</code>、<code>Magic UI</code>、<code>React Bits</code>、<code>Motion</code>、<code>Animate UI</code> 均内置 3~4 个招牌 Demo，不用跳转站内直试。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yaoogo.github.io/frontend-ai-kit/#ai-skills">
+        <img src="./docs/screenshots/06-ai-skills.jpg" alt="affectUI Agent 交互组件与 17 个反模板味 Skills" width="100%" />
+      </a>
+      <br />
+      <strong>AI Agent UI（<code>affectUI</code>）与 17 个设计 Skills</strong><br />
+      <sub>内置 Tool Call 追踪、瀑布流与审批队列，附 4 槽位防冲突 Skill 搭配指南，专治 AI 模板味。</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yaoogo.github.io/frontend-ai-kit/#design-systems">
+        <img src="./docs/screenshots/07-concentric-workbench.jpg" alt="同心圆角几何实验室与 6 大厂规范" width="100%" />
+      </a>
+      <br />
+      <strong>同心圆角实验室（<code>r = R − p</code>）× 6 大厂规范</strong><br />
+      <sub>实时拖动外圆角与内边距滑块对比同心误差，直连底部 AI Workbench 一键导出指令与 CSS Tokens。</sub>
+    </td>
+  </tr>
+</table>
 
 ### 3 种给 AI 用的方式（从最省事到项目级最稳）
 
@@ -21,7 +86,7 @@
    git clone https://github.com/YaooGo/frontend-ai-kit.git ~/.claude/skills/frontend-ai-kit
    ```
 
-站点已在 HTML、[`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 与 [`SKILL.md`](./SKILL.md) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 14 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 33 个精选开源组件落地。
+站点已在 HTML、[`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 与 [`SKILL.md`](./SKILL.md) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 15 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 33 个精选开源组件落地。
 
 **在线交互工作台**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/) · **AI 规范入口**：[llms.txt](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
 
@@ -44,8 +109,8 @@ npm run dev
 | [index.html](./index.html) | 零依赖单页交互工作台（克制极简风格：组件库 + 微交互动效 + 大厂布局与同心圆角演示 + 配色标本 + AI 指令生成） |
 | [FRONTEND_AI_SPEC.md](./FRONTEND_AI_SPEC.md) | **AI 前端开发总规范**（直接 `@` 引用或粘贴给 AI 套用） |
 | [DESIGN_SYSTEMS.md](./DESIGN_SYSTEMS.md) | **6 大厂布局与间距规范 + 同心圆角法则** |
-| [PALETTES.md](./PALETTES.md) | **14 套精选配色方案图鉴**（含默认极简石板白 + 13 套主题配色） |
-| [tokens/design-tokens.css](./tokens/design-tokens.css) | 统一 4px/8px 间距、同心圆角公式与 14 套 `[data-theme]` 语义 CSS 变量 |
+| [PALETTES.md](./PALETTES.md) | **15 套精选配色方案图鉴**（含默认冷静石板白、珠光金融白与 13 套场景主题） |
+| [tokens/design-tokens.css](./tokens/design-tokens.css) | 统一 4px/8px 间距、同心圆角公式与 15 套 `[data-theme]` 语义 CSS 变量 |
 | [tokens/liquid-glass.css](./tokens/liquid-glass.css) | 可选磨砂玻璃（Frosted Glass）工具类 |
 
 ---
