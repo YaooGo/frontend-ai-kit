@@ -19,6 +19,7 @@ import { PaletteGallery } from './components/PaletteGallery';
 import { FloatingChapterDock } from './components/apple/ScrollEffects';
 import { FloatingMascot } from './components/apple/FloatingMascot';
 import { SolarBackdrop } from './components/apple/SolarBackdrop';
+import { GitHubStarButton } from './components/apple/GitHubStarButton';
 
 const DEFAULT_STACK = [
   'cmdk（⌘K 全局命令面板）',
@@ -185,7 +186,7 @@ export default function App() {
             <span>Frontend AI Kit</span>
           </a>
 
-          <nav className="hidden items-center gap-6 text-[12px] font-medium md:flex">
+          <nav className="hidden items-center gap-5 text-[12px] font-medium md:flex lg:gap-6">
             {CHAPTERS.slice(1).map((ch) => {
               const isAct = activeChapterId === ch.id;
               return (
@@ -224,18 +225,7 @@ export default function App() {
               </kbd>
             </button>
 
-            <a
-              href="https://github.com/YaooGo/frontend-ai-kit"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`rounded-full px-3.5 py-1 text-[11.5px] font-semibold no-underline transition ${
-                darkMode
-                  ? 'bg-white text-[#1d1d1f] hover:bg-slate-200'
-                  : 'bg-[#1d1d1f] text-white hover:bg-[#323236]'
-              }`}
-            >
-              GitHub
-            </a>
+            <GitHubStarButton darkMode={darkMode} />
           </div>
         </div>
         {/* Subtle graphite / white scroll progress hairline */}
