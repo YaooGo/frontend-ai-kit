@@ -698,6 +698,19 @@ export const AI_DESIGN_SKILLS: AiSkillItem[] = [
     bestFor: '上线前严格走查界面细节与前端工程最佳实践',
   },
   {
+    id: 'gsap-skills',
+    name: 'GSAP Official Skills',
+    repoName: 'greensock/gsap-skills',
+    repo: 'https://github.com/greensock/gsap-skills',
+    stars: 20831,
+    starsLabel: '20.8k',
+    focus: 'GSAP 官方动效',
+    tier: 'flagship',
+    roleTag: '动效',
+    desc: 'GreenSock 官方推出的 GSAP Agent Skills，教 AI 正确使用 ScrollTrigger、时间轴编排与全部免费插件，告别错用卡顿。',
+    bestFor: '复杂滚动叙事官网、时间轴动效与高帧率交互编排',
+  },
+  {
     id: 'stitch-skills',
     name: 'Google Stitch Skills',
     repoName: 'google-labs-code/stitch-skills',
@@ -709,6 +722,19 @@ export const AI_DESIGN_SKILLS: AiSkillItem[] = [
     roleTag: '规范',
     desc: 'Google Labs 官方设计的 Agent Skills（配合 Stitch MCP），先生成结构化设计说明书管住审美再写 UI，原生兼容 Antigravity。',
     bestFor: '从 0 到 1 先沉淀设计系统文档再批量生成页面',
+  },
+  {
+    id: 'logo-design-skill',
+    name: 'Logo Design Skill',
+    repoName: 'kaankiziltug/logo-design-skill',
+    repo: 'https://github.com/kaankiziltug/logo-design-skill',
+    stars: 10524,
+    starsLabel: '10.5k',
+    focus: 'SVG Logo 设计',
+    tier: 'flagship',
+    roleTag: '垂直',
+    desc: '面向 AI Agent 的专业 Logo 设计技能：内置 1,400+ 经典 Logo 参考库、设计流程、SVG 几何工艺与缩放可用性校验工具。',
+    bestFor: '独立产品与开源项目从零打造克制、可缩放的矢量 Logo',
   },
   {
     id: 'transitions-dev',
@@ -735,6 +761,19 @@ export const AI_DESIGN_SKILLS: AiSkillItem[] = [
     roleTag: '记忆',
     desc: '专为设计工程打造的持久记忆与强制约束 Skill：把项目的间距、配色与层级决定记住，下次开新对话不再跑偏重犯。',
     bestFor: '长期迭代项目，保持多轮对话 UI 风格高度一致',
+  },
+  {
+    id: 'dimensional-drawing',
+    name: 'Dimensional Drawing',
+    repoName: 'enesozturk/dimensional-drawing',
+    repo: 'https://github.com/enesozturk/dimensional-drawing',
+    stars: 2656,
+    starsLabel: '2.7k',
+    focus: '苹果风尺寸蓝图',
+    tier: 'vertical',
+    roleTag: '规范',
+    desc: '为 UI 组件自动生成苹果工业设计风的尺寸工程标注图（间距、圆角、比例标尺），直观展示组件几何规范。',
+    bestFor: '设计系统文档、组件库展示页与设计工程规范走查',
   },
   {
     id: 'no-slop-ui',
@@ -787,8 +826,8 @@ export const SKILL_PAIRING_GUIDE = [
     picks: '落地页选 taste-skill / hallmark · 中后台选 no-slop-ui · 综合选 ui-ux-pro-max',
   },
   {
-    slot: '03 · 动效与过渡（二选一）',
-    picks: 'emilkowalski/skills（物理弹簧手感）或 transitions.dev（66 种现成过渡）',
+    slot: '03 · 动效与过渡（三选一）',
+    picks: 'emilkowalski/skills（微交互手感）· transitions.dev（66 过渡）· gsap-skills（滚动叙事）',
   },
   {
     slot: '04 · 自查与设计记忆（常驻）',
@@ -1195,12 +1234,12 @@ export function buildPromptText(p: PaletteItem, stackOrder: string[]): string {
 3. 优先选用的组件栈顺序（来自 dnd-kit 拖拽排序）
    - ${stackOrder.join(' → ')}
 
-4. 完整开源选型清单（33 个精选库 + 14 个 AI 设计 Skills）
+4. 完整开源选型清单（33 个精选库 + 17 个 AI 设计 Skills）
    - 基础组件 (10)：sonner | cmdk | input-otp | @number-flow/react | embla-carousel-react | @dnd-kit/core | react-day-picker | react-dropzone | @tanstack/react-table | @floating-ui/react
    - 微交互动效 (12)：motion | react-bits (含 MCP，克制选用文字与低速底图) | animate-ui (shadcn 原语动效) | interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
    - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars
    - AI Agent UI (1)：affectUI (flohoeller/affectui · Tool Call Card / Decision Inbox / Trace Waterfall，单文件 + shadcn/MCP)
-   - 推荐防冲突 AI Skills 互补组合（勿 14 个同时全局启用）：大牌参考（awesome-design-md）+ 主基调 1 选（taste-skill / hallmark / no-slop-ui）+ 动效（emilkowalski/skills 或 transitions.dev）+ 自查与记忆（impeccable / vercel-labs/agent-skills + interface-design）`;
+   - 推荐防冲突 AI Skills 互补组合（勿 17 个同时全局启用）：大牌参考（awesome-design-md）+ 主基调 1 选（taste-skill / hallmark / no-slop-ui）+ 动效（emilkowalski/skills / transitions.dev / gsap-skills）+ 自查与记忆（impeccable / vercel-labs/agent-skills + interface-design）；按需启用 logo-design-skill 与 dimensional-drawing`;
 }
 
 export function buildCssText(p: PaletteItem): string {

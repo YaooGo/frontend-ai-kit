@@ -85,15 +85,18 @@ const INVENTORY_GROUPS = [
   {
     id: 'ai-skills',
     title: 'AI Agent UI & 设计 Skills',
-    count: '1+14',
+    count: '1+17',
     target: '#ai-skills',
     items: [
       'affectUI (MCP)',
       'awesome-design-md',
       'vercel/agent-skills',
+      'greensock/gsap-skills',
       'google/stitch-skills',
+      'logo-design-skill',
       'transitions.dev',
       'interface-design',
+      'dimensional-drawing',
       'anthropics/skills',
       'ui-ux-pro-max',
       'taste-skill',
@@ -287,7 +290,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
                 <div className="text-[13.5px] font-bold tracking-[-0.015em]">
-                  喵！这是你整理的 67 项清单
+                  喵！这是你整理的 70 项清单
                 </div>
                 <div className={`text-[11px] ${isDarkZone ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
                   {isSleeping
@@ -302,7 +305,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
                     : 'bg-[#168356]/10 text-[#168356]'
                 }`}
               >
-                67 项
+                70 项
               </span>
             </div>
 
@@ -446,7 +449,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
           }
           whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.92 }}
-          aria-label="悬停查看 67 项清单，点击摸摸小猫"
+          aria-label="悬停查看 70 项清单，点击摸摸小猫"
           className="group relative flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 focus:outline-none"
         >
           {/* Soft floating ambient shadow */}
@@ -476,7 +479,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
                   : 'bg-[#1d1d1f] text-white ring-white'
               }`}
             >
-              67
+              70
             </motion.span>
           )}
 

@@ -110,8 +110,8 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 #### E. AI Agent UI Components (1 Repo)
 - `affectUI` (`npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`, https://github.com/flohoeller/affectui, https://www.affectui.com) — single-file React 19 UI components for AI agents (Tool Call Card, Decision Inbox, Agent Tree, Trace Waterfall); zero external CSS setup, install via shadcn CLI or MCP.
 
-### 3. Curated AI Frontend Design Skills (14 Repos — Anti-AI-Slop & Design Memory)
-> **Anti-Conflict Rule**: Do NOT enable all 14 skills globally at once. Pair by non-overlapping roles: **1 brand reference** (`awesome-design-md`) + **1 primary aesthetic skill** + **1 motion skill** (`emilkowalski/skills` or `transitions.dev`) + **pre-ship audit & memory** (`impeccable` / `vercel-labs/agent-skills` + `interface-design`).
+### 3. Curated AI Frontend Design Skills (17 Repos — Anti-AI-Slop, Motion, Logo & Specs)
+> **Anti-Conflict Rule**: Do NOT enable all 17 skills globally at once. Pair by non-overlapping roles: **1 brand reference** (`awesome-design-md`) + **1 primary aesthetic skill** + **1 motion skill** (`emilkowalski/skills` / `transitions.dev` / `gsap-skills`) + **pre-ship audit & memory** (`impeccable` / `vercel-labs/agent-skills` + `interface-design`), plus on-demand `logo-design-skill` & `dimensional-drawing`.
 
 - `anthropics/skills` (https://github.com/anthropics/skills) — Official Agent Skills repository & reference standard
 - `nextlevelbuilder/ui-ux-pro-max-skill` (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — Cross-platform UX rules & design intelligence
@@ -121,9 +121,12 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - `Nutlope/hallmark` (https://github.com/Nutlope/hallmark) — Brand page anti-AI-slop skill for Claude Code, Cursor & Codex
 - `emilkowalski/skills` (https://github.com/emilkowalski/skills) — Motion & interaction polish by the creator of Sonner / Vaul
 - `vercel-labs/agent-skills` (https://github.com/vercel-labs/agent-skills) — Official Vercel Agent Skills (`web-design-guidelines` spacing, alignment & state audit)
+- `greensock/gsap-skills` (https://github.com/greensock/gsap-skills) — Official GSAP Agent Skills (ScrollTrigger, timeline choreography & all free GSAP plugins)
 - `google-labs-code/stitch-skills` (https://github.com/google-labs-code/stitch-skills) — Official Google Labs Stitch MCP design-spec skills (Antigravity / Claude Code / Cursor)
+- `kaankiziltug/logo-design-skill` (https://github.com/kaankiziltug/logo-design-skill) — SVG logo design skill with 1,400+ logo reference library & legibility testing tools
 - `Jakubantalik/transitions.dev` (https://github.com/Jakubantalik/transitions.dev) — 66 production-ready UI transitions + motion agent skills
 - `Dammyjay93/interface-design` (https://github.com/Dammyjay93/interface-design) — Persistent design memory & consistency enforcement across sessions
+- `enesozturk/dimensional-drawing` (https://github.com/enesozturk/dimensional-drawing) — Apple-style dimensional engineering spec drawings for UI components
 - `LeoStehlik/no-slop-ui` (https://github.com/LeoStehlik/no-slop-ui) — Dashboards & admin tables (fixes buried actions & hard-to-scan tables)
 - `prathameshagrawal/design-anti-slop` (https://github.com/prathameshagrawal/design-anti-slop) — Layout structure, grid rhythm & anti-template discipline
 - `agshinrajabov/no-slop-design` (https://github.com/agshinrajabov/no-slop-design) — Moodboard-first research & token generation before coding

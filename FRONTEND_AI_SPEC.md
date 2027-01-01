@@ -1,6 +1,6 @@
 # AI 前端开发与审美沉淀规范（Direct Apply Spec）
 
-> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、14 套实测精选配色方案、33 个现代开源组件库选型与 14 个反模板味 AI 前端设计 Skills。
+> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、14 套实测精选配色方案、33 个现代开源组件库选型与 17 个反模板味 AI 前端设计 Skills。
 
 ---
 
@@ -118,9 +118,9 @@
 | :--- | :--- | :--- | :--- |
 | AI Agent 交互组件 + MCP | **affectUI** | `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json` | 专为 Agent 打造的 React 19 单文件组件（Tool Call Card / Decision Inbox / Agent Tree / Trace Waterfall），零外部样式配置，支持 shadcn 与 MCP |
 
-### AI 前端设计 Skills（14 个 · 防「AI Slop」与跨会话设计记忆）
+### AI 前端设计 Skills（17 个 · 防「AI Slop」、动效、Logo、蓝图与记忆）
 
-> **防冲突建议**：不要把 14 个全部全局启用，按职责互补组合最稳：**1 份大牌参考**（`awesome-design-md`）+ **1 个主风格基调**（落地页选 `taste-skill / hallmark`，中后台选 `no-slop-ui`，综合选 `ui-ux-pro-max-skill`）+ **1 个动效手感**（`emilkowalski/skills` 或 `transitions.dev`）+ **常驻自查与记忆**（`impeccable` / `vercel-labs/agent-skills` + `interface-design`）。
+> **防冲突建议**：不要把 17 个全部全局启用，按职责互补组合最稳：**1 份大牌参考**（`awesome-design-md`）+ **1 个主风格基调**（落地页选 `taste-skill / hallmark`，中后台选 `no-slop-ui`，综合选 `ui-ux-pro-max-skill`）+ **1 个动效手感**（`emilkowalski/skills` / `transitions.dev` / `gsap-skills`）+ **常驻自查与记忆**（`impeccable` / `vercel-labs/agent-skills` + `interface-design`），按需启用 `logo-design-skill` 与 `dimensional-drawing`。
 
 | 定位 | 仓库 | Stars | 擅长场景 |
 | :--- | :--- | --: | :--- |
@@ -132,9 +132,12 @@
 | 品牌官网 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 73.0k | 品牌叙事与高辨识度官网设计 |
 | 动效打磨 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 68.6k | Sonner 作者沉淀的物理动效与微交互手感 |
 | 官方规范自查 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 36.6k | Vercel 官方 Skills，逐条审查间距、对齐、交互态与无障碍 |
+| GSAP 官方动效 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 20.8k | GreenSock 官方 GSAP 技能，掌握 ScrollTrigger 与时间轴编排 |
 | Google 说明书 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 19.2k | Google Labs 官方 Stitch MCP 技能，先出设计说明书管住审美 |
+| SVG Logo 设计 | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | 10.5k | 内置 1,400+ Logo 参考库、SVG 几何打磨与可用性测试工具 |
 | 66 种过渡 | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 8.7k | 66 种现成过渡动效与配套 UI Motion Agent Skills |
 | 跨会话记忆 | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | 6.3k | 持久化记录间距/配色/层级决定，跨会话不跑偏重犯 |
+| 苹果风尺寸蓝图 | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | 2.7k | 生成苹果工业风 UI 组件尺寸工程标注图（间距/圆角/标尺） |
 | 中后台 / 仪表盘 | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 消除中后台「深埋操作」与「难扫描表格」 |
 | 布局结构 | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白比例与视觉结构 |
 | 情绪板先行 | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 写代码前先调研输出 Moodboard 与 Design Tokens |

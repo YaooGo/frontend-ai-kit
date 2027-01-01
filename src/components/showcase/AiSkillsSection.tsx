@@ -167,8 +167,8 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
       '   - 落地页/官网：https://github.com/Leonxlnx/taste-skill 或 https://github.com/Nutlope/hallmark',
       '   - 中后台仪表盘：https://github.com/LeoStehlik/no-slop-ui',
       '   - 多端综合 UX：https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
-      '3. 动效与过渡（二选一）：',
-      '   - https://github.com/emilkowalski/skills 或 https://github.com/Jakubantalik/transitions.dev',
+      '3. 动效与过渡（按需选 1 个）：',
+      '   - https://github.com/emilkowalski/skills 或 https://github.com/Jakubantalik/transitions.dev 或 https://github.com/greensock/gsap-skills',
       '4. 交付自查 + 跨会话记忆（常驻）：',
       '   - 自查：https://github.com/pbakaus/impeccable 或 https://github.com/vercel-labs/agent-skills',
       '   - 记忆：https://github.com/Dammyjay93/interface-design',
@@ -212,10 +212,10 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               darkMode ? 'apple-headline-dark' : 'apple-headline-light'
             }`}
           >
-            Agent 交互组件，与 14 个反模板味 Skills。
+            Agent 交互组件，与 17 个反模板味 Skills。
           </h2>
           <p className={`mt-3 text-[15px] ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），并系统沉淀 14 个高星前端设计 Skills（覆盖大牌参考、官方规范、动效过渡、审查与跨会话记忆）。
+            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），并系统沉淀 17 个高星前端设计 Skills（覆盖大牌参考、官方规范、动效、Logo、尺寸蓝图与跨会话记忆）。
           </p>
         </AppleReveal>
 
@@ -591,7 +591,7 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
           </BentoTile>
         </div>
 
-        {/* 14 AI Frontend Design Skills Directory */}
+        {/* 17 AI Frontend Design Skills Directory */}
         <div
           className={`rounded-[32px] p-6 sm:p-8 ${
             darkMode ? 'pro-tile text-[#f5f5f7]' : 'card-fintech text-[#1d1d1f]'
@@ -602,14 +602,14 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               <div className="mb-1 flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-[#86868b]" />
                 <span className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#86868b] uppercase">
-                  AI FRONTEND DESIGN SKILLS · 14 REPOS
+                  AI FRONTEND DESIGN SKILLS · 17 REPOS
                 </span>
               </div>
               <h3 className="m-0 text-[22px] font-bold tracking-[-0.025em] sm:text-[26px]">
-                AI 前端设计 Skills 全景（14 个 · 治「AI 模板味」）
+                AI 前端设计 Skills 全景（17 个 · 治「AI 模板味」）
               </h3>
               <p className="mt-1 mb-0 text-[13px] text-[#86868b]">
-                覆盖大牌参考说明书、Vercel / Google / Anthropic 官方规范、过渡动效与跨会话设计记忆。
+                覆盖大牌参考说明书、Vercel / Google / Anthropic 官方规范、GSAP 动效、SVG Logo、苹果尺寸蓝图与跨会话记忆。
               </p>
             </div>
 
@@ -619,9 +619,9 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               }`}
             >
               {[
-                ['all', '全部 14'],
-                ['flagship', '现象级标杆 9'],
-                ['vertical', '专精与垂直 5'],
+                ['all', '全部 17'],
+                ['flagship', '现象级标杆 11'],
+                ['vertical', '专精与垂直 6'],
               ].map(([key, label]) => (
                 <button
                   key={key}
@@ -745,7 +745,7 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-[13.5px] font-bold">
-                  防冲突建议：不要把 14 个全部全局启用，按「参考 + 基调 + 动效 + 自查记忆」组合
+                  防冲突建议：不要把 17 个全部全局启用，按「参考 + 基调 + 动效 + 自查记忆」组合
                 </div>
                 <div className="text-[12px] text-[#86868b]">
                   审美基调类 Skill 同时生效容易导致排版/色彩指令互相覆盖；每个职责只开 1 个最稳。
