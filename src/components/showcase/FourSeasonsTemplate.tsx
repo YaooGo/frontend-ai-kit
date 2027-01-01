@@ -258,16 +258,65 @@ const TRAIL_STOPS = [
   { x: 356, y: 102, pct: 100 },
 ] as const;
 
-const PARTICLES = [
-  { id: 1, left: '14%', delay: 0, dur: 8.5, size: 7, drift: 26 },
-  { id: 2, left: '28%', delay: 1.8, dur: 10.2, size: 6, drift: -18 },
-  { id: 3, left: '43%', delay: 0.7, dur: 9.1, size: 8, drift: 30 },
-  { id: 4, left: '57%', delay: 3.1, dur: 11.0, size: 6, drift: -24 },
-  { id: 5, left: '72%', delay: 1.2, dur: 8.8, size: 7, drift: 20 },
-  { id: 6, left: '84%', delay: 2.5, dur: 9.6, size: 6, drift: -22 },
-  { id: 7, left: '63%', delay: 4.0, dur: 10.6, size: 5, drift: 16 },
-  { id: 8, left: '35%', delay: 3.6, dur: 9.8, size: 5, drift: -14 },
-];
+interface WeatherParticle {
+  id: number;
+  left: string;
+  top?: string;
+  delay: number;
+  dur: number;
+  size: number;
+  drift: number;
+  opacity: number;
+  variant: number;
+}
+
+const SNOW_PARTICLES: WeatherParticle[] = Array.from({ length: 30 }, (_, i) => ({
+  id: i,
+  left: `${3 + ((i * 31) % 94)}%`,
+  delay: -((i * 0.73) % 10),
+  dur: 6.2 + (i % 5) * 1.45,
+  size: i % 3 === 0 ? 13 : i % 2 === 0 ? 8 : 5.5,
+  drift: (i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 11),
+  opacity: i % 3 === 0 ? 0.95 : 0.75,
+  variant: i % 3,
+}));
+
+const LEAF_PARTICLES: WeatherParticle[] = Array.from({ length: 20 }, (_, i) => ({
+  id: i,
+  left: `${5 + ((i * 29) % 90)}%`,
+  delay: -((i * 0.95) % 11),
+  dur: 7.4 + (i % 5) * 1.3,
+  size: 13 + (i % 4) * 3,
+  drift: (i % 2 === 0 ? 1 : -1) * (32 + (i % 4) * 14),
+  opacity: 0.94,
+  variant: i % 4,
+}));
+
+const PETAL_PARTICLES: WeatherParticle[] = Array.from({ length: 22 }, (_, i) => ({
+  id: i,
+  left: `${4 + ((i * 27) % 92)}%`,
+  delay: -((i * 0.85) % 10),
+  dur: 7.2 + (i % 4) * 1.4,
+  size: 10 + (i % 3) * 3,
+  drift: 48 + (i % 4) * 20,
+  opacity: 0.9,
+  variant: i % 3,
+}));
+
+const SUMMER_MOTES: WeatherParticle[] = Array.from({ length: 18 }, (_, i) => ({
+  id: i,
+  left: `${12 + ((i * 23) % 82)}%`,
+  top: `${48 + ((i * 19) % 44)}%`,
+  delay: -((i * 0.8) % 8),
+  dur: 5.5 + (i % 4) * 1.3,
+  size: 4 + (i % 3) * 2,
+  drift: (i % 2 === 0 ? 1 : -1) * (20 + (i % 3) * 14),
+  opacity: 0.85,
+  variant: i % 2,
+}));
+
+const LEAF_COLORS = ['#D94E34', '#E67E32', '#F2B441', '#C1452C'] as const;
+const PETAL_COLORS = ['#F9B2C6', '#FCD3DF', '#F493B0'] as const;
 
 interface FourSeasonsTemplateProps {
   siteDarkMode: boolean;
@@ -383,55 +432,6 @@ export function FourSeasonsTemplate({
           className="pointer-events-none absolute top-[28%] left-[56%] z-40"
         />
 
-        {/* Ambient seasonal particles */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]">
-          {PARTICLES.map((p) => (
-            <motion.span
-              key={`${season}-${p.id}`}
-              initial={{ y: -24, x: 0, opacity: 0, rotate: 0 }}
-              animate={{
-                y: ['0%', '480%'],
-                x: [0, p.drift, -p.drift * 0.5, p.drift * 0.4],
-                opacity: [0, isNight ? 0.7 : 0.85, isNight ? 0.65 : 0.8, 0],
-                rotate: palette.particleShape === 'snow' ? 0 : [0, 140, 290],
-              }}
-              transition={{
-                duration: p.dur,
-                delay: p.delay,
-                repeat: Infinity,
-                ease: 'linear',
-              }}
-              style={{
-                left: p.left,
-                top: '4%',
-                width:
-                  palette.particleShape === 'leaf'
-                    ? p.size + 2
-                    : palette.particleShape === 'petal'
-                      ? p.size + 1
-                      : p.size,
-                height:
-                  palette.particleShape === 'petal' || palette.particleShape === 'leaf'
-                    ? p.size - 1
-                    : p.size,
-                backgroundColor:
-                  isNight && season === 'summer' ? '#FDE68A' : palette.particleColor,
-                borderRadius:
-                  palette.particleShape === 'petal'
-                    ? '60% 40% 60% 40%'
-                    : palette.particleShape === 'leaf'
-                      ? '80% 10% 80% 10%'
-                      : '9999px',
-                boxShadow:
-                  isNight && season === 'summer'
-                    ? '0 0 8px rgba(253,230,138,0.9)'
-                    : undefined,
-              }}
-              className="absolute"
-            />
-          ))}
-        </div>
-
         {/* Scenic illustrated background layer */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]">
           <svg
@@ -440,27 +440,48 @@ export function FourSeasonsTemplate({
             className="h-full w-full"
             aria-hidden="true"
           >
-            {/* Night stars */}
+            {/* Twinkling Night Stars */}
             {isNight &&
               [
-                [180, 72, 1.8],
-                [290, 48, 1.4],
-                [420, 84, 2.0],
-                [560, 56, 1.5],
-                [690, 42, 1.9],
-                [820, 76, 1.3],
-                [950, 58, 1.8],
-                [1030, 92, 1.4],
-                [510, 122, 1.2],
-                [760, 114, 1.5],
-              ].map(([cx, cy, r], idx) => (
-                <circle key={idx} cx={cx} cy={cy} r={r} fill="#FFFFFF" opacity={0.78} />
+                [180, 72, 1.8, 0],
+                [290, 48, 1.4, -1.2],
+                [420, 84, 2.0, -2.4],
+                [560, 56, 1.5, -0.7],
+                [690, 42, 1.9, -1.8],
+                [820, 76, 1.3, -2.9],
+                [950, 58, 1.8, -0.4],
+                [1030, 92, 1.4, -2.1],
+                [510, 122, 1.2, -1.5],
+                [760, 114, 1.5, -0.9],
+              ].map(([cx, cy, r, d], idx) => (
+                <circle
+                  key={idx}
+                  cx={cx}
+                  cy={cy}
+                  r={r}
+                  fill="#FFFFFF"
+                  className="season-star"
+                  style={{
+                    transformOrigin: `${cx}px ${cy}px`,
+                    animation: `season-star-twinkle ${2.8 + (idx % 3) * 0.9}s ease-in-out ${d}s infinite`,
+                  }}
+                />
               ))}
 
             {/* Sun or Moon */}
             {isNight ? (
               <g transform="translate(462, 232)">
-                <circle cx="0" cy="0" r="26" fill="#F9E9B8" opacity="0.16" />
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="30"
+                  fill="#F9E9B8"
+                  className="season-sun-halo"
+                  style={{
+                    transformOrigin: '0px 0px',
+                    animation: 'season-sun-pulse 5.5s ease-in-out infinite',
+                  }}
+                />
                 <path
                   d="M 8 -18 A 19 19 0 1 0 18 11 A 15 15 0 1 1 8 -18 Z"
                   fill="#FBF0C9"
@@ -468,22 +489,52 @@ export function FourSeasonsTemplate({
               </g>
             ) : (
               <g transform={effectiveTime === 'noon' ? 'translate(476, 198)' : 'translate(454, 294)'}>
-                <circle cx="0" cy="0" r="56" fill="#FFF3C4" opacity="0.22" />
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="60"
+                  fill="#FFF3C4"
+                  className="season-sun-halo"
+                  style={{
+                    transformOrigin: '0px 0px',
+                    animation: 'season-sun-pulse 4.8s ease-in-out infinite',
+                  }}
+                />
                 <circle cx="0" cy="0" r="34" fill="#FBE094" opacity="0.45" />
                 <circle cx="0" cy="0" r="22" fill="#F9D776" />
               </g>
             )}
 
-            {/* Soft stylized clouds */}
-            <g opacity={isNight ? 0.16 : 0.72} fill="#FFFFFF">
-              <path d="M620 144h54a12 12 0 0 0 0-24h-4a18 18 0 0 0-34-4 13 13 0 0 0-16 14 14 14 0 0 0 0 14Z" />
-              <path d="M746 186h70a14 14 0 0 0 0-28h-6a22 22 0 0 0-41-5 15 15 0 0 0-23 16 17 17 0 0 0 0 17Z" />
-              <path d="M982 134h56a12 12 0 0 0 0-24h-5a17 17 0 0 0-32-4 13 13 0 0 0-19 14 14 14 0 0 0 0 14Z" />
+            {/* Gently Drifting Stylized Clouds */}
+            <g opacity={isNight ? 0.16 : 0.76} fill="#FFFFFF">
+              <path
+                className="season-cloud"
+                style={{ animation: 'season-cloud-drift 18s ease-in-out -3s infinite' }}
+                d="M620 144h54a12 12 0 0 0 0-24h-4a18 18 0 0 0-34-4 13 13 0 0 0-16 14 14 14 0 0 0 0 14Z"
+              />
+              <path
+                className="season-cloud"
+                style={{ animation: 'season-cloud-drift 24s ease-in-out -9s infinite' }}
+                d="M746 186h70a14 14 0 0 0 0-28h-6a22 22 0 0 0-41-5 15 15 0 0 0-23 16 17 17 0 0 0 0 17Z"
+              />
+              <path
+                className="season-cloud"
+                style={{ animation: 'season-cloud-drift 21s ease-in-out -14s infinite' }}
+                d="M982 134h56a12 12 0 0 0 0-24h-5a17 17 0 0 0-32-4 13 13 0 0 0-19 14 14 14 0 0 0 0 14Z"
+              />
             </g>
 
-            {/* Distant birds in daytime */}
-            {!isNight && (
-              <g stroke="#39524E" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.55">
+            {/* Gliding Distant Birds in Daytime (Spring / Summer / Autumn) */}
+            {!isNight && season !== 'winter' && (
+              <g
+                stroke="#39524E"
+                strokeWidth="1.6"
+                fill="none"
+                strokeLinecap="round"
+                opacity="0.55"
+                className="season-birds"
+                style={{ animation: 'season-bird-glide 9s ease-in-out infinite' }}
+              >
                 <path d="M472 228 q5 -6 10 0 q5 -6 10 0" />
                 <path d="M498 242 q4 -5 8 0 q4 -5 8 0" />
                 <path d="M484 252 q3.5 -4 7 0 q3.5 -4 7 0" />
@@ -525,9 +576,21 @@ export function FourSeasonsTemplate({
               <rect x="10" y="18" width="70" height="44" rx="2" fill="#7D5E52" />
               <polygon points="0,24 45,-6 90,24" fill="#5A3F38" />
               <rect x="64" y="-2" width="11" height="20" fill="#6D4F45" />
-              {/* Chimney smoke */}
-              <circle cx="70" cy="-12" r="5" fill="#FFFFFF" opacity={isNight ? 0.35 : 0.45} />
-              <circle cx="76" cy="-22" r="7" fill="#FFFFFF" opacity={isNight ? 0.25 : 0.32} />
+              {/* Animated Rising Chimney Smoke */}
+              {[0, -1.6, -3.2].map((d, i) => (
+                <circle
+                  key={i}
+                  cx="70"
+                  cy="-8"
+                  r="5.5"
+                  fill="#FFFFFF"
+                  className="season-smoke"
+                  style={{
+                    transformOrigin: '70px -8px',
+                    animation: `season-smoke-rise 4.8s ease-out ${d}s infinite`,
+                  }}
+                />
+              ))}
               {/* Door */}
               <path d="M22 62 V38 a8 8 0 0 1 16 0 V62 Z" fill="#46312C" />
               {/* Warm glowing window */}
@@ -593,6 +656,133 @@ export function FourSeasonsTemplate({
               <circle key={idx} cx={fx} cy={fy} r={season === 'winter' ? 3.5 : 2.6} fill={palette.flowerColor} opacity="0.9" />
             ))}
           </svg>
+        </div>
+
+        {/* Rich Full-Canvas Seasonal Weather Overlay (Snow / Autumn Leaves / Cherry Petals / Summer Motes & Fireflies) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] overflow-hidden rounded-[26px]"
+        >
+          {season === 'winter' &&
+            SNOW_PARTICLES.map((p) => (
+              <span
+                key={`snow-${p.id}`}
+                className="season-ambient-item absolute top-0"
+                style={{
+                  left: p.left,
+                  width: p.size,
+                  height: p.size,
+                  ['--p-drift' as string]: `${p.drift}px`,
+                  ['--p-opacity' as string]: `${p.opacity}`,
+                  animation: `season-snow-fall ${p.dur}s linear ${p.delay}s infinite`,
+                }}
+              >
+                {p.variant === 0 ? (
+                  <svg viewBox="0 0 24 24" className="h-full w-full drop-shadow-[0_1px_2px_rgba(30,52,70,0.28)]">
+                    <g stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round">
+                      <line x1="12" y1="2" x2="12" y2="22" />
+                      <line x1="3.3" y1="7" x2="20.7" y2="17" />
+                      <line x1="20.7" y1="7" x2="3.3" y2="17" />
+                    </g>
+                    <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
+                  </svg>
+                ) : (
+                  <span
+                    className="block h-full w-full rounded-full bg-white"
+                    style={{
+                      boxShadow: '0 0 6px rgba(255,255,255,0.85)',
+                      filter: p.variant === 2 ? 'blur(0.8px)' : undefined,
+                    }}
+                  />
+                )}
+              </span>
+            ))}
+
+          {season === 'autumn' &&
+            LEAF_PARTICLES.map((p) => {
+              const color = LEAF_COLORS[p.variant];
+              return (
+                <span
+                  key={`leaf-${p.id}`}
+                  className="season-ambient-item absolute top-0"
+                  style={{
+                    left: p.left,
+                    width: p.size,
+                    height: p.size,
+                    ['--p-drift' as string]: `${p.drift}px`,
+                    animation: `season-leaf-fall ${p.dur}s ease-in-out ${p.delay}s infinite`,
+                  }}
+                >
+                  {p.variant % 2 === 0 ? (
+                    /* Sculpted Maple Leaf */
+                    <svg viewBox="0 0 24 24" className="h-full w-full drop-shadow-[0_2px_3px_rgba(74,49,40,0.22)]">
+                      <path
+                        d="M12 2 L14.4 7.8 L20.4 6.6 L16.8 11.8 L21 15.2 L14.8 15.8 L12.8 21.5 L11.2 21.5 L9.2 15.8 L3 15.2 L7.2 11.8 L3.6 6.6 L9.6 7.8 Z"
+                        fill={color}
+                      />
+                    </svg>
+                  ) : (
+                    /* Sculpted Ginkgo / Elliptic Autumn Leaf */
+                    <svg viewBox="0 0 24 24" className="h-full w-full drop-shadow-[0_2px_3px_rgba(74,49,40,0.2)]">
+                      <path
+                        d="M12 3 C18 4 21 10 18 15 C16 18 13.2 19.5 12 21 C10.8 19.5 8 18 6 15 C3 10 6 4 12 3 Z"
+                        fill={color}
+                      />
+                      <line x1="12" y1="5" x2="12" y2="20" stroke="rgba(255,245,230,0.45)" strokeWidth="1.2" />
+                    </svg>
+                  )}
+                </span>
+              );
+            })}
+
+          {season === 'spring' &&
+            PETAL_PARTICLES.map((p) => (
+              <span
+                key={`petal-${p.id}`}
+                className="season-ambient-item absolute top-0"
+                style={{
+                  left: p.left,
+                  width: p.size,
+                  height: p.size,
+                  ['--p-drift' as string]: `${p.drift}px`,
+                  animation: `season-petal-fall ${p.dur}s ease-in-out ${p.delay}s infinite`,
+                }}
+              >
+                {/* Sculpted Sakura Cherry Blossom Petal */}
+                <svg viewBox="0 0 20 20" className="h-full w-full drop-shadow-[0_1px_2px_rgba(180,90,115,0.2)]">
+                  <path
+                    d="M10 18 C4.5 14.5 2.5 9.5 4.8 4.8 C6 2.5 8.5 2.5 10 5.2 C11.5 2.5 14 2.5 15.2 4.8 C17.5 9.5 15.5 14.5 10 18 Z"
+                    fill={PETAL_COLORS[p.variant]}
+                  />
+                </svg>
+              </span>
+            ))}
+
+          {season === 'summer' &&
+            SUMMER_MOTES.map((p) => (
+              <span
+                key={`summer-${isNight ? 'night' : 'day'}-${p.id}`}
+                className="season-ambient-item absolute rounded-full"
+                style={{
+                  left: p.left,
+                  top: p.top,
+                  width: isNight ? p.size + 1 : p.size + 2,
+                  height: isNight ? p.size + 1 : p.size + 2,
+                  backgroundColor: isNight
+                    ? p.variant === 0
+                      ? '#FDE68A'
+                      : '#BEF264'
+                    : '#FFFDF2',
+                  boxShadow: isNight
+                    ? '0 0 12px 3px rgba(253,230,138,0.85)'
+                    : '0 0 6px 1px rgba(255,253,242,0.75)',
+                  ['--p-drift' as string]: `${p.drift}px`,
+                  animation: isNight
+                    ? `season-firefly-glow ${p.dur}s ease-in-out ${p.delay}s infinite`
+                    : `season-summer-mote ${p.dur + 1.2}s ease-in-out ${p.delay}s infinite`,
+                }}
+              />
+            ))}
         </div>
 
         {/* Main interactive layout over the scenic background */}

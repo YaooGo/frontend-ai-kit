@@ -387,3 +387,169 @@ body {
 [cmdk-item][data-selected="true"] {
   background: #f5f5f7;
 }
+
+/* Four-Season Mountain Trail Ambient Weather Animations (GPU-composited) */
+@keyframes season-snow-fall {
+  0% {
+    transform: translate3d(0, -32px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--p-opacity, 0.92);
+  }
+  50% {
+    transform: translate3d(var(--p-drift, 24px), 310px, 0) rotate(140deg);
+    opacity: var(--p-opacity, 0.92);
+  }
+  92% {
+    opacity: var(--p-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--p-drift, 24px) * -0.5), 650px, 0) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+@keyframes season-leaf-fall {
+  0% {
+    transform: translate3d(0, -36px, 0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.96;
+  }
+  33% {
+    transform: translate3d(var(--p-drift, 44px), 200px, 0) rotate(130deg) scale(0.95);
+  }
+  66% {
+    transform: translate3d(calc(var(--p-drift, 44px) * -0.65), 420px, 0) rotate(265deg) scale(1.04);
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(var(--p-drift, 44px) * 0.8), 650px, 0) rotate(410deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes season-petal-fall {
+  0% {
+    transform: translate3d(-20px, -30px, 0) rotate(0deg) skewX(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  45% {
+    transform: translate3d(calc(var(--p-drift, 56px) * 0.6), 290px, 0) rotate(165deg) skewX(10deg);
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--p-drift, 86px), 640px, 0) rotate(340deg) skewX(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes season-summer-mote {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  55% {
+    transform: translate3d(var(--p-drift, 42px), -72px, 0) scale(1.08);
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(calc(var(--p-drift, 42px) * 1.6), -145px, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes season-firefly-glow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0.18;
+  }
+  30% {
+    transform: translate3d(var(--p-drift, 22px), -26px, 0) scale(1.25);
+    opacity: 1;
+  }
+  65% {
+    transform: translate3d(calc(var(--p-drift, 22px) * -0.7), -42px, 0) scale(0.95);
+    opacity: 0.65;
+  }
+}
+
+@keyframes season-cloud-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(28px);
+  }
+}
+
+@keyframes season-smoke-rise {
+  0% {
+    transform: translate(0px, 0px) scale(0.65);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate(18px, -42px) scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes season-star-twinkle {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes season-sun-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes season-bird-glide {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(18px, -8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-ambient-item,
+  .season-cloud,
+  .season-smoke,
+  .season-star,
+  .season-sun-halo,
+  .season-birds {
+    animation: none !important;
+  }
+}
