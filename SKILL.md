@@ -94,12 +94,13 @@ Good taste collapses the moment an interaction feels janky or breaks. Always use
 
 ---
 
-## Step 4: Complementary Anti-Conflict Skill Pairing
+## Step 4: Complementary Anti-Conflict Skill Pairing (14 Curated Skills)
 
-Never activate multiple competing aesthetic skills at once. Pair cleanly in a **3-piece complementary stack**:
-1. **Primary Aesthetic & Component Standard**: `frontend-ai-kit` (this skill), optionally with one vertical lens (`taste-skill` / `hallmark` for brand landings, `no-slop-ui` for dense admin dashboards).
-2. **Motion Physics**: `emilkowalski/skills` (spring physics, timing, and restrained interaction feel).
-3. **Pre-Ship Visual Audit**: `pbakaus/impeccable` (`critique` / `audit` / `polish` pass).
+Never activate multiple competing aesthetic skills at once. Pair cleanly by non-overlapping roles:
+1. **Brand Reference Anchor (Pick 1)**: `VoltAgent/awesome-design-md` (drop 1 real brand `DESIGN.md` like Apple / Linear / Stripe) or `google-labs-code/stitch-skills` (generate structured `DESIGN.md` first).
+2. **Primary Aesthetic & Component Standard (Pick 1)**: `frontend-ai-kit` (this skill), optionally with one vertical lens (`taste-skill` / `hallmark` for brand landings, `no-slop-ui` for dense admin dashboards).
+3. **Motion & Transitions (Pick 1)**: `emilkowalski/skills` (spring physics & feel) or `Jakubantalik/transitions.dev` (66 crafted UI transitions).
+4. **Pre-Ship Audit & Cross-Session Memory (Always-On)**: `pbakaus/impeccable` or `vercel-labs/agent-skills` (`web-design-guidelines` review) + `Dammyjay93/interface-design` (remember spacing/color/hierarchy decisions across sessions).
 
 ---
 
