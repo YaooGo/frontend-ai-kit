@@ -1001,6 +1001,23 @@ export const PALETTES: PaletteItem[] = [
     ],
   },
   {
+    id: 'alpine-seasons',
+    name: '松烟四季青（Alpine）',
+    cat: 'daily',
+    bg: '#E7F0EC',
+    surface: '#F7FBF9',
+    well: '#DAE7E1',
+    fg: '#182B27',
+    accent: '#1F3B36',
+    accentFg: '#FFFFFF',
+    use: '个人成长看板、习惯打卡、四季光影与插画磨砂主页',
+    colors: [
+      ['#E7F0EC', '雾青画布'],
+      ['#1F3B36', '深松绿'],
+      ['#F2B857', '山光暖金'],
+    ],
+  },
+  {
     id: 'swiss-signal',
     name: '冷感工业红',
     cat: 'daily',

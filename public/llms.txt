@@ -29,10 +29,11 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
    - `B. 曜石暗黑 Pro`：`#000000` / `#141416` 深色舞台 + 纯白文字
    - `C. 支持浅色 / 暗黑一键切换`
 
-3. **配色标本（从下方 15 套中选 1 套，默认推荐 `fintech-precision`）**
+3. **配色标本（从下方 16 套中选 1 套，默认推荐 `fintech-precision`）**
    - **极简 / 日常（推荐）**：
      - `fintech-precision`（冷静石板白）：`#F4F5F8` / `#FFFFFF` / `#272E3F`（默认，最耐看）
      - `opaline-pearl`（珠光金融白）：`#F3F4F7` / `#1D1D1F` / `#B998FF`（适合消费级财务仪表盘，含站内可 1:1 复刻整页样板）
+     - `alpine-seasons`（松烟四季青）：`#E7F0EC` / `#1F3B36` / `#F2B857`（适合个人成长与习惯看板，含站内四季更迭与变装山径整页样板）
      - `swiss-signal`（冷感工业红）：`#EAEAEA` / `#111111` / `#D53740`
      - `matcha-editorial`（羊皮纸抹茶）：`#E7DBB8` / `#121212` / `#A4CE46`
      - `midnight-opera`（午夜电光紫）：`#0E0E16` / `#E7E7E7` / `#715CB2`
