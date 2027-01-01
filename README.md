@@ -2,7 +2,7 @@
 
 # Frontend AI Kit
 
-> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**33 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**14 个反模板味 AI 前端设计 Skills**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套磨砂玻璃配色标本**。
+> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**33 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**17 个反模板味 AI 前端设计 Skills**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套磨砂玻璃配色标本**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
@@ -120,7 +120,7 @@ npm run dev
 
 ---
 
-## 二·增补、AI Agent UI 组件（1 个）与 AI 前端设计 Skills（14 个）
+## 二·增补、AI Agent UI 组件（1 个）与 AI 前端设计 Skills（17 个）
 
 ### AI Agent 专属组件（合并入 33 个开源组件总库）
 
@@ -128,9 +128,9 @@ npm run dev
 | :-: | :--- | :--- | :--- | :--- | --: | :--- |
 | 33 | AI Agent UI + MCP | **affectUI** | [flohoeller/affectui](https://github.com/flohoeller/affectui) | [affectui.com](https://www.affectui.com) | 2.7k | `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`（单文件 React 19，支持 shadcn / MCP） |
 
-### AI 前端设计 Skills（14 个 · 专治「AI 模板味」与跨会话跑偏）
+### AI 前端设计 Skills（17 个 · 专治「AI 模板味」与跨会话跑偏）
 
-> **防冲突建议**：不要把 14 个全部全局启用，按职责互补组合最稳：**1 份大牌参考**（`awesome-design-md`）+ **1 个主风格基调**（落地页选 `taste-skill / hallmark`、中后台选 `no-slop-ui`、综合选 `ui-ux-pro-max-skill`）+ **1 个动效过渡**（`emilkowalski/skills` 或 `transitions.dev`）+ **常驻自查与设计记忆**（`impeccable` / `vercel-labs/agent-skills` + `interface-design`）。
+> **防冲突建议**：不要把 17 个全部全局启用，按职责互补组合最稳：**1 份大牌参考**（`awesome-design-md`）+ **1 个主风格基调**（落地页选 `taste-skill / hallmark`、中后台选 `no-slop-ui`、综合选 `ui-ux-pro-max-skill`）+ **1 个动效过渡**（`emilkowalski/skills` / `transitions.dev` / `gsap-skills`）+ **常驻自查与设计记忆**（`impeccable` / `vercel-labs/agent-skills` + `interface-design`），按需启用 `logo-design-skill` 与 `dimensional-drawing`。
 
 | # | 侧重领域 | 项目名称 | GitHub 仓库 | Stars | 适用场景 |
 | :-: | :--- | :--- | :--- | --: | :--- |
@@ -142,12 +142,15 @@ npm run dev
 | 6 | 品牌官网 | **Hallmark** | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 73.0k | 品牌叙事与高辨识度官网设计 |
 | 7 | 动效打磨 | **Emil Kowalski Skills** | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 68.6k | 物理弹簧动效与微交互手感（建议常驻） |
 | 8 | 官方规范自查 | **Vercel Agent Skills** | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 36.6k | Vercel 官方 Skills，逐条审查间距、对齐、交互态与无障碍 |
-| 9 | Google 说明书 | **Google Stitch Skills** | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 19.2k | Google Labs 官方 Stitch MCP 技能，先出说明书管住审美 |
-| 10 | 66 种过渡 | **transitions.dev** | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 8.7k | 66 种现成过渡动效与 UI Motion Agent Skills |
-| 11 | 跨会话记忆 | **interface-design** | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | 6.3k | 跨会话记住间距/配色/层级决定，下次不再重犯 |
-| 12 | 中后台仪表盘 | **No-Slop UI** | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 解决中后台操作深埋与表格难扫描 |
-| 13 | 布局结构 | **Design Anti-Slop** | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白与版面层级 |
-| 14 | 情绪板先行 | **No-Slop Design** | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 编码前先调研输出 Moodboard 与 Design Tokens |
+| 9 | GSAP 官方动效 | **GSAP Official Skills** | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 20.8k | GreenSock 官方 GSAP 技能，掌握 ScrollTrigger 与时间轴编排 |
+| 10 | Google 说明书 | **Google Stitch Skills** | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 19.2k | Google Labs 官方 Stitch MCP 技能，先出说明书管住审美 |
+| 11 | SVG Logo 设计 | **Logo Design Skill** | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | 10.5k | 1,400+ Logo 参考库、SVG 几何工艺与缩放测试工具 |
+| 12 | 66 种过渡 | **transitions.dev** | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 8.7k | 66 种现成过渡动效与 UI Motion Agent Skills |
+| 13 | 跨会话记忆 | **interface-design** | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | 6.3k | 跨会话记住间距/配色/层级决定，下次不再重犯 |
+| 14 | 苹果风尺寸蓝图 | **Dimensional Drawing** | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | 2.7k | 生成苹果工业设计风 UI 组件尺寸工程标注图 |
+| 15 | 中后台仪表盘 | **No-Slop UI** | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 解决中后台操作深埋与表格难扫描 |
+| 16 | 布局结构 | **Design Anti-Slop** | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白与版面层级 |
+| 17 | 情绪板先行 | **No-Slop Design** | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 编码前先调研输出 Moodboard 与 Design Tokens |
 
 ---
 
