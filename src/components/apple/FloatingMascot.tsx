@@ -125,12 +125,13 @@ const INVENTORY_GROUPS = [
   {
     id: 'palettes',
     title: '配色标本 & 整页样板',
-    count: '15+5',
+    count: '16+2',
     target: '#palettes',
     items: [
       '冷静石板白（默认）',
+      '松烟四季青（Alpine）',
       '珠光金融白（Opaline）',
-      '13 套磨砂玻璃配色',
+      '四季山径旅程样板',
       '财务仪表盘整页样板',
       '同心圆角 r = R − p',
     ],
@@ -290,7 +291,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
                 <div className="text-[13.5px] font-bold tracking-[-0.015em]">
-                  喵！这是你整理的 71 项清单
+                  喵！这是你整理的 72 项清单
                 </div>
                 <div className={`text-[11px] ${isDarkZone ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
                   {isSleeping
@@ -305,7 +306,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
                     : 'bg-[#168356]/10 text-[#168356]'
                 }`}
               >
-                71 项
+                72 项
               </span>
             </div>
 
@@ -449,7 +450,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
           }
           whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.92 }}
-          aria-label="悬停查看 71 项清单，点击摸摸小猫"
+          aria-label="悬停查看 72 项清单，点击摸摸小猫"
           className="group relative flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 focus:outline-none"
         >
           {/* Soft floating ambient shadow */}
@@ -479,7 +480,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
                   : 'bg-[#1d1d1f] text-white ring-white'
               }`}
             >
-              71
+              72
             </motion.span>
           )}
 

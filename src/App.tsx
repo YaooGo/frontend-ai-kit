@@ -7,7 +7,7 @@ import { PALETTES, buildCssText, buildPromptText, type ScenarioRecipe } from './
 import { computeSolarAtmosphere, getInitialLocalHour } from './lib/solarAtmosphere';
 import { CommandPalette } from './components/CommandPalette';
 import { SendMoneyDemo } from './components/SendMoneyDemo';
-import { FinanceDashboardTemplate } from './components/showcase/FinanceDashboardTemplate';
+import { LiveTemplatesShowcase } from './components/showcase/LiveTemplatesShowcase';
 import { UxComfortSection } from './components/showcase/UxComfortSection';
 import { VisualMotionSection } from './components/showcase/VisualMotionSection';
 import { AntiBugSection } from './components/showcase/AntiBugSection';
@@ -254,7 +254,7 @@ export default function App() {
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#168356]" />
-              <span>33 个实景开源组件 · 17 个 AI 设计 Skills · 6 大厂规范 · 15 套磨砂色卡</span>
+              <span>33 个实景开源组件 · 17 个 AI 设计 Skills · 6 大厂规范 · 16 套磨砂色卡</span>
             </div>
 
             <h1
@@ -343,10 +343,10 @@ export default function App() {
         </div>
       </section>
 
-      {/* LIVE FULL-PAGE TEMPLATE: Opaline Pearl Personal Finance Dashboard (MIT Open Source) */}
-      <FinanceDashboardTemplate
+      {/* LIVE FULL-PAGE TEMPLATES: Four-Season Mountain Trail & Opaline Pearl Finance (MIT Open Source) */}
+      <LiveTemplatesShowcase
         darkMode={darkMode}
-        onSelectOpalinePalette={() => setActivePaletteId('opaline-pearl')}
+        onSelectPalette={(paletteId) => setActivePaletteId(paletteId)}
       />
 
       {/* CHAPTER 01: Interaction Craft */}

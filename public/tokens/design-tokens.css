@@ -263,3 +263,15 @@
   --secondary: #feee01;
   --border: rgba(254, 238, 1, 0.3);
 }
+
+/* 16) 松烟四季青 — 个人成长看板 / 习惯打卡 / 四季光影磨砂主页 */
+[data-theme="alpine-seasons"] {
+  --bg: #e7f0ec;
+  --surface: #f7fbf9;
+  --fg: #182b27;
+  --muted: #4b6761;
+  --accent: #1f3b36;
+  --accent-fg: #ffffff;
+  --secondary: #f2b857;
+  --border: rgba(24, 43, 39, 0.12);
+}
