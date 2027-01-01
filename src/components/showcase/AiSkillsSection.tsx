@@ -160,16 +160,21 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
 
   const copyTrioCombo = () => {
     const text = [
-      '# 推荐防冲突 AI 前端设计 Skills 互补 3 件套',
-      '1. 主风格基调（按场景选 1 个，勿全装）：',
+      '# 推荐防冲突 AI 前端设计 Skills 互补 4 步组合',
+      '1. 大牌参考锚点（选 1 份，告别空泛形容词）：',
+      '   - https://github.com/VoltAgent/awesome-design-md（挑 1 份 Apple / Linear / Stripe 的 DESIGN.md）',
+      '2. 主风格基调（按场景只选 1 个，勿多开）：',
       '   - 落地页/官网：https://github.com/Leonxlnx/taste-skill 或 https://github.com/Nutlope/hallmark',
       '   - 中后台仪表盘：https://github.com/LeoStehlik/no-slop-ui',
       '   - 多端综合 UX：https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
-      '2. 动效手感（常驻）：https://github.com/emilkowalski/skills',
-      '3. 交付自查（常驻）：https://github.com/pbakaus/impeccable',
+      '3. 动效与过渡（二选一）：',
+      '   - https://github.com/emilkowalski/skills 或 https://github.com/Jakubantalik/transitions.dev',
+      '4. 交付自查 + 跨会话记忆（常驻）：',
+      '   - 自查：https://github.com/pbakaus/impeccable 或 https://github.com/vercel-labs/agent-skills',
+      '   - 记忆：https://github.com/Dammyjay93/interface-design',
     ].join('\n');
     navigator.clipboard?.writeText(text);
-    toast.success('已复制「互补 3 件套」Skills 清单');
+    toast.success('已复制「防冲突互补 Skills 组合」清单');
   };
 
   const wellCls = darkMode
@@ -207,10 +212,10 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               darkMode ? 'apple-headline-dark' : 'apple-headline-light'
             }`}
           >
-            Agent 交互组件，与 9 个反模板味 Skills。
+            Agent 交互组件，与 14 个反模板味 Skills。
           </h2>
           <p className={`mt-3 text-[15px] ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），并单独沉淀 9 个高星前端设计 Skills，让编码 Agent 先有审美、再写代码。
+            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），并系统沉淀 14 个高星前端设计 Skills（覆盖大牌参考、官方规范、动效过渡、审查与跨会话记忆）。
           </p>
         </AppleReveal>
 
@@ -586,7 +591,7 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
           </BentoTile>
         </div>
 
-        {/* 9 AI Frontend Design Skills Directory */}
+        {/* 14 AI Frontend Design Skills Directory */}
         <div
           className={`rounded-[32px] p-6 sm:p-8 ${
             darkMode ? 'pro-tile text-[#f5f5f7]' : 'card-fintech text-[#1d1d1f]'
@@ -597,14 +602,14 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               <div className="mb-1 flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-[#86868b]" />
                 <span className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#86868b] uppercase">
-                  AI FRONTEND DESIGN SKILLS · 9 REPOS
+                  AI FRONTEND DESIGN SKILLS · 14 REPOS
                 </span>
               </div>
               <h3 className="m-0 text-[22px] font-bold tracking-[-0.025em] sm:text-[26px]">
-                AI 前端设计 Skills 精选（治「AI 模板味」）
+                AI 前端设计 Skills 全景（14 个 · 治「AI 模板味」）
               </h3>
               <p className="mt-1 mb-0 text-[13px] text-[#86868b]">
-                它们不是 npm 组件包，而是给 Claude Code / Cursor / Codex / Antigravity 装上的设计方法论与评审技能。
+                覆盖大牌参考说明书、Vercel / Google / Anthropic 官方规范、过渡动效与跨会话设计记忆。
               </p>
             </div>
 
@@ -614,9 +619,9 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               }`}
             >
               {[
-                ['all', '全部 9'],
-                ['flagship', '现象级标杆 6'],
-                ['vertical', '垂直场景 3'],
+                ['all', '全部 14'],
+                ['flagship', '现象级标杆 9'],
+                ['vertical', '专精与垂直 5'],
               ].map(([key, label]) => (
                 <button
                   key={key}
@@ -653,7 +658,10 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
                       </span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                          skill.roleTag === '动效' || skill.roleTag === '自查'
+                          skill.roleTag === '动效' ||
+                          skill.roleTag === '自查' ||
+                          skill.roleTag === '参考' ||
+                          skill.roleTag === '记忆'
                             ? darkMode
                               ? 'bg-emerald-500/15 text-emerald-400'
                               : 'bg-[#168356]/10 text-[#168356]'
@@ -737,10 +745,10 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-[13.5px] font-bold">
-                  防冲突建议：不要把 9 个全部全局启用，推荐「互补 3 件套」
+                  防冲突建议：不要把 14 个全部全局启用，按「参考 + 基调 + 动效 + 自查记忆」组合
                 </div>
                 <div className="text-[12px] text-[#86868b]">
-                  审美类 Skill 同时生效容易导致排版/色彩指令互相覆盖；按「1 主基调 + 动效 + 自查」组合效果最稳。
+                  审美基调类 Skill 同时生效容易导致排版/色彩指令互相覆盖；每个职责只开 1 个最稳。
                 </div>
               </div>
               <button
@@ -752,11 +760,11 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
                     : 'bg-[#1d1d1f] text-white hover:bg-[#323236]'
                 }`}
               >
-                <Copy className="h-3 w-3" /> 复制 3 件套清单
+                <Copy className="h-3 w-3" /> 复制推荐组合
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {SKILL_PAIRING_GUIDE.map((item) => (
                 <div
                   key={item.slot}

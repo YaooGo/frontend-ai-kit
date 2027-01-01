@@ -25,7 +25,7 @@ export interface AiSkillItem {
   starsLabel: string;
   focus: string;
   tier: 'flagship' | 'vertical';
-  roleTag: '基调' | '动效' | '自查' | '规范' | '垂直';
+  roleTag: '基调' | '动效' | '自查' | '规范' | '垂直' | '参考' | '记忆';
   desc: string;
   bestFor: string;
 }
@@ -620,6 +620,19 @@ export const AI_DESIGN_SKILLS: AiSkillItem[] = [
     bestFor: '快速确立多端产品的信息架构与 UX 规范',
   },
   {
+    id: 'awesome-design-md',
+    name: 'Awesome Design MD',
+    repoName: 'VoltAgent/awesome-design-md',
+    repo: 'https://github.com/VoltAgent/awesome-design-md',
+    stars: 149959,
+    starsLabel: '150.0k',
+    focus: '大牌说明书',
+    tier: 'flagship',
+    roleTag: '参考',
+    desc: '拆解 130+ 顶级大牌（Apple、Linear、Stripe、Vercel 等）的配色、字体与间距成 DESIGN.md，丢进项目即照着大牌水准生成。',
+    bestFor: '告别空泛形容词，直接给 AI 锚定具体大牌视觉参考',
+  },
+  {
     id: 'taste-skill',
     name: 'Taste Skill',
     repoName: 'Leonxlnx/taste-skill',
@@ -672,6 +685,58 @@ export const AI_DESIGN_SKILLS: AiSkillItem[] = [
     bestFor: '几乎所有项目必装：与任意静态审美 Skill 完美互补',
   },
   {
+    id: 'vercel-agent-skills',
+    name: 'Vercel Agent Skills',
+    repoName: 'vercel-labs/agent-skills',
+    repo: 'https://github.com/vercel-labs/agent-skills',
+    stars: 36602,
+    starsLabel: '36.6k',
+    focus: '官方规范自查',
+    tier: 'flagship',
+    roleTag: '自查',
+    desc: 'Vercel 官方 Agent Skills 合集（含 web-design-guidelines），逐条审查间距、对齐、交互状态与无障碍细节。',
+    bestFor: '上线前严格走查界面细节与前端工程最佳实践',
+  },
+  {
+    id: 'stitch-skills',
+    name: 'Google Stitch Skills',
+    repoName: 'google-labs-code/stitch-skills',
+    repo: 'https://github.com/google-labs-code/stitch-skills',
+    stars: 19235,
+    starsLabel: '19.2k',
+    focus: 'Google 官方说明书',
+    tier: 'flagship',
+    roleTag: '规范',
+    desc: 'Google Labs 官方设计的 Agent Skills（配合 Stitch MCP），先生成结构化设计说明书管住审美再写 UI，原生兼容 Antigravity。',
+    bestFor: '从 0 到 1 先沉淀设计系统文档再批量生成页面',
+  },
+  {
+    id: 'transitions-dev',
+    name: 'transitions.dev',
+    repoName: 'Jakubantalik/transitions.dev',
+    repo: 'https://github.com/Jakubantalik/transitions.dev',
+    stars: 8737,
+    starsLabel: '8.7k',
+    focus: '66 种过渡动效',
+    tier: 'vertical',
+    roleTag: '动效',
+    desc: '66 种开箱即用的 Web 过渡动效与配套 UI Motion Agent Skills，让按钮、卡片、切换与微交互点哪哪顺滑。',
+    bestFor: '需要现成高频过渡动效曲线与精细状态切换的交互页',
+  },
+  {
+    id: 'interface-design',
+    name: 'interface-design',
+    repoName: 'Dammyjay93/interface-design',
+    repo: 'https://github.com/Dammyjay93/interface-design',
+    stars: 6287,
+    starsLabel: '6.3k',
+    focus: '跨会话设计记忆',
+    tier: 'vertical',
+    roleTag: '记忆',
+    desc: '专为设计工程打造的持久记忆与强制约束 Skill：把项目的间距、配色与层级决定记住，下次开新对话不再跑偏重犯。',
+    bestFor: '长期迭代项目，保持多轮对话 UI 风格高度一致',
+  },
+  {
     id: 'no-slop-ui',
     name: 'No-Slop UI',
     repoName: 'LeoStehlik/no-slop-ui',
@@ -714,16 +779,20 @@ export const AI_DESIGN_SKILLS: AiSkillItem[] = [
 
 export const SKILL_PAIRING_GUIDE = [
   {
-    slot: '01 · 主风格基调（按项目三选一）',
-    picks: 'Landing / 品牌选 taste-skill 或 hallmark · 中后台选 no-slop-ui · 综合选 ui-ux-pro-max',
+    slot: '01 · 大牌参考锚点（选 1 份）',
+    picks: 'awesome-design-md（挑 1 份 Apple / Linear / Stripe 说明书）或直接用本站 frontend-ai-kit',
   },
   {
-    slot: '02 · 动效手感（强烈建议常驻）',
-    picks: 'emilkowalski/skills（专管物理动效与微交互，不抢布局和配色）',
+    slot: '02 · 主风格基调（只选 1 个）',
+    picks: '落地页选 taste-skill / hallmark · 中后台选 no-slop-ui · 综合选 ui-ux-pro-max',
   },
   {
-    slot: '03 · 交付前自查（强烈建议常驻）',
-    picks: 'pbakaus/impeccable（页面写完后跑 critique / audit / polish 抓 AI 模板味）',
+    slot: '03 · 动效与过渡（二选一）',
+    picks: 'emilkowalski/skills（物理弹簧手感）或 transitions.dev（66 种现成过渡）',
+  },
+  {
+    slot: '04 · 自查与设计记忆（常驻）',
+    picks: 'impeccable / vercel-labs/agent-skills 交付自查 + interface-design 跨会话记住设计决定',
   },
 ];
 
@@ -1126,12 +1195,12 @@ export function buildPromptText(p: PaletteItem, stackOrder: string[]): string {
 3. 优先选用的组件栈顺序（来自 dnd-kit 拖拽排序）
    - ${stackOrder.join(' → ')}
 
-4. 完整开源选型清单（33 个精选库 + 9 个 AI 设计 Skills）
+4. 完整开源选型清单（33 个精选库 + 14 个 AI 设计 Skills）
    - 基础组件 (10)：sonner | cmdk | input-otp | @number-flow/react | embla-carousel-react | @dnd-kit/core | react-day-picker | react-dropzone | @tanstack/react-table | @floating-ui/react
    - 微交互动效 (12)：motion | react-bits (含 MCP，克制选用文字与低速底图) | animate-ui (shadcn 原语动效) | interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
    - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars
    - AI Agent UI (1)：affectUI (flohoeller/affectui · Tool Call Card / Decision Inbox / Trace Waterfall，单文件 + shadcn/MCP)
-   - 推荐互补 AI Skills 3 件套（勿 9 个同时全局启用，防规则冲突）：主基调按场景 1 选（taste-skill / hallmark / no-slop-ui）+ emilkowalski/skills（动效手感）+ pbakaus/impeccable（交付前 critique / audit 自查）`;
+   - 推荐防冲突 AI Skills 互补组合（勿 14 个同时全局启用）：大牌参考（awesome-design-md）+ 主基调 1 选（taste-skill / hallmark / no-slop-ui）+ 动效（emilkowalski/skills 或 transitions.dev）+ 自查与记忆（impeccable / vercel-labs/agent-skills + interface-design）`;
 }
 
 export function buildCssText(p: PaletteItem): string {
