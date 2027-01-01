@@ -254,7 +254,7 @@ export default function App() {
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#168356]" />
-              <span>33 个实景开源组件 · 17 个 AI 设计 Skills · 6 大厂规范 · 16 套磨砂色卡</span>
+              <span>33 个实景开源组件 · 18 个 AI 设计 Skills · 6 大厂规范 · 16 套磨砂色卡</span>
             </div>
 
             <h1
