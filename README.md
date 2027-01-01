@@ -2,7 +2,7 @@
 
 # Frontend AI Kit
 
-> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**33 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**17 个反模板味 AI 前端设计 Skills**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **14 套磨砂玻璃配色标本**。
+> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**33 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**17 个反模板味 AI 前端设计 Skills**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **15 套磨砂玻璃配色标本 & MIT 开源财务仪表盘整页样板**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
@@ -171,9 +171,10 @@ npm run dev
 
 ---
 
-## 四、默认极简风格与 14 套场景配色
+## 四、默认极简风格与 15 套场景配色
 
 - **默认推荐：`fintech-precision`（冷静石板白）**：`#F4F5F8` 浅灰画布 + `#FFFFFF` 纯白主卡片 + `#F3F5F9` 嵌套凹槽 + `#272E3F` 深石板主按钮 + `#168356` 克制语义绿，零花哨渐变，最适合工具、金融、SaaS 与仪表盘。
+- **新增整页样板：`opaline-pearl`（珠光金融白）**：雾白画布 `#F3F4F7` + 黑色胶囊导航 `#1D1D1F` + 局部柔珠光紫卡片 `#B998FF`，站内直接内置可交互的 MIT 开源「个人财务仪表盘」并支持一键复制 1:1 复刻指令给 AI。
 - 另有 **13 套扩展配色**（`swiss-signal`、`matcha-editorial`、`midnight-opera`、`indigo-pop`、`apricot-klein`、`flux-dark`、`sky-pink`、`solix-blue`、`club-punk`、`brutalist-chrome`、`sunlit-ginkgo`、`sunset-iris`、`blazing-botanical`），全部收录在 [PALETTES.md](./PALETTES.md) 与 [tokens/design-tokens.css](./tokens/design-tokens.css)。
 
 ---

@@ -984,6 +984,23 @@ export const PALETTES: PaletteItem[] = [
     ],
   },
   {
+    id: 'opaline-pearl',
+    name: '珠光金融白（Opaline）',
+    cat: 'daily',
+    bg: '#F3F4F7',
+    surface: '#FFFFFF',
+    well: '#F6F7FA',
+    fg: '#1D1D1F',
+    accent: '#B998FF',
+    accentFg: '#FFFFFF',
+    use: '个人财务仪表盘、消费级金融科技、局部珠光卡焦点',
+    colors: [
+      ['#F3F4F7', '雾白画布'],
+      ['#1D1D1F', '石墨胶囊'],
+      ['#B998FF', '柔珠光紫'],
+    ],
+  },
+  {
     id: 'swiss-signal',
     name: '冷感工业红',
     cat: 'daily',
