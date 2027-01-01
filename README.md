@@ -2,7 +2,7 @@
 
 # Frontend AI Kit
 
-> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**33 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**17 个反模板味 AI 前端设计 Skills**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **16 套磨砂玻璃配色标本 & 2 套 MIT 开源整页样板（四季山径旅程 + 珠光金融仪表盘）**。
+> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**33 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**18 个反模板味 AI 前端设计 Skills（含五层去 AI 味交互对比实验室）**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **16 套磨砂玻璃配色标本 & 2 套 MIT 开源整页样板（四季山径旅程 + 珠光金融仪表盘）**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
@@ -67,8 +67,8 @@
         <img src="./docs/screenshots/06-ai-skills.jpg" alt="affectUI Agent 交互组件与 17 个反模板味 Skills" width="100%" />
       </a>
       <br />
-      <strong>AI Agent UI（<code>affectUI</code>）与 17 个设计 Skills</strong><br />
-      <sub>内置 Tool Call 追踪、瀑布流与审批队列，附 4 槽位防冲突 Skill 搭配指南，专治 AI 模板味。</sub>
+      <strong>AI Agent UI（<code>affectUI</code>）与 18 个设计 Skills</strong><br />
+      <sub>内置 Tool Call 追踪、Unslop 五层去 AI 味交互对比实验室与 4 槽位防冲突 Skill 搭配指南。</sub>
     </td>
   </tr>
 </table>
@@ -193,7 +193,7 @@ npm run dev
 
 ---
 
-## 二·增补、AI Agent UI 组件（1 个）与 AI 前端设计 Skills（17 个）
+## 二·增补、AI Agent UI 组件（1 个）与 AI 前端设计 Skills（18 个）
 
 ### AI Agent 专属组件（合并入 33 个开源组件总库）
 
@@ -201,9 +201,9 @@ npm run dev
 | :-: | :--- | :--- | :--- | :--- | --: | :--- |
 | 33 | AI Agent UI + MCP | **affectUI** | [flohoeller/affectui](https://github.com/flohoeller/affectui) | [affectui.com](https://www.affectui.com) | 2.7k | `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`（单文件 React 19，支持 shadcn / MCP） |
 
-### AI 前端设计 Skills（17 个 · 专治「AI 模板味」与跨会话跑偏）
+### AI 前端设计 Skills（18 个 · 专治「AI 模板味」与跨会话跑偏）
 
-> **防冲突建议**：不要把 17 个全部全局启用，按职责互补组合最稳：**1 份大牌参考**（`awesome-design-md`）+ **1 个主风格基调**（落地页选 `taste-skill / hallmark`、中后台选 `no-slop-ui`、综合选 `ui-ux-pro-max-skill`）+ **1 个动效过渡**（`emilkowalski/skills` / `transitions.dev` / `gsap-skills`）+ **常驻自查与设计记忆**（`impeccable` / `vercel-labs/agent-skills` + `interface-design`），按需启用 `logo-design-skill` 与 `dimensional-drawing`。
+> **防冲突建议**：不要把 18 个全部全局启用，按职责互补组合最稳：**1 份大牌参考**（`awesome-design-md`）+ **1 个主风格基调**（落地页选 `taste-skill / hallmark`、中后台重构选 `unslop-dashboard / no-slop-ui`、综合选 `ui-ux-pro-max-skill`）+ **1 个动效过渡**（`emilkowalski/skills` / `transitions.dev` / `gsap-skills`）+ **常驻自查与设计记忆**（`impeccable` / `vercel-labs/agent-skills` + `interface-design`），按需启用 `logo-design-skill` 与 `dimensional-drawing`。
 
 | # | 侧重领域 | 项目名称 | GitHub 仓库 | Stars | 适用场景 |
 | :-: | :--- | :--- | :--- | --: | :--- |
@@ -221,9 +221,10 @@ npm run dev
 | 12 | 66 种过渡 | **transitions.dev** | [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 8.7k | 66 种现成过渡动效与 UI Motion Agent Skills |
 | 13 | 跨会话记忆 | **interface-design** | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | 6.3k | 跨会话记住间距/配色/层级决定，下次不再重犯 |
 | 14 | 苹果风尺寸蓝图 | **Dimensional Drawing** | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | 2.7k | 生成苹果工业设计风 UI 组件尺寸工程标注图 |
-| 15 | 中后台仪表盘 | **No-Slop UI** | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 解决中后台操作深埋与表格难扫描 |
-| 16 | 布局结构 | **Design Anti-Slop** | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白与版面层级 |
-| 17 | 情绪板先行 | **No-Slop Design** | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 编码前先调研输出 Moodboard 与 Design Tokens |
+| 15 | 仪表盘去 AI 味 | **Unslop Dashboard** | [yasirnoori/unslop-dashboard](https://github.com/yasirnoori/unslop-dashboard) | 622 | 5 层顺序重构 Vibecoded 看板 + 数据保真契约 + 眯眼测试 + 零依赖微图表 |
+| 16 | 中后台仪表盘 | **No-Slop UI** | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 解决中后台操作深埋与表格难扫描 |
+| 17 | 布局结构 | **Design Anti-Slop** | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白与版面层级 |
+| 18 | 情绪板先行 | **No-Slop Design** | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 编码前先调研输出 Moodboard 与 Design Tokens |
 
 ---
 

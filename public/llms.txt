@@ -65,6 +65,7 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - **4px / 8px Spacing Scale** (Fluent 2 / Carbon / Atlassian / Ant Design): No magic numbers (`13px`, `17px`). Inside components: `4 / 8 / 12 / 16px` (optical icon nudges: `2 / 6 / 10px`). Between sections: `24 / 32 / 48 / 64px`.
 - **Concentric Border Radius (`r = R - p`) — STRICT**: Every nested card, input well, pill, or CTA button MUST satisfy `inner-radius = max(0, outer-radius - padding)` (e.g., `R32 / p8 -> r24 -> p8 -> r16`, bottom CTA `r12`). Use `border-radius: calc(var(--r-outer) - var(--r-pad))`.
 - **Adaptive Page Skeletons** (Material Design 3): Choose `List-Detail`, `Supporting Pane`, or `Feed`; for dense dashboards use Ant Design's 24-column grid with fixed responsive gutters (`8 / 16 / 24px`); respect Apple HIG safe areas (`env(safe-area-inset-*)`).
+- **Dashboard Redesign Discipline (`unslop-dashboard` craft)**: When redesigning an existing screen, inventory every label, number, date, status, and handler first (100% data fidelity, zero fabricated metrics); fix strictly in order (`Space → Color → Icons → Type → Charts`); keep page titles quiet (`18px/600`) so KPI numbers (`36–38px/600`, ~2.7× label) pass the squint test; keep 1 primary button per screen; use `4px` WCAG AA status pills; prefer semantic micro-charts (dot chart / tick bars / progress bar with white start marker) coloring only the focal window.
 - **Mandatory Screenshot Self-Critique**: Before declaring done, render the page in a browser, inspect desktop (`1440px`) + mobile (`390px`) screenshots, and remove any noisy color, mismatched corner radius, cramped spacing, or AI-template clutter.
 
 ### 2. Curated Open-Source Component Stack (33 Repos — Use Instead of Hand-Rolling)
@@ -112,8 +113,8 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 #### E. AI Agent UI Components (1 Repo)
 - `affectUI` (`npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`, https://github.com/flohoeller/affectui, https://www.affectui.com) — single-file React 19 UI components for AI agents (Tool Call Card, Decision Inbox, Agent Tree, Trace Waterfall); zero external CSS setup, install via shadcn CLI or MCP.
 
-### 3. Curated AI Frontend Design Skills (17 Repos — Anti-AI-Slop, Motion, Logo & Specs)
-> **Anti-Conflict Rule**: Do NOT enable all 17 skills globally at once. Pair by non-overlapping roles: **1 brand reference** (`awesome-design-md`) + **1 primary aesthetic skill** + **1 motion skill** (`emilkowalski/skills` / `transitions.dev` / `gsap-skills`) + **pre-ship audit & memory** (`impeccable` / `vercel-labs/agent-skills` + `interface-design`), plus on-demand `logo-design-skill` & `dimensional-drawing`.
+### 3. Curated AI Frontend Design Skills (18 Repos — Anti-AI-Slop, Motion, Logo & Specs)
+> **Anti-Conflict Rule**: Do NOT enable all 18 skills globally at once. Pair by non-overlapping roles: **1 brand reference** (`awesome-design-md`) + **1 primary aesthetic skill** (`unslop-dashboard` / `no-slop-ui` for dashboards, `taste-skill` / `hallmark` for landings) + **1 motion skill** (`emilkowalski/skills` / `transitions.dev` / `gsap-skills`) + **pre-ship audit & memory** (`impeccable` / `vercel-labs/agent-skills` + `interface-design`), plus on-demand `logo-design-skill` & `dimensional-drawing`.
 
 - `anthropics/skills` (https://github.com/anthropics/skills) — Official Agent Skills repository & reference standard
 - `nextlevelbuilder/ui-ux-pro-max-skill` (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — Cross-platform UX rules & design intelligence
@@ -129,6 +130,7 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - `Jakubantalik/transitions.dev` (https://github.com/Jakubantalik/transitions.dev) — 66 production-ready UI transitions + motion agent skills
 - `Dammyjay93/interface-design` (https://github.com/Dammyjay93/interface-design) — Persistent design memory & consistency enforcement across sessions
 - `enesozturk/dimensional-drawing` (https://github.com/enesozturk/dimensional-drawing) — Apple-style dimensional engineering spec drawings for UI components
+- `yasirnoori/unslop-dashboard` (https://github.com/yasirnoori/unslop-dashboard) — 5-layer dashboard redesign skill (`Space → Color → Icons → Type → Charts`) with strict data-fidelity inventory, squint test & zero-dependency micro-charts
 - `LeoStehlik/no-slop-ui` (https://github.com/LeoStehlik/no-slop-ui) — Dashboards & admin tables (fixes buried actions & hard-to-scan tables)
 - `prathameshagrawal/design-anti-slop` (https://github.com/prathameshagrawal/design-anti-slop) — Layout structure, grid rhythm & anti-template discipline
 - `agshinrajabov/no-slop-design` (https://github.com/agshinrajabov/no-slop-design) — Moodboard-first research & token generation before coding

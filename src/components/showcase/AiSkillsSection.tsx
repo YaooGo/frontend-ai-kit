@@ -16,6 +16,7 @@ import {
 import { toast } from 'sonner';
 import { AI_DESIGN_SKILLS, SKILL_PAIRING_GUIDE } from '../../data/kitData';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
+import { UnslopCompareLab } from './UnslopCompareLab';
 
 interface AiSkillsSectionProps {
   darkMode: boolean;
@@ -212,10 +213,10 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               darkMode ? 'apple-headline-dark' : 'apple-headline-light'
             }`}
           >
-            Agent 交互组件，与 17 个反模板味 Skills。
+            Agent 交互组件，与 18 个反模板味 Skills。
           </h2>
           <p className={`mt-3 text-[15px] ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），并系统沉淀 17 个高星前端设计 Skills（覆盖大牌参考、官方规范、动效、Logo、尺寸蓝图与跨会话记忆）。
+            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），内置 <strong>Unslop 五层去 AI 味交互对比实验室</strong>，并系统沉淀 18 个高星前端设计 Skills。
           </p>
         </AppleReveal>
 
@@ -591,7 +592,10 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
           </BentoTile>
         </div>
 
-        {/* 17 AI Frontend Design Skills Directory */}
+        {/* Spotlight Bento Tile 2: Unslop Dashboard Before -> After 5-Layer Lab */}
+        <UnslopCompareLab darkMode={darkMode} />
+
+        {/* 18 AI Frontend Design Skills Directory */}
         <div
           className={`rounded-[32px] p-6 sm:p-8 ${
             darkMode ? 'pro-tile text-[#f5f5f7]' : 'card-fintech text-[#1d1d1f]'
@@ -602,14 +606,14 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               <div className="mb-1 flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-[#86868b]" />
                 <span className="font-mono text-[11px] font-bold tracking-[0.06em] text-[#86868b] uppercase">
-                  AI FRONTEND DESIGN SKILLS · 17 REPOS
+                  AI FRONTEND DESIGN SKILLS · 18 REPOS
                 </span>
               </div>
               <h3 className="m-0 text-[22px] font-bold tracking-[-0.025em] sm:text-[26px]">
-                AI 前端设计 Skills 全景（17 个 · 治「AI 模板味」）
+                AI 前端设计 Skills 全景（18 个 · 治「AI 模板味」）
               </h3>
               <p className="mt-1 mb-0 text-[13px] text-[#86868b]">
-                覆盖大牌参考说明书、Vercel / Google / Anthropic 官方规范、GSAP 动效、SVG Logo、苹果尺寸蓝图与跨会话记忆。
+                覆盖大牌参考说明书、中后台去 AI 味手术刀、Vercel / Google / Anthropic 官方规范、GSAP 动效、SVG Logo 与跨会话记忆。
               </p>
             </div>
 
@@ -619,9 +623,9 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
               }`}
             >
               {[
-                ['all', '全部 17'],
+                ['all', '全部 18'],
                 ['flagship', '现象级标杆 11'],
-                ['vertical', '专精与垂直 6'],
+                ['vertical', '专精与垂直 7'],
               ].map(([key, label]) => (
                 <button
                   key={key}

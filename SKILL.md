@@ -56,7 +56,8 @@ Before generating UI for a new page or project, **do NOT jump straight into codi
 - **Monumental Contrast**: Large display headlines use tight negative tracking (`-0.035em` to `-0.045em`) and crisp leading (`1.04–1.12`); body copy uses `15–17px`, generous leading (`1.55–1.65`), and comfortable line width (`52–65ch`).
 - **Eyebrow Discipline**: Small section kickers (`11–12px`, uppercase, `+0.08em` tracking, muted `#86868B`) anchor hierarchy without shouting in bright blue.
 - **Tabular Figures (`font-variant-numeric: tabular-nums`)**: Mandatory for prices, KPIs, tables, countdowns, and percentages so columns align and digits never jitter horizontally.
-- **One Focal Anchor Per Card**: Every card gets **1 clear visual anchor** (headline, metric, or live mini-control) + at most 2 concise supporting lines. Never dump walls of grey copy or stack 6 competing pills in one corner.
+- **One Focal Anchor Per Card & Dashboard Squint Test**: Every card gets **1 clear visual anchor** (headline, metric, or live mini-control) + at most 2 concise supporting lines. For dashboards, keep page titles restrained (`18px/600`) so KPI figures (`36–38px/600`, ~2.7× label size) dominate the visual hierarchy, keep **one primary button per screen** (demote secondary actions to icon + text), use **`4px` status pills** (distinct from buttons) with WCAG AA text, and pick minimal semantic micro-charts (dot matrix for activity, hairline tick bars for peaks, thick bar + white start marker for progress — color only the focal range, mute the rest).
+- **Redesign Data Fidelity Contract (Inspired by `unslop-dashboard`)**: When redesigning an existing UI, inventory every label, number, date, status, route, and handler **before touching styles**, then fix strictly in order (`Space → Color → Icons → Type → Charts`) and verify 100% data parity at delivery. Never fabricate metrics to fill space — remove empty slots instead.
 
 ### Law 3 — Geometric Precision (Concentric Radius & 4px/8px Grid)
 - **Concentric Border Radius (`r = R − p`) — STRICT**: Every nested card, input well, pill, or CTA button MUST satisfy `inner-radius = max(0, outer-radius - padding)`:
@@ -94,11 +95,11 @@ Good taste collapses the moment an interaction feels janky or breaks. Always use
 
 ---
 
-## Step 4: Complementary Anti-Conflict Skill Pairing (17 Curated Skills)
+## Step 4: Complementary Anti-Conflict Skill Pairing (18 Curated Skills)
 
 Never activate multiple competing aesthetic skills at once. Pair cleanly by non-overlapping roles:
 1. **Brand Reference Anchor (Pick 1)**: `VoltAgent/awesome-design-md` (drop 1 real brand `DESIGN.md` like Apple / Linear / Stripe) or `google-labs-code/stitch-skills` (generate structured `DESIGN.md` first).
-2. **Primary Aesthetic & Component Standard (Pick 1)**: `frontend-ai-kit` (this skill), optionally with one vertical lens (`taste-skill` / `hallmark` for brand landings, `no-slop-ui` for dense admin dashboards).
+2. **Primary Aesthetic & Component Standard (Pick 1)**: `frontend-ai-kit` (this skill), optionally with one vertical lens (`taste-skill` / `hallmark` for brand landings, `yasirnoori/unslop-dashboard` or `no-slop-ui` for dense admin dashboards).
 3. **Motion & Transitions (Pick 1)**: `emilkowalski/skills` (spring physics & feel), `Jakubantalik/transitions.dev` (66 crafted UI transitions), or `greensock/gsap-skills` (official GSAP scroll/timeline choreography).
 4. **Pre-Ship Audit & Cross-Session Memory (Always-On)**: `pbakaus/impeccable` or `vercel-labs/agent-skills` (`web-design-guidelines` review) + `Dammyjay93/interface-design` (remember spacing/color/hierarchy decisions across sessions).
 5. **On-Demand Specialty Skills**: `kaankiziltug/logo-design-skill` (SVG brand logos) & `enesozturk/dimensional-drawing` (Apple-style UI component dimensional spec diagrams).

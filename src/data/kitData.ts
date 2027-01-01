@@ -776,6 +776,19 @@ export const AI_DESIGN_SKILLS: AiSkillItem[] = [
     bestFor: '设计系统文档、组件库展示页与设计工程规范走查',
   },
   {
+    id: 'unslop-dashboard',
+    name: 'Unslop Dashboard',
+    repoName: 'yasirnoori/unslop-dashboard',
+    repo: 'https://github.com/yasirnoori/unslop-dashboard',
+    stars: 622,
+    starsLabel: '622',
+    focus: '仪表盘去 AI 味重构',
+    tier: 'vertical',
+    roleTag: '垂直',
+    desc: '专为改造 Vibecoded 中后台与看板打造：改版前先签数据保真契约，按 Space→Color→Icons→Type→Charts 五层顺序精修，附眯眼测试与 30 行零依赖微图表。',
+    bestFor: '重构现有 AI 味中后台、财务/运营看板且严禁丢改真实业务数据',
+  },
+  {
     id: 'no-slop-ui',
     name: 'No-Slop UI',
     repoName: 'LeoStehlik/no-slop-ui',
@@ -823,7 +836,7 @@ export const SKILL_PAIRING_GUIDE = [
   },
   {
     slot: '02 · 主风格基调（只选 1 个）',
-    picks: '落地页选 taste-skill / hallmark · 中后台选 no-slop-ui · 综合选 ui-ux-pro-max',
+    picks: '落地页选 taste-skill / hallmark · 中后台重构选 unslop-dashboard / no-slop-ui · 综合选 ui-ux-pro-max',
   },
   {
     slot: '03 · 动效与过渡（三选一）',
