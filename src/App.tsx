@@ -7,6 +7,7 @@ import { PALETTES, buildCssText, buildPromptText, type ScenarioRecipe } from './
 import { computeSolarAtmosphere, getInitialLocalHour } from './lib/solarAtmosphere';
 import { CommandPalette } from './components/CommandPalette';
 import { SendMoneyDemo } from './components/SendMoneyDemo';
+import { FinanceDashboardTemplate } from './components/showcase/FinanceDashboardTemplate';
 import { UxComfortSection } from './components/showcase/UxComfortSection';
 import { VisualMotionSection } from './components/showcase/VisualMotionSection';
 import { AntiBugSection } from './components/showcase/AntiBugSection';
@@ -31,6 +32,7 @@ const DEFAULT_STACK = [
 
 const CHAPTERS = [
   { id: 'top', label: '概览' },
+  { id: 'live-template', label: '整页样板' },
   { id: 'ux-comfort', label: '01 交互体验' },
   { id: 'anti-bug', label: '02 零 Bug 组件' },
   { id: 'palettes', label: '03 磨砂色卡' },
@@ -262,7 +264,7 @@ export default function App() {
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#168356]" />
-              <span>33 个实景开源组件 · 17 个 AI 设计 Skills · 6 大厂规范 · 14 套磨砂色卡</span>
+              <span>33 个实景开源组件 · 17 个 AI 设计 Skills · 6 大厂规范 · 15 套磨砂色卡</span>
             </div>
 
             <h1
@@ -350,6 +352,12 @@ export default function App() {
           </motion.div>
         </div>
       </section>
+
+      {/* LIVE FULL-PAGE TEMPLATE: Opaline Pearl Personal Finance Dashboard (MIT Open Source) */}
+      <FinanceDashboardTemplate
+        darkMode={darkMode}
+        onSelectOpalinePalette={() => setActivePaletteId('opaline-pearl')}
+      />
 
       {/* CHAPTER 01: Interaction Craft */}
       <UxComfortSection onOpenGlobalCmdk={() => setCmdOpen(true)} darkMode={darkMode} />

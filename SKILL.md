@@ -32,8 +32,8 @@ Before generating UI for a new page or project, **do NOT jump straight into codi
    - `A. 轻盈白银极简（推荐默认）`：`#FFFFFF` / `#F5F5F7` 画布 + `#1D1D1F` 石墨黑结构
    - `B. 曜石暗黑 Pro`：`#000000` / `#141416` 舞台 + 纯白文字
    - `C. 统一浅色默认 + 顶栏支持一键切换暗黑`
-3. **配色标本（默认推荐 `fintech-precision`，共 14 套可选；或提供你喜欢的参考图）**
-   - **极简 / 日常（推荐）**：`fintech-precision`（冷静石板白 `#F4F5F8/#FFFFFF/#272E3F`）、`swiss-signal`（冷感工业红）、`matcha-editorial`（羊皮纸抹茶）、`midnight-opera`（午夜电光紫）、`indigo-pop`（深靛蓝朱橘）、`apricot-klein`（暖杏克莱因）
+3. **配色标本（默认推荐 `fintech-precision`，共 15 套可选；或提供你喜欢的参考图）**
+   - **极简 / 日常（推荐）**：`fintech-precision`（冷静石板白 `#F4F5F8/#FFFFFF/#272E3F`）、`opaline-pearl`（珠光金融白 `#F3F4F7/#1D1D1F/#B998FF`，适合个人财务仪表盘）、`swiss-signal`（冷感工业红）、`matcha-editorial`（羊皮纸抹茶）、`midnight-opera`（午夜电光紫）、`indigo-pop`（深靛蓝朱橘）、`apricot-klein`（暖杏克莱因）
    - **现代官网**：`flux-dark`（深空电蓝橙）、`sky-pink`（晴空热粉）、`solix-blue`（深蓝糖粉）、`club-punk`（炽橙荧光朋克）
    - **高饱和海报（仅限 Hero / 卡片局部点缀，勿铺满正文）**：`brutalist-chrome`、`sunlit-ginkgo`、`sunset-iris`、`blazing-botanical`
 4. **视觉材质与微交互强度（选 1 项）**

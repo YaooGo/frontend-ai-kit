@@ -1,6 +1,6 @@
 # AI 前端开发与审美沉淀规范（Direct Apply Spec）
 
-> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、14 套实测精选配色方案、33 个现代开源组件库选型与 17 个反模板味 AI 前端设计 Skills。
+> **用途**：在让 AI 构建或重构任何 Web 前端项目时，直接引用本文件（或配合 [tokens/design-tokens.css](./tokens/design-tokens.css)）。它融合了 6 大设计系统的布局间距规则、15 套实测精选配色方案、33 个现代开源组件库选型与 17 个反模板味 AI 前端设计 Skills。
 
 ---
 

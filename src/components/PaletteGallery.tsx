@@ -304,7 +304,7 @@ export function PaletteGallery({
                 darkMode ? 'apple-headline-dark' : 'apple-headline-light'
               }`}
             >
-              十四种情绪，一镜磨砂呈现。
+              十五种情绪，一镜磨砂呈现。
             </h2>
           </div>
 
@@ -315,7 +315,7 @@ export function PaletteGallery({
               }`}
             >
               {[
-                ['all', '全部 14'],
+                ['all', '全部 15'],
                 ['daily', '极简 / 日常'],
                 ['landing', '现代官网'],
                 ['poster', '高饱和海报'],
