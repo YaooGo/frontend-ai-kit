@@ -134,6 +134,7 @@ npm run dev
 - **产品官网**：`NumberFlow` + `Embla Carousel` + `Floating UI`
 - **项目管理工具**：`dnd kit` + `DayPicker` + `TanStack Table`
 - **登录注册及文件管理**：`Input OTP` + `React Dropzone` + `Sonner`
+- **0 元地图 & 空间可视化（垂直按需 · 10 库）**：`MapLibre GL` + `react-map-gl` + `deck.gl` + `Supercluster` + `Terra Draw` + `Turf.js` + `h3-js` + `ngraph.path` + `PMTiles` + `Overture Maps`（出海/大屏/物流/内网零地图 API 账单）
 
 | # | 分类 | 项目名称 | GitHub 仓库 | 官网 / 文档 | Stars | 框架支持 | 安装命令 |
 | :-: | :--- | :--- | :--- | :--- | --: | :--- | :--- |
@@ -228,6 +229,25 @@ npm run dev
 | 16 | 中后台仪表盘 | **No-Slop UI** | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | 415 | 解决中后台操作深埋与表格难扫描 |
 | 17 | 布局结构 | **Design Anti-Slop** | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | 159 | 约束栅格节奏、留白与版面层级 |
 | 18 | 情绪板先行 | **No-Slop Design** | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | 133 | 编码前先调研输出 Moodboard 与 Design Tokens |
+
+---
+
+## 二·垂直专题、0 元免费开源地图与空间可视化全家桶（10 个 · 按需触发）
+
+> 仅在构建地图、物流轨迹、热力大屏、选址分析或内网空间系统时按需引入，不给普通 SaaS 项目增加体积。全部为真开源、零按次调用费（国内公开 C 端精细门牌导航需留意 GCJ-02 坐标系合规）。
+
+| # | 分层 | 项目名称 | GitHub 仓库 | Stars | 协议 | 安装 / 用途 |
+| :-: | :--- | :--- | :--- | --: | :--- | :--- |
+| 1 | 渲染接入 | **MapLibre GL JS** | [maplibre/maplibre-gl-js](https://github.com/maplibre/maplibre-gl-js) | 12.6k | BSD-3 | `npm i maplibre-gl` · 矢量底图与 3D 立体建筑 |
+| 2 | 渲染接入 | **react-map-gl** | [visgl/react-map-gl](https://github.com/visgl/react-map-gl) | 8.6k | MIT | `npm i react-map-gl maplibre-gl` · React 声明式地图封装 |
+| 3 | 渲染接入 | **deck.gl** | [visgl/deck.gl](https://github.com/visgl/deck.gl) | 15.0k | MIT | `npm i deck.gl` · WebGL2 飞线、轨迹与 3D 热力柱 |
+| 4 | 交互计算 | **Supercluster** | [mapbox/supercluster](https://github.com/mapbox/supercluster) | 2.4k | ISC | `npm i supercluster` · 百万级标记点毫秒聚合 |
+| 5 | 交互计算 | **Terra Draw** | [JamesLMilner/terra-draw](https://github.com/JamesLMilner/terra-draw) | 1.2k | MIT | `npm i terra-draw terra-draw-maplibre-gl-adapter` · 画圈/多边形框选 |
+| 6 | 交互计算 | **Turf.js** | [Turfjs/turf](https://github.com/Turfjs/turf) | 10.6k | MIT | `npm i @turf/turf` · 纯前端量距离、算面积、找附近 |
+| 7 | 交互计算 | **H3 (h3-js)** | [uber/h3-js](https://github.com/uber/h3-js) | 1.1k | Apache-2.0 | `npm i h3-js` · Uber 六边形蜂窝空间分格 |
+| 8 | 路线与数据 | **ngraph.path** | [anvaka/ngraph.path](https://github.com/anvaka/ngraph.path) | 3.2k | MIT | `npm i ngraph.path ngraph.graph` · 前端图论最短路径（A*） |
+| 9 | 路线与数据 | **PMTiles** | [protomaps/PMTiles](https://github.com/protomaps/PMTiles) | 3.4k | BSD-3 | `npm i pmtiles` · 单文件静态地图瓦片包直放 R2/S3/OSS |
+| 10 | 路线与数据 | **Overture Maps** | [OvertureMaps/data](https://github.com/OvertureMaps/data) | 1.2k | MIT/ODbL | `pip install overturemaps` · 免费全球建筑与 POI 开放地图数据 |
 
 ---
 

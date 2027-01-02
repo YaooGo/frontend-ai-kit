@@ -896,6 +896,158 @@ export const SKILL_PAIRING_GUIDE = [
   },
 ];
 
+export interface GeoMapRepo {
+  id: string;
+  name: string;
+  repoName: string;
+  repo: string;
+  docs?: string;
+  starsLabel: string;
+  license: string;
+  layer: '渲染与接入' | '交互与空间计算' | '零服务器底图与路线';
+  role: string;
+  cmd: string;
+}
+
+export const GEO_MAP_REPOS: GeoMapRepo[] = [
+  {
+    id: 'maplibre-gl-js',
+    name: 'MapLibre GL JS',
+    repoName: 'maplibre/maplibre-gl-js',
+    repo: 'https://github.com/maplibre/maplibre-gl-js',
+    docs: 'https://maplibre.org/maplibre-gl-js/docs/',
+    starsLabel: '12.6k',
+    license: 'BSD-3',
+    layer: '渲染与接入',
+    role: '矢量底图与 3D 立体建筑（Mapbox GL 开源分支，零按次计费）',
+    cmd: 'npm i maplibre-gl',
+  },
+  {
+    id: 'react-map-gl',
+    name: 'react-map-gl',
+    repoName: 'visgl/react-map-gl',
+    repo: 'https://github.com/visgl/react-map-gl',
+    docs: 'https://visgl.github.io/react-map-gl/',
+    starsLabel: '8.6k',
+    license: 'MIT',
+    layer: '渲染与接入',
+    role: 'React 声明式地图封装，原生对接 MapLibre GL',
+    cmd: 'npm i react-map-gl maplibre-gl',
+  },
+  {
+    id: 'deck-gl',
+    name: 'deck.gl',
+    repoName: 'visgl/deck.gl',
+    repo: 'https://github.com/visgl/deck.gl',
+    docs: 'https://deck.gl',
+    starsLabel: '15.0k',
+    license: 'MIT',
+    layer: '渲染与接入',
+    role: 'WebGL2 大数据图层：飞线、轨迹动画、3D 热力柱',
+    cmd: 'npm i deck.gl',
+  },
+  {
+    id: 'supercluster',
+    name: 'Supercluster',
+    repoName: 'mapbox/supercluster',
+    repo: 'https://github.com/mapbox/supercluster',
+    starsLabel: '2.4k',
+    license: 'ISC',
+    layer: '交互与空间计算',
+    role: '百万级标记点毫秒圆点聚合，防地图卡顿',
+    cmd: 'npm i supercluster',
+  },
+  {
+    id: 'terra-draw',
+    name: 'Terra Draw',
+    repoName: 'JamesLMilner/terra-draw',
+    repo: 'https://github.com/JamesLMilner/terra-draw',
+    docs: 'https://terradraw.io',
+    starsLabel: '1.2k',
+    license: 'MIT',
+    layer: '交互与空间计算',
+    role: '地图上画圈 / 多边形框选范围（开箱兼容 MapLibre）',
+    cmd: 'npm i terra-draw terra-draw-maplibre-gl-adapter',
+  },
+  {
+    id: 'turf',
+    name: 'Turf.js',
+    repoName: 'Turfjs/turf',
+    repo: 'https://github.com/Turfjs/turf',
+    docs: 'https://turfjs.org',
+    starsLabel: '10.6k',
+    license: 'MIT',
+    layer: '交互与空间计算',
+    role: '纯前端地理空间计算：量距离、算面积、找附近 POI',
+    cmd: 'npm i @turf/turf',
+  },
+  {
+    id: 'h3-js',
+    name: 'H3 (h3-js)',
+    repoName: 'uber/h3-js',
+    repo: 'https://github.com/uber/h3-js',
+    docs: 'https://uber.github.io/h3',
+    starsLabel: '1.1k',
+    license: 'Apache-2.0',
+    layer: '交互与空间计算',
+    role: 'Uber 六边形蜂窝空间分格索引（外卖/出行热力统计）',
+    cmd: 'npm i h3-js',
+  },
+  {
+    id: 'ngraph-path',
+    name: 'ngraph.path',
+    repoName: 'anvaka/ngraph.path',
+    repo: 'https://github.com/anvaka/ngraph.path',
+    docs: 'https://anvaka.github.io/ngraph.path.demo/',
+    starsLabel: '3.2k',
+    license: 'MIT',
+    layer: '零服务器底图与路线',
+    role: '前端图论最短路径计算（A* / NBA*，适合园区与自定义路网）',
+    cmd: 'npm i ngraph.path ngraph.graph',
+  },
+  {
+    id: 'pmtiles',
+    name: 'PMTiles',
+    repoName: 'protomaps/PMTiles',
+    repo: 'https://github.com/protomaps/PMTiles',
+    docs: 'https://protomaps.com/docs/pmtiles/',
+    starsLabel: '3.4k',
+    license: 'BSD-3',
+    layer: '零服务器底图与路线',
+    role: '单文件静态地图瓦片包，直放 R2 / S3 / OSS 零瓦片服务器',
+    cmd: 'npm i pmtiles',
+  },
+  {
+    id: 'overture-maps',
+    name: 'Overture Maps Data',
+    repoName: 'OvertureMaps/data',
+    repo: 'https://github.com/OvertureMaps/data',
+    docs: 'https://overturemaps.org',
+    starsLabel: '1.2k',
+    license: 'MIT/ODbL',
+    layer: '零服务器底图与路线',
+    role: '免费全球建筑轮廓、道路与 POI 开放地图数据（可直转 PMTiles）',
+    cmd: 'pip install overturemaps',
+  },
+];
+
+export const GEO_MAP_RECIPE: ScenarioRecipe = {
+  id: 'geo-spatial',
+  name: '0 元地图 & 空间可视化',
+  badge: '垂直按需 · 10 库',
+  desc: '零地图 API 按次收费：MapLibre 矢量底图与 3D 楼宇 + deck.gl 飞线热力 + Supercluster 聚合 + Terra Draw 框选 + Turf 测距 + H3 六边形 + PMTiles 静态自托管。',
+  libs: ['MapLibre GL', 'react-map-gl', 'deck.gl', 'Turf.js', 'H3', 'PMTiles'],
+  stackLabels: [
+    'MapLibre GL + react-map-gl（免费矢量底图与 3D 楼宇）',
+    'deck.gl（WebGL2 飞线轨迹与 3D 热力柱）',
+    'Supercluster + Terra Draw（百万点聚合与画圈框选）',
+    'Turf.js + h3-js（纯前端测距与六边形蜂窝分格）',
+    'PMTiles + Overture Maps（单文件自托管与免费全球数据）',
+  ],
+  installCmd: 'npm i maplibre-gl react-map-gl deck.gl supercluster terra-draw @turf/turf h3-js pmtiles',
+  recommendedPalette: 'fintech-precision',
+};
+
 export const SCENARIO_RECIPES: ScenarioRecipe[] = [
   {
     id: 'saas-admin',
@@ -1334,7 +1486,8 @@ export function buildPromptText(p: PaletteItem, stackOrder: string[]): string {
    - 微交互动效 (15)：motion | react-bits (含 MCP，克制选用文字与低速底图) | animate-ui (shadcn 原语动效) | motion-primitives (Magnetic / Dock / MorphingDialog) | cult-ui (150+ shadcn 创意组件 / Dynamic Island) | libraries-dev (thinking-orbs / liquid-gooey / voice-glow) | interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
    - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars
    - AI Agent UI (1)：affectUI (flohoeller/affectui · Tool Call Card / Decision Inbox / Trace Waterfall，单文件 + shadcn/MCP)
-   - 推荐防冲突 AI Skills 互补组合（勿 18 个同时全局启用）：大牌参考（awesome-design-md）+ 主基调 1 选（taste-skill / hallmark / unslop-dashboard / no-slop-ui）+ 动效（emilkowalski/skills / transitions.dev / gsap-skills）+ 自查与记忆（impeccable / vercel-labs/agent-skills + interface-design）；按需启用 logo-design-skill 与 dimensional-drawing`;
+   - 推荐防冲突 AI Skills 互补组合（勿 18 个同时全局启用）：大牌参考（awesome-design-md）+ 主基调 1 选（taste-skill / hallmark / unslop-dashboard / no-slop-ui）+ 动效（emilkowalski/skills / transitions.dev / gsap-skills）+ 自查与记忆（impeccable / vercel-labs/agent-skills + interface-design）；按需启用 logo-design-skill 与 dimensional-drawing
+   - 垂直按需专题（仅涉及地图/物流/热力/选址/大屏时触发，平时勿装）：MapLibre GL + react-map-gl + deck.gl + Supercluster + Terra Draw + Turf.js + h3-js + ngraph.path + PMTiles + Overture Maps Data（0 地图 API 账单；国内公开 C 端精细门牌导航需注意 GCJ-02 合规）`;
 }
 
 export function buildCssText(p: PaletteItem): string {

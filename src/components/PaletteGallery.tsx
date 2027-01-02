@@ -463,7 +463,11 @@ export function PaletteGallery({
         )}
 
         <div className="mt-20">
-          <ScenarioPresets activeRecipeId={activeRecipeId} onApplyRecipe={onApplyRecipe} />
+          <ScenarioPresets
+            activeRecipeId={activeRecipeId}
+            onApplyRecipe={onApplyRecipe}
+            darkMode={darkMode}
+          />
         </div>
       </div>
     </section>
