@@ -2,7 +2,13 @@ import { useEffect } from 'react';
 import { Command } from 'cmdk';
 import { Search, Copy, ExternalLink, Palette, Layers, Sparkles, Bot } from 'lucide-react';
 import { toast } from 'sonner';
-import { AI_DESIGN_SKILLS, ALL_REPOS, DESIGN_SYSTEMS, PALETTES } from '../data/kitData';
+import {
+  AI_DESIGN_SKILLS,
+  ALL_REPOS,
+  DESIGN_SYSTEMS,
+  GEO_MAP_REPOS,
+  PALETTES,
+} from '../data/kitData';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -77,7 +83,7 @@ export function CommandPalette({ open, onOpenChange, onSelectPalette }: CommandP
               ))}
             </Command.Group>
 
-            <Command.Group heading="AI 前端设计 Skills（17 个 · 回车打开 GitHub）">
+            <Command.Group heading="AI 前端设计 Skills（18 个 · 回车打开 GitHub）">
               {AI_DESIGN_SKILLS.map((skill) => (
                 <Command.Item
                   key={skill.id}
@@ -99,6 +105,35 @@ export function CommandPalette({ open, onOpenChange, onSelectPalette }: CommandP
                     </div>
                   </div>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#7c8698]" />
+                </Command.Item>
+              ))}
+            </Command.Group>
+
+            <Command.Group heading="0 元地图与空间可视化（垂直按需 · 10 库 · 回车复制命令）">
+              {GEO_MAP_REPOS.map((repo) => (
+                <Command.Item
+                  key={repo.id}
+                  value={`地图 map geo 空间可视化 ${repo.name} ${repo.repoName} ${repo.layer} ${repo.role}`}
+                  onSelect={() => {
+                    navigator.clipboard?.writeText(repo.cmd);
+                    toast.success(`已复制 ${repo.name} 安装命令`, { description: repo.cmd });
+                    onOpenChange(false);
+                  }}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#168356]" />
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold">
+                        {repo.name} · <span className="text-[#7c8698]">{repo.layer}</span>
+                      </div>
+                      <div className="truncate text-[11px] text-[#7c8698]">
+                        {repo.role} · ★ {repo.starsLabel}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#f3f5f9] px-2 py-0.5 font-mono text-[10.5px] text-[#4b5568]">
+                    <Copy className="h-3 w-3" /> 复制命令
+                  </span>
                 </Command.Item>
               ))}
             </Command.Group>

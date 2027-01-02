@@ -23,6 +23,7 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
    - `B. 产品官网 / 展示页` → `NumberFlow` + `Embla Carousel` + `Floating UI`
    - `C. 项目管理 / 协作看板` → `dnd kit` + `React DayPicker` + `TanStack Table`
    - `D. 登录注册 & 文件管理` → `Input OTP` + `React Dropzone` + `Sonner`
+   - `E. 0 元地图 & 空间可视化（垂直按需，仅涉及地图/轨迹/热力/大屏/选址时启用）` → `MapLibre GL` + `react-map-gl` + `deck.gl` + `Supercluster` + `Terra Draw` + `Turf.js` + `h3-js` + `ngraph.path` + `PMTiles` + `Overture Maps`
 
 2. **整体明暗基调（选 1 项）**
    - `A. 轻盈白银极简（推荐默认）`：`#FFFFFF` / `#F5F5F7` 画布 + `#1D1D1F` 石墨黑文字与按钮（克制高级，零花哨）
@@ -115,6 +116,19 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 
 #### E. AI Agent UI Components (1 Repo)
 - `affectUI` (`npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`, https://github.com/flohoeller/affectui, https://www.affectui.com) — single-file React 19 UI components for AI agents (Tool Call Card, Decision Inbox, Agent Tree, Trace Waterfall); zero external CSS setup, install via shadcn CLI or MCP.
+
+#### F. On-Demand Vertical Pack: Free Open-Source Web Maps & Spatial Visualization (10 Repos — Load ONLY for Map/Geo Projects)
+- `MapLibre GL JS` (`npm i maplibre-gl`, https://github.com/maplibre/maplibre-gl-js, BSD-3) — open-source vector map & 3D buildings (zero Mapbox/Google per-call billing)
+- `react-map-gl` (`npm i react-map-gl maplibre-gl`, https://github.com/visgl/react-map-gl, MIT) — React declarative wrapper for MapLibre GL
+- `deck.gl` (`npm i deck.gl`, https://github.com/visgl/deck.gl, MIT) — WebGL2 arcs, trajectories, 3D hexagon/column heatmaps
+- `Supercluster` (`npm i supercluster`, https://github.com/mapbox/supercluster, ISC) — fast geospatial point clustering
+- `Terra Draw` (`npm i terra-draw terra-draw-maplibre-gl-adapter`, https://github.com/JamesLMilner/terra-draw, MIT) — draw circles/polygons to select regions
+- `Turf.js` (`npm i @turf/turf`, https://github.com/Turfjs/turf, MIT) — client-side spatial math (distance, area, point-in-polygon, nearest POI)
+- `H3 (h3-js)` (`npm i h3-js`, https://github.com/uber/h3-js, Apache-2.0) — Uber hexagonal spatial grid indexing
+- `ngraph.path` (`npm i ngraph.path ngraph.graph`, https://github.com/anvaka/ngraph.path, MIT) — graph shortest-path routing (A* / NBA*)
+- `PMTiles` (`npm i pmtiles`, https://github.com/protomaps/PMTiles, BSD-3) — single-file static vector tile archive on R2/S3/OSS (no tile server)
+- `Overture Maps Data` (`pip install overturemaps`, https://github.com/OvertureMaps/data, MIT/ODbL) — free global open buildings, roads & POI dataset (converts directly to PMTiles)
+- *Compliance tip*: Ideal for global/export apps, BI dashboards, logistics & private deployments; for public China consumer navigation, observe GCJ-02 compliance.
 
 ### 3. Curated AI Frontend Design Skills (18 Repos — Anti-AI-Slop, Motion, Logo & Specs)
 > **Anti-Conflict Rule**: Do NOT enable all 18 skills globally at once. Pair by non-overlapping roles: **1 brand reference** (`awesome-design-md`) + **1 primary aesthetic skill** (`unslop-dashboard` / `no-slop-ui` for dashboards, `taste-skill` / `hallmark` for landings) + **1 motion skill** (`emilkowalski/skills` / `transitions.dev` / `gsap-skills`) + **pre-ship audit & memory** (`impeccable` / `vercel-labs/agent-skills` + `interface-design`), plus on-demand `logo-design-skill` & `dimensional-drawing`.

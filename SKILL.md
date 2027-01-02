@@ -28,6 +28,7 @@ Before generating UI for a new page or project, **do NOT jump straight into codi
    - `C. 项目管理 / 协作看板` → `dnd kit` + `React DayPicker` + `TanStack Table` (+ `Zundo`)
    - `D. 登录注册 & 文件管理` → `Input OTP` + `React Dropzone` / `Uppy` + `Sonner` (+ `Zod`)
    - `E. AI Agent 控制台 / 工作台` → `affectUI` + `cmdk` + `Sonner` + `react-error-boundary`
+   - `F. 0 元地图 & 空间可视化（垂直按需，仅涉及地图/轨迹/热力/大屏/选址时启用）` → `MapLibre GL` + `react-map-gl` + `deck.gl` + `Supercluster` + `Terra Draw` + `Turf.js` + `h3-js` + `ngraph.path` + `PMTiles` + `Overture Maps Data`
 2. **整体明暗基调（选 1 项，禁止页面中途生硬黑白硬切）**
    - `A. 轻盈白银极简（推荐默认）`：`#FFFFFF` / `#F5F5F7` 画布 + `#1D1D1F` 石墨黑结构
    - `B. 曜石暗黑 Pro`：`#000000` / `#141416` 舞台 + 纯白文字
@@ -92,6 +93,11 @@ Good taste collapses the moment an interaction feels janky or breaks. Always use
 - **Zero-Bug Complex UI (5 — NEVER Hand-Roll)**: `TanStack Table`, `dnd kit`, `react-dropzone`, `React DayPicker`, `input-otp`
 - **Production Resilience & Polish (10)**: `ThumbHash` (~25B zero-CLS blur placeholder), `react-hot-toast`, `TanStack Query` (offline retry & cache), `Uppy` (Tus resumable uploads), `react-error-boundary` (localized crash recovery), `Fuse.js` (fuzzy search), `Zod` (TS schema validation), `Zundo` (<700B Undo/Redo), `react-idle-timer` (inactivity lock), `Boring Avatars` (palette-synced SVG avatars)
 - **AI Agent UI (1)**: `affectUI` (`flohoeller/affectui` · single-file React 19 Tool Call Card / Decision Inbox / Trace Waterfall via shadcn or MCP)
+- **On-Demand Vertical Pack — Free Open-Source Web Maps & Spatial Visualization (10 Repos, load ONLY for map/geo/logistics/spatial dashboards)**:
+  - Render & React: `maplibre/maplibre-gl-js` (BSD-3, vector tiles & 3D buildings), `visgl/react-map-gl` (MIT, React wrapper), `visgl/deck.gl` (MIT, WebGL2 arcs/trips/3D heatmaps)
+  - Interaction & Spatial Math: `mapbox/supercluster` (ISC, clustering), `JamesLMilner/terra-draw` (MIT, draw circles/polygons), `Turfjs/turf` (MIT, distance/area/nearest), `uber/h3-js` (Apache-2.0, hexagonal indexing)
+  - Serverless Tiles & Routing: `anvaka/ngraph.path` (MIT, graph shortest path), `protomaps/PMTiles` (BSD-3, single-file static map tiles on R2/S3/OSS), `OvertureMaps/data` (MIT/ODbL, open global buildings/roads/POI)
+  - *Note*: Zero per-request API billing for global/export SaaS, data screens, logistics & intranet; for China public consumer address/turn-by-turn navigation, observe GCJ-02 compliance.
 
 ---
 
