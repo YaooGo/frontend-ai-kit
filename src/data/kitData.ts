@@ -265,6 +265,54 @@ export const ALL_REPOS: RepoItem[] = [
     desc: '基于 Motion 为 Radix UI / Base UI / React Aria 打造的无缝动效原语：开关回弹、按钮加载完成态与丝滑 Tabs，克制耐看。',
     usedLive: true,
   },
+  {
+    id: 'motion-primitives',
+    name: 'Motion Primitives',
+    role: '克制高级的微交互原语库',
+    group: 'motion',
+    pillar: 'visual',
+    category: '动效组件',
+    stars: 7397,
+    starsLabel: '7.4k',
+    repo: 'https://github.com/ibelick/motion-primitives',
+    docs: 'https://motion-primitives.com',
+    cmd: 'npx motion-primitives add magnetic',
+    tags: ['MIT', 'Magnetic 磁吸', 'Dock / Spotlight'],
+    desc: 'ibelick 出品的开源 Motion + Tailwind 微交互原语套件：Magnetic 磁吸按钮、MorphingDialog 变形弹窗、Dock 放大栏与 Spotlight 聚光灯，审美极度克制。',
+    usedLive: true,
+  },
+  {
+    id: 'cult-ui',
+    name: 'Cult UI',
+    role: '150+ shadcn 创意交互组件',
+    group: 'motion',
+    pillar: 'visual',
+    category: '动效组件',
+    stars: 8331,
+    starsLabel: '8.3k',
+    repo: 'https://github.com/nolly-studio/cult-ui',
+    docs: 'https://www.cult-ui.com',
+    cmd: 'npx shadcn@latest add https://www.cult-ui.com/r/dynamic-island.json',
+    tags: ['MIT', '150+ 组件', 'Dynamic Island'],
+    desc: '专为 Design Engineer 打造的 150+ 开源 shadcn + Motion 创意组件：Dynamic Island 灵动岛、FamilyButton 抽屉按钮、PopoverForm 与 TextureCard。',
+    usedLive: true,
+  },
+  {
+    id: 'libraries-dev',
+    name: 'Libraries.dev',
+    role: 'AI 时代零依赖特效单包全家桶',
+    group: 'motion',
+    pillar: 'visual',
+    category: '微交互 / 反馈',
+    stars: 5726,
+    starsLabel: '5.7k',
+    repo: 'https://github.com/Jakubantalik/Libraries.dev',
+    docs: 'https://libraries.dev',
+    cmd: 'npm i thinking-orbs liquid-gooey voice-glow',
+    tags: ['MIT', 'AI 思考球', '语音光晕 / Gooey'],
+    desc: 'transitions.dev 同作者出品的 7 个纯 MIT 单包特效库（thinking-orbs / bot-avatars / liquid-gooey / voice-glow / metal-fx / img-fx / border-beam），自带 SKILL.md 与 AI Prompt。',
+    usedLive: true,
+  },
 
   // Base Headless Components (9 additional, + NumberFlow = 10)
   {
@@ -1281,12 +1329,12 @@ export function buildPromptText(p: PaletteItem, stackOrder: string[]): string {
 3. 优先选用的组件栈顺序（来自 dnd-kit 拖拽排序）
    - ${stackOrder.join(' → ')}
 
-4. 完整开源选型清单（33 个精选库 + 17 个 AI 设计 Skills）
+4. 完整开源选型清单（36 个精选库 + 18 个 AI 设计 Skills）
    - 基础组件 (10)：sonner | cmdk | input-otp | @number-flow/react | embla-carousel-react | @dnd-kit/core | react-day-picker | react-dropzone | @tanstack/react-table | @floating-ui/react
-   - 微交互动效 (12)：motion | react-bits (含 MCP，克制选用文字与低速底图) | animate-ui (shadcn 原语动效) | interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
+   - 微交互动效 (15)：motion | react-bits (含 MCP，克制选用文字与低速底图) | animate-ui (shadcn 原语动效) | motion-primitives (Magnetic / Dock / MorphingDialog) | cult-ui (150+ shadcn 创意组件 / Dynamic Island) | libraries-dev (thinking-orbs / liquid-gooey / voice-glow) | interior (含免费 MCP) | react-rewards | spinkit | lucide-animated | meteocons | webkul-micron | Magic UI | SmoothUI | tailwindcss-motion
    - 生产韧性与兜底 (10)：thumbhash | react-hot-toast | @tanstack/react-query | @uppy/core (@uppy/tus) | react-error-boundary | fuse.js | zod | zundo (zustand) | react-idle-timer | boring-avatars
    - AI Agent UI (1)：affectUI (flohoeller/affectui · Tool Call Card / Decision Inbox / Trace Waterfall，单文件 + shadcn/MCP)
-   - 推荐防冲突 AI Skills 互补组合（勿 17 个同时全局启用）：大牌参考（awesome-design-md）+ 主基调 1 选（taste-skill / hallmark / no-slop-ui）+ 动效（emilkowalski/skills / transitions.dev / gsap-skills）+ 自查与记忆（impeccable / vercel-labs/agent-skills + interface-design）；按需启用 logo-design-skill 与 dimensional-drawing`;
+   - 推荐防冲突 AI Skills 互补组合（勿 18 个同时全局启用）：大牌参考（awesome-design-md）+ 主基调 1 选（taste-skill / hallmark / unslop-dashboard / no-slop-ui）+ 动效（emilkowalski/skills / transitions.dev / gsap-skills）+ 自查与记忆（impeccable / vercel-labs/agent-skills + interface-design）；按需启用 logo-design-skill 与 dimensional-drawing`;
 }
 
 export function buildCssText(p: PaletteItem): string {

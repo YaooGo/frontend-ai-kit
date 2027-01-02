@@ -216,7 +216,7 @@ export function AiSkillsSection({ darkMode }: AiSkillsSectionProps) {
             Agent 交互组件，与 18 个反模板味 Skills。
           </h2>
           <p className={`mt-3 text-[15px] ${darkMode ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
-            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 33 个），内置 <strong>Unslop 五层去 AI 味交互对比实验室</strong>，并系统沉淀 18 个高星前端设计 Skills。
+            收录专为 AI Agent 打造的 <strong>affectUI</strong>（全站精选开源库共 36 个），内置 <strong>Unslop 五层去 AI 味交互对比实验室</strong>，并系统沉淀 18 个高星前端设计 Skills。
           </p>
         </AppleReveal>
 

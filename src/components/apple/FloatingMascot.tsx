@@ -47,11 +47,14 @@ const INVENTORY_GROUPS = [
   {
     id: 'motion',
     title: '微交互与动效库',
-    count: '12',
+    count: '15',
     target: '#visual-motion',
     items: [
       'Motion',
       'React Bits (MCP)',
+      'Motion Primitives',
+      'Cult UI',
+      'Libraries.dev',
       'Animate UI',
       'interior (MCP)',
       'react-rewards',
@@ -292,7 +295,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
                 <div className="text-[13.5px] font-bold tracking-[-0.015em]">
-                  喵！这是你整理的 73 项清单
+                  喵！这是你整理的 76 项清单
                 </div>
                 <div className={`text-[11px] ${isDarkZone ? 'text-[#86868b]' : 'text-[#6e6e73]'}`}>
                   {isSleeping
@@ -307,7 +310,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
                     : 'bg-[#168356]/10 text-[#168356]'
                 }`}
               >
-                73 项
+                76 项
               </span>
             </div>
 
@@ -451,7 +454,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
           }
           whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.92 }}
-          aria-label="悬停查看 73 项清单，点击摸摸小猫"
+          aria-label="悬停查看 76 项清单，点击摸摸小猫"
           className="group relative flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 focus:outline-none"
         >
           {/* Soft floating ambient shadow */}
@@ -481,7 +484,7 @@ export function FloatingMascot({ isDarkZone, localHour }: FloatingMascotProps) {
                   : 'bg-[#1d1d1f] text-white ring-white'
               }`}
             >
-              73
+              76
             </motion.span>
           )}
 

@@ -276,7 +276,7 @@ export function ResilienceSection({ darkMode, activePalette }: ResilienceSection
               theme={tileTheme}
               eyebrow="Fuse.js"
               title="拼错字母，照样秒搜命中。"
-              subtitle="直接在 33 个开源库里试着打错别字：snner / tansak / upyy。"
+              subtitle="直接在 36 个开源库里试着打错别字：snner / tansak / upyy。"
               repoUrl="https://github.com/krisk/Fuse"
               docsUrl="https://fusejs.io/"
               installCmd="npm i fuse.js"

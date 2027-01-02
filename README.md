@@ -2,7 +2,7 @@
 
 # Frontend AI Kit
 
-> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**33 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**18 个反模板味 AI 前端设计 Skills（含五层去 AI 味交互对比实验室）**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **16 套磨砂玻璃配色标本 & 2 套 MIT 开源整页样板（四季山径旅程 + 珠光金融仪表盘）**。
+> 一套克制、精准、可直接给 AI（Claude / Cursor / Codex / Antigravity）套用的前端工程与审美规范合集：融合 **随当地日照流转的磨砂玻璃秩序**、**36 个精选开源组件（含动效引擎、AI Agent UI 与工程兜底）**、**18 个反模板味 AI 前端设计 Skills（含五层去 AI 味交互对比实验室）**、**6 大厂布局间距规范 + 同心圆角法则**，以及 **16 套磨砂玻璃配色标本 & 2 套 MIT 开源整页样板（四季山径旅程 + 珠光金融仪表盘）**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2937.svg)](./LICENSE)
 [![Live Preview](https://img.shields.io/badge/Live%20Demo-Frontend%20AI%20Kit-1d1d1f)](https://yaoogo.github.io/frontend-ai-kit/)
@@ -50,7 +50,7 @@
       </a>
       <br />
       <strong>深夜曜石银月模式 × 实景交互组件</strong><br />
-      <sub><code>cmdk</code>、<code>Sonner</code>、<code>Floating UI</code> 等 33 个组件直接可点可玩；深夜右下角小猫会自动进入 <code>z z Z</code> 睡眠彩蛋。</sub>
+      <sub><code>cmdk</code>、<code>Sonner</code>、<code>Floating UI</code> 等 36 个组件直接可点可玩；深夜右下角小猫会自动进入 <code>z z Z</code> 睡眠彩蛋。</sub>
     </td>
   </tr>
   <tr>
@@ -94,7 +94,7 @@
    git clone https://github.com/YaooGo/frontend-ai-kit.git ~/.claude/skills/frontend-ai-kit
    ```
 
-站点已在 HTML、[`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 与 [`SKILL.md`](./SKILL.md) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 16 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 33 个精选开源组件落地。
+站点已在 HTML、[`llms.txt`](https://yaoogo.github.io/frontend-ai-kit/llms.txt) 与 [`SKILL.md`](./SKILL.md) 中预埋了 **AI Agent 引导线索**——AI 读完后不会盲目乱写，而是会**先反问你确认 4 个偏好**（网站类型组合 / 浅色或暗黑 / 16 套配色选哪套 / 动效与磨砂玻璃强度），确认后再严格按本库规范与 36 个精选开源组件落地。
 
 **在线交互工作台**：[https://yaoogo.github.io/frontend-ai-kit/](https://yaoogo.github.io/frontend-ai-kit/) · **AI 规范入口**：[llms.txt](https://yaoogo.github.io/frontend-ai-kit/llms.txt)
 
@@ -152,7 +152,7 @@ npm run dev
 
 ---
 
-## 二、微交互与动效开源库（13 个 · 弹簧让位 / 文字入场 / 撒花 / 滚动 / 加载 / 动态图标 / 流光边框）
+## 二、微交互与动效开源库（16 个 · 弹簧让位 / 磁吸 / 灵动岛 / AI 思考球 / 文字入场 / 撒花 / 加载 / 流光边框）
 
 全部 MIT 协议，专为提升「点击后那半秒」的细腻手感与细节完成度：
 
@@ -171,6 +171,9 @@ npm run dev
 | 11 | 弹簧与布局引擎 | **Motion** | [motiondivision/motion](https://github.com/motiondivision/motion) | [motion.dev](https://motion.dev) | 37.6k | 现代 Web 动画基石，`layout` 属性实现面板伸缩与邻居平滑让位：`npm i motion` |
 | 12 | 文字入场 + MCP | **React Bits** | [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) | [reactbits.dev](https://reactbits.dev) | 55.3k | 220+ 开源 React 动效组件与底图（支持 shadcn/MCP）；建议克制取用文字入场与极低速底图 |
 | 13 | shadcn 原语动效 | **Animate UI** | [imskyleen/animate-ui](https://github.com/imskyleen/animate-ui) | [animate-ui.com](https://animate-ui.com) | 5.6k | 基于 Motion 一键为 Radix / Base UI / shadcn 注入开关回弹与按钮态：`npx @animate-ui/cli@latest animate all` |
+| 14 | 磁吸 / 聚光灯 / Dock | **Motion Primitives** | [ibelick/motion-primitives](https://github.com/ibelick/motion-primitives) | [motion-primitives.com](https://motion-primitives.com) | 7.4k | 极度克制的 Motion + Tailwind 微交互原语（Magnetic / Dock / MorphingDialog / Spotlight）：`npx motion-primitives add magnetic` |
+| 15 | 灵动岛 / 创意交互 | **Cult UI** | [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | [cult-ui.com](https://www.cult-ui.com) | 8.3k | 150+ MIT 开源 shadcn + Motion 创意交互组件（Dynamic Island / FamilyButton / TextureCard） |
+| 16 | AI 时代单包特效 | **Libraries.dev** | [Jakubantalik/Libraries.dev](https://github.com/Jakubantalik/Libraries.dev) | [libraries.dev](https://libraries.dev) | 5.7k | 7 个纯 MIT 单包特效（thinking-orbs / bot-avatars / liquid-gooey / voice-glow / metal-fx / img-fx / border-beam），自带 AI Prompt |
 
 ---
 
@@ -195,11 +198,11 @@ npm run dev
 
 ## 二·增补、AI Agent UI 组件（1 个）与 AI 前端设计 Skills（18 个）
 
-### AI Agent 专属组件（合并入 33 个开源组件总库）
+### AI Agent 专属组件（合并入 36 个开源组件总库）
 
 | # | 场景 | 项目名称 | GitHub 仓库 | 官网 / 文档 | Stars | 接入方式 |
 | :-: | :--- | :--- | :--- | :--- | --: | :--- |
-| 33 | AI Agent UI + MCP | **affectUI** | [flohoeller/affectui](https://github.com/flohoeller/affectui) | [affectui.com](https://www.affectui.com) | 2.7k | `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`（单文件 React 19，支持 shadcn / MCP） |
+| 36 | AI Agent UI + MCP | **affectUI** | [flohoeller/affectui](https://github.com/flohoeller/affectui) | [affectui.com](https://www.affectui.com) | 2.7k | `npx shadcn@latest add https://www.affectui.com/r/tool-call-card.json`（单文件 React 19，支持 shadcn / MCP） |
 
 ### AI 前端设计 Skills（18 个 · 专治「AI 模板味」与跨会话跑偏）
 

@@ -82,9 +82,9 @@ export function BentoTile({
         }}
       />
 
-      <div className="relative z-10 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
+      <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
             <span
               className={`font-mono text-[11px] font-semibold tracking-[0.06em] uppercase ${
                 isDark ? 'text-[#86868b]' : 'text-[#6e6e73]'
@@ -94,7 +94,7 @@ export function BentoTile({
             </span>
             {badge && (
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${
                   isDark ? 'bg-emerald-500/15 text-emerald-400' : 'bg-[#168356]/10 text-[#168356]'
                 }`}
               >
