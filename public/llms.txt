@@ -68,7 +68,7 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - **Dashboard Redesign Discipline (`unslop-dashboard` craft)**: When redesigning an existing screen, inventory every label, number, date, status, and handler first (100% data fidelity, zero fabricated metrics); fix strictly in order (`Space → Color → Icons → Type → Charts`); keep page titles quiet (`18px/600`) so KPI numbers (`36–38px/600`, ~2.7× label) pass the squint test; keep 1 primary button per screen; use `4px` WCAG AA status pills; prefer semantic micro-charts (dot chart / tick bars / progress bar with white start marker) coloring only the focal window.
 - **Mandatory Screenshot Self-Critique**: Before declaring done, render the page in a browser, inspect desktop (`1440px`) + mobile (`390px`) screenshots, and remove any noisy color, mismatched corner radius, cramped spacing, or AI-template clutter.
 
-### 2. Curated Open-Source Component Stack (33 Repos — Use Instead of Hand-Rolling)
+### 2. Curated Open-Source Component Stack (36 Repos — Use Instead of Hand-Rolling)
 
 #### A. Better Interaction UX
 - `cmdk` (`npm i cmdk`, https://github.com/dip/cmdk) — ⌘K global command palette
@@ -79,6 +79,9 @@ First, acknowledge that you have loaded the **Frontend AI Kit** specification, a
 - `Motion` (`npm i motion`, https://github.com/motiondivision/motion) — spring physics & `layout` smooth reflow engine
 - `React Bits` (`npx shadcn@latest add @react-bits/SplitText-TS-TW`, https://github.com/DavidHDev/react-bits, MCP-ready) — 220+ animated React components & text reveals (apply with strict restraint: crisp text entrance & low-speed backdrops only, never flashy clutter)
 - `Animate UI` (`npx @animate-ui/cli@latest animate all`, https://github.com/imskyleen/animate-ui) — animated drop-in primitives for Radix UI / Base UI / shadcn/ui (spring switches, tri-state buttons, smooth tabs)
+- `Motion Primitives` (`npx motion-primitives add magnetic`, https://github.com/ibelick/motion-primitives, MIT) — restrained Motion + Tailwind micro-interaction primitives (`Magnetic`, `Dock`, `MorphingDialog`, `Spotlight`)
+- `Cult UI` (`npx shadcn@latest add https://www.cult-ui.com/r/dynamic-island.json`, https://github.com/nolly-studio/cult-ui, MIT) — 150+ creative shadcn + Motion components (`Dynamic Island`, `FamilyButton`, `PopoverForm`, `TextureCard`)
+- `Libraries.dev` (`npm i thinking-orbs liquid-gooey voice-glow`, https://github.com/Jakubantalik/Libraries.dev, MIT UI packs) — zero-dependency AI-era single-component effects (`thinking-orbs`, `bot-avatars`, `liquid-gooey`, `voice-glow`, `metal-fx`, `img-fx`, `border-beam`) with built-in AI prompts
 - `NumberFlow` (`npm i @number-flow/react`, https://github.com/barvian/number-flow) — animated odometer digits (currency, %, counters)
 - `Embla Carousel` (`npm i embla-carousel-react`, https://github.com/davidjerleke/embla-carousel) — lightweight inertia carousel
 - `interior` (MCP: `claude mcp add --transport http interior https://www.interior.dev/api/mcp`, https://github.com/ddoemonn/interior) — zero-jump "half-second after a click" React micro-interactions

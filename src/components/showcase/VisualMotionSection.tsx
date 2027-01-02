@@ -30,6 +30,7 @@ import {
   X,
 } from 'lucide-react';
 import { AppleReveal, BentoTile } from '../apple/AppleReveal';
+import { MotionCraftRow } from './MotionCraftRow';
 import { ParallaxSlot } from '../apple/ScrollEffects';
 
 const CAROUSEL_SLIDES = [
@@ -1413,6 +1414,9 @@ export function VisualMotionSection({ darkMode }: VisualMotionSectionProps) {
             </div>
           </BentoTile>
         </div>
+
+        {/* Newly Curated MIT Motion Trio: Motion Primitives / Cult UI / Libraries.dev */}
+        <MotionCraftRow darkMode={darkMode} />
       </div>
     </section>
   );

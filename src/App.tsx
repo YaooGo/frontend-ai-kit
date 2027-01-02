@@ -254,7 +254,7 @@ export default function App() {
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#168356]" />
-              <span>33 个实景开源组件 · 18 个 AI 设计 Skills · 6 大厂规范 · 16 套磨砂色卡</span>
+              <span>36 个实景开源组件 · 18 个 AI 设计 Skills · 6 大厂规范 · 16 套磨砂色卡</span>
             </div>
 
             <h1
@@ -376,7 +376,7 @@ export default function App() {
           >
             <div>
               <div className="text-[14.5px] font-bold">
-                {showFullIndex ? '收起' : '展开'} 33 个开源库全量索引表（含 Stars 排序与分类筛选）
+                {showFullIndex ? '收起' : '展开'} 36 个开源库全量索引表（含 Stars 排序与分类筛选）
               </div>
               <div className="text-[12px] text-[#86868b]">
                 快速对比全部 GitHub 仓库、Stars 与一键安装命令
